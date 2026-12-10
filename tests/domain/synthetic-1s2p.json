@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "name": "Synthetic 1S2P verification micro-module",
+  "profile": "vehicle",
+  "cell": {
+    "id": "fixture-flat-ocv",
+    "name": "Synthetic constant-OCV cell",
+    "chemistry": "NMC",
+    "shape": "cylindrical",
+    "sizeM": [
+      0.02125,
+      0.0708,
+      0.02125
+    ],
+    "massKg": 0.06,
+    "capacityAh": 2.0,
+    "nominalV": 3.6,
+    "minV": 2.5,
+    "maxV": 4.2,
+    "maxChargeA": 4.9,
+    "maxDischargeA": 9.8,
+    "chargeTempC": [
+      0,
+      45
+    ],
+    "dischargeTempC": [
+      -20,
+      60
+    ],
+    "cpJkgK": 960,
+    "resistanceOhm": 0.04,
+    "ocv": [
+      [
+        0,
+        3.6
+      ],
+      [
+        1,
+        3.6
+      ]
+    ],
+    "cost": 1,
+    "source": "Analytical verification fixture",
+    "status": "Synthetic test only",
+    "provenance": {
+      "all": "Synthetic fixture only. Constant OCV and resistance isolate electrical and thermal numerical verification."
+    }
+  },
+  "series": 1,
+  "parallel": 2,
+  "cells": [
+    {
+      "id": "C001",
+      "group": 0,
+      "positionM": [
+        0,
+        0.041,
+        -0.015
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C002",
+      "group": 0,
+      "positionM": [
+        0,
+        0.041,
+        0.015
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    }
+  ],
+  "layout": {
+    "kind": "grid",
+    "gapM": 0.0025,
+    "layers": 1
+  },
+  "enclosure": {
+    "shape": "rectangle",
+    "sizeM": [
+      0.04,
+      0.09,
+      0.07
+    ],
+    "polygon": [],
+    "wallM": 0.002
+  },
+  "cooling": {
+    "mode": "passive",
+    "hWm2K": 7,
+    "direction": "x",
+    "flowKgs": 0.02,
+    "inletC": 25,
+    "contactWk": 0.15,
+    "fanW": 0
+  },
+  "sensors": [
+    {
+      "id": "left",
+      "cellId": "C001"
+    },
+    {
+      "id": "right",
+      "cellId": "C002"
+    }
+  ],
+  "scenario": {
+    "name": "Constant 0.5C discharge",
+    "ambientC": 25,
+    "initialC": 25,
+    "initialSoc": 0.8,
+    "targetSoc": 1.0,
+    "seed": 42,
+    "variationPct": 0,
+    "ambientRampC": 0,
+    "solarW": 0,
+    "fanFailureS": null,
+    "sampleS": 10,
+    "maxStepS": 1,
+    "steps": [
+      {
+        "kind": "discharge",
+        "durationS": 120,
+        "rateC": 0.5
+      }
+    ],
+    "repeats": 1
+  },
+  "limits": {
+    "massKg": 2,
+    "peakC": 55,
+    "nominalV": [
+      3,
+      4
+    ],
+    "minUsableWh": 10,
+    "maxChargeMin": null
+  }
+}

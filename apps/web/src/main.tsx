@@ -1,23 +1,24 @@
-import { useResults, usePlayback } from "@/store/results";
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import "@/styles/index.css";
-import App from "./App";
-import { useProject } from "@/store/project";
-import { restoreLocal, startSession } from "@/app/session";
-import { installHotkeys } from "@/app/hotkeys";
-import { pickState, viewportApi } from "@/viewport/interaction";
-import { useUI } from "@/store/ui";
+import { lazy, Suspense, useEffect, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import Home from './home/Home'
 
-const saved = restoreLocal();
-if (saved) useProject.getState().load(saved);
-startSession();
-// test hook (dev builds only): lets e2e tests locate gizmo handles and project points
-if (import.meta.env.DEV) (window as any).__vt = { viewportApi, pickState, useUI, useProject, useResults, usePlayback };
-installHotkeys();
+// The 3D studio loads on demand so the home page stays light.
+const App = lazy(() => import('./App'))
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+// #workbench opens the studio; anything else shows the home page.
+// The studio stays mounted after its first visit so unsaved edits survive a trip home.
+const isStudio = () => window.location.hash.startsWith('#workbench')
+function Root() {
+  const [studio, setStudio] = useState(isStudio)
+  const [visited, setVisited] = useState(isStudio)
+  useEffect(() => {
+    const sync = () => { const next = isStudio(); setStudio(next); if (next) setVisited(true); window.scrollTo(0, 0) }
+    window.addEventListener('hashchange', sync)
+    return () => window.removeEventListener('hashchange', sync)
+  }, [])
+  return <>
+    {!studio && <Home />}
+    {visited && <div style={studio ? undefined : { display: 'none' }}><Suspense fallback={<p style={{ padding: 24, font: '14px system-ui' }}>Loading the studio…</p>}><App /></Suspense></div>}
+  </>
+}
+createRoot(document.getElementById('root')!).render(<Root />)

@@ -1,0 +1,1920 @@
+{
+  "schemaVersion": 1,
+  "name": "Option A · Forced air",
+  "profile": "vehicle",
+  "cell": {
+    "id": "samsung-50e",
+    "name": "Samsung INR21700-50E",
+    "chemistry": "NMC",
+    "shape": "cylindrical",
+    "sizeM": [
+      0.02125,
+      0.0708,
+      0.02125
+    ],
+    "massKg": 0.0695,
+    "capacityAh": 4.9,
+    "nominalV": 3.63,
+    "minV": 2.5,
+    "maxV": 4.2,
+    "maxChargeA": 4.9,
+    "maxDischargeA": 9.8,
+    "chargeTempC": [
+      0,
+      45
+    ],
+    "dischargeTempC": [
+      -20,
+      60
+    ],
+    "cpJkgK": 960,
+    "resistanceOhm": 0.025,
+    "ocv": [
+      [
+        0,
+        2.75
+      ],
+      [
+        0.05,
+        3.2
+      ],
+      [
+        0.1,
+        3.4
+      ],
+      [
+        0.25,
+        3.55
+      ],
+      [
+        0.5,
+        3.72
+      ],
+      [
+        0.75,
+        3.92
+      ],
+      [
+        0.9,
+        4.06
+      ],
+      [
+        1,
+        4.2
+      ]
+    ],
+    "cost": 1,
+    "source": "https://power.tenergy.com/content/datasheet/30296_datasheet.pdf",
+    "status": "Datasheet + assumptions",
+    "provenance": {
+      "identity": "Samsung SDI Ver.2 V1.0, 2021-10-21, §§3.1–3.16",
+      "chemistry": "NMC designation from VoltTwin proposal p2; Samsung spec describes rechargeable Li-ion.",
+      "sizeM": "Datasheet maximum diameter and height, including terminals.",
+      "massKg": "Maximum mass from datasheet, 69.5 g.",
+      "capacityAh": "Minimum standard-discharge capacity at 0.2C (4.900 Ah); rated minimum at 1C is 4.753 Ah.",
+      "nominalV": "Samsung SDI Ver.2 V1.0, 2021-10-21, §§3.1–3.16",
+      "minV": "Samsung SDI Ver.2 V1.0, 2021-10-21, §§3.1–3.16",
+      "maxV": "Samsung SDI Ver.2 V1.0, 2021-10-21, §§3.1–3.16",
+      "maxChargeA": "4.90 A maximum; standard 2.45 A. Maximum rate is outside cycle-life test conditions.",
+      "maxDischargeA": "Samsung SDI Ver.2 V1.0, 2021-10-21, §§3.1–3.16, continuous rating.",
+      "chargeTempC": "Samsung SDI Ver.2 V1.0, 2021-10-21, §§3.1–3.16, ambient rating. Also used as a conservative lumped-cell screen.",
+      "dischargeTempC": "Samsung SDI Ver.2 V1.0, 2021-10-21, §§3.1–3.16, ambient rating. Also used as a conservative lumped-cell screen.",
+      "ocv": "Illustrative 25 °C open-circuit voltage knots, linear interpolation over SOC 0–1. No temperature correction or measured fit.",
+      "resistanceOhm": "Proposal p2 fixed effective DC R = 25 mΩ; uncalibrated.",
+      "cpJkgK": "Engineering assumption, constant bulk specific heat; no calorimetry.",
+      "cost": "Comparative cost unit (CU) assumption, 2026-12-05. One 50E cell = 1 CU. No procurement quote.",
+      "missing": "Measured OCV/DC resistance versus SOC and temperature, entropic coefficient, validated thermal contacts, and lot statistics.",
+      "compatibility": "Pack Network Rint. PyBaMM Chen2020 is a separate LG M50 reference study."
+    }
+  },
+  "series": 13,
+  "parallel": 9,
+  "cells": [
+    {
+      "id": "C001",
+      "group": 0,
+      "positionM": [
+        -0.1425,
+        0.0404,
+        -0.095
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C002",
+      "group": 0,
+      "positionM": [
+        -0.1425,
+        0.0404,
+        -0.07125
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C003",
+      "group": 0,
+      "positionM": [
+        -0.1425,
+        0.0404,
+        -0.0475
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C004",
+      "group": 0,
+      "positionM": [
+        -0.1425,
+        0.0404,
+        -0.02375
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C005",
+      "group": 0,
+      "positionM": [
+        -0.1425,
+        0.0404,
+        0.0
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C006",
+      "group": 0,
+      "positionM": [
+        -0.1425,
+        0.0404,
+        0.02375
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C007",
+      "group": 0,
+      "positionM": [
+        -0.1425,
+        0.0404,
+        0.0475
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C008",
+      "group": 0,
+      "positionM": [
+        -0.1425,
+        0.0404,
+        0.07125
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C009",
+      "group": 0,
+      "positionM": [
+        -0.1425,
+        0.0404,
+        0.095
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C010",
+      "group": 1,
+      "positionM": [
+        -0.11875,
+        0.0404,
+        -0.095
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C011",
+      "group": 1,
+      "positionM": [
+        -0.11875,
+        0.0404,
+        -0.07125
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C012",
+      "group": 1,
+      "positionM": [
+        -0.11875,
+        0.0404,
+        -0.0475
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C013",
+      "group": 1,
+      "positionM": [
+        -0.11875,
+        0.0404,
+        -0.02375
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C014",
+      "group": 1,
+      "positionM": [
+        -0.11875,
+        0.0404,
+        0.0
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C015",
+      "group": 1,
+      "positionM": [
+        -0.11875,
+        0.0404,
+        0.02375
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C016",
+      "group": 1,
+      "positionM": [
+        -0.11875,
+        0.0404,
+        0.0475
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C017",
+      "group": 1,
+      "positionM": [
+        -0.11875,
+        0.0404,
+        0.07125
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C018",
+      "group": 1,
+      "positionM": [
+        -0.11875,
+        0.0404,
+        0.095
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C019",
+      "group": 2,
+      "positionM": [
+        -0.095,
+        0.0404,
+        -0.095
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C020",
+      "group": 2,
+      "positionM": [
+        -0.095,
+        0.0404,
+        -0.07125
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C021",
+      "group": 2,
+      "positionM": [
+        -0.095,
+        0.0404,
+        -0.0475
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C022",
+      "group": 2,
+      "positionM": [
+        -0.095,
+        0.0404,
+        -0.02375
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C023",
+      "group": 2,
+      "positionM": [
+        -0.095,
+        0.0404,
+        0.0
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C024",
+      "group": 2,
+      "positionM": [
+        -0.095,
+        0.0404,
+        0.02375
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C025",
+      "group": 2,
+      "positionM": [
+        -0.095,
+        0.0404,
+        0.0475
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C026",
+      "group": 2,
+      "positionM": [
+        -0.095,
+        0.0404,
+        0.07125
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C027",
+      "group": 2,
+      "positionM": [
+        -0.095,
+        0.0404,
+        0.095
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C028",
+      "group": 3,
+      "positionM": [
+        -0.07125,
+        0.0404,
+        -0.095
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C029",
+      "group": 3,
+      "positionM": [
+        -0.07125,
+        0.0404,
+        -0.07125
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C030",
+      "group": 3,
+      "positionM": [
+        -0.07125,
+        0.0404,
+        -0.0475
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C031",
+      "group": 3,
+      "positionM": [
+        -0.07125,
+        0.0404,
+        -0.02375
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C032",
+      "group": 3,
+      "positionM": [
+        -0.07125,
+        0.0404,
+        0.0
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C033",
+      "group": 3,
+      "positionM": [
+        -0.07125,
+        0.0404,
+        0.02375
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C034",
+      "group": 3,
+      "positionM": [
+        -0.07125,
+        0.0404,
+        0.0475
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C035",
+      "group": 3,
+      "positionM": [
+        -0.07125,
+        0.0404,
+        0.07125
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C036",
+      "group": 3,
+      "positionM": [
+        -0.07125,
+        0.0404,
+        0.095
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C037",
+      "group": 4,
+      "positionM": [
+        -0.0475,
+        0.0404,
+        -0.095
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C038",
+      "group": 4,
+      "positionM": [
+        -0.0475,
+        0.0404,
+        -0.07125
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C039",
+      "group": 4,
+      "positionM": [
+        -0.0475,
+        0.0404,
+        -0.0475
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C040",
+      "group": 4,
+      "positionM": [
+        -0.0475,
+        0.0404,
+        -0.02375
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C041",
+      "group": 4,
+      "positionM": [
+        -0.0475,
+        0.0404,
+        0.0
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C042",
+      "group": 4,
+      "positionM": [
+        -0.0475,
+        0.0404,
+        0.02375
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C043",
+      "group": 4,
+      "positionM": [
+        -0.0475,
+        0.0404,
+        0.0475
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C044",
+      "group": 4,
+      "positionM": [
+        -0.0475,
+        0.0404,
+        0.07125
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C045",
+      "group": 4,
+      "positionM": [
+        -0.0475,
+        0.0404,
+        0.095
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C046",
+      "group": 5,
+      "positionM": [
+        -0.02375,
+        0.0404,
+        -0.095
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C047",
+      "group": 5,
+      "positionM": [
+        -0.02375,
+        0.0404,
+        -0.07125
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C048",
+      "group": 5,
+      "positionM": [
+        -0.02375,
+        0.0404,
+        -0.0475
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C049",
+      "group": 5,
+      "positionM": [
+        -0.02375,
+        0.0404,
+        -0.02375
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C050",
+      "group": 5,
+      "positionM": [
+        -0.02375,
+        0.0404,
+        0.0
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C051",
+      "group": 5,
+      "positionM": [
+        -0.02375,
+        0.0404,
+        0.02375
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C052",
+      "group": 5,
+      "positionM": [
+        -0.02375,
+        0.0404,
+        0.0475
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C053",
+      "group": 5,
+      "positionM": [
+        -0.02375,
+        0.0404,
+        0.07125
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C054",
+      "group": 5,
+      "positionM": [
+        -0.02375,
+        0.0404,
+        0.095
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C055",
+      "group": 6,
+      "positionM": [
+        0.0,
+        0.0404,
+        -0.095
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C056",
+      "group": 6,
+      "positionM": [
+        0.0,
+        0.0404,
+        -0.07125
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C057",
+      "group": 6,
+      "positionM": [
+        0.0,
+        0.0404,
+        -0.0475
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C058",
+      "group": 6,
+      "positionM": [
+        0.0,
+        0.0404,
+        -0.02375
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C059",
+      "group": 6,
+      "positionM": [
+        0.0,
+        0.0404,
+        0.0
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C060",
+      "group": 6,
+      "positionM": [
+        0.0,
+        0.0404,
+        0.02375
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C061",
+      "group": 6,
+      "positionM": [
+        0.0,
+        0.0404,
+        0.0475
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C062",
+      "group": 6,
+      "positionM": [
+        0.0,
+        0.0404,
+        0.07125
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C063",
+      "group": 6,
+      "positionM": [
+        0.0,
+        0.0404,
+        0.095
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C064",
+      "group": 7,
+      "positionM": [
+        0.02375,
+        0.0404,
+        -0.095
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C065",
+      "group": 7,
+      "positionM": [
+        0.02375,
+        0.0404,
+        -0.07125
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C066",
+      "group": 7,
+      "positionM": [
+        0.02375,
+        0.0404,
+        -0.0475
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C067",
+      "group": 7,
+      "positionM": [
+        0.02375,
+        0.0404,
+        -0.02375
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C068",
+      "group": 7,
+      "positionM": [
+        0.02375,
+        0.0404,
+        0.0
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C069",
+      "group": 7,
+      "positionM": [
+        0.02375,
+        0.0404,
+        0.02375
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C070",
+      "group": 7,
+      "positionM": [
+        0.02375,
+        0.0404,
+        0.0475
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C071",
+      "group": 7,
+      "positionM": [
+        0.02375,
+        0.0404,
+        0.07125
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C072",
+      "group": 7,
+      "positionM": [
+        0.02375,
+        0.0404,
+        0.095
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C073",
+      "group": 8,
+      "positionM": [
+        0.0475,
+        0.0404,
+        -0.095
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C074",
+      "group": 8,
+      "positionM": [
+        0.0475,
+        0.0404,
+        -0.07125
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C075",
+      "group": 8,
+      "positionM": [
+        0.0475,
+        0.0404,
+        -0.0475
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C076",
+      "group": 8,
+      "positionM": [
+        0.0475,
+        0.0404,
+        -0.02375
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C077",
+      "group": 8,
+      "positionM": [
+        0.0475,
+        0.0404,
+        0.0
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C078",
+      "group": 8,
+      "positionM": [
+        0.0475,
+        0.0404,
+        0.02375
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C079",
+      "group": 8,
+      "positionM": [
+        0.0475,
+        0.0404,
+        0.0475
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C080",
+      "group": 8,
+      "positionM": [
+        0.0475,
+        0.0404,
+        0.07125
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C081",
+      "group": 8,
+      "positionM": [
+        0.0475,
+        0.0404,
+        0.095
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C082",
+      "group": 9,
+      "positionM": [
+        0.07125,
+        0.0404,
+        -0.095
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C083",
+      "group": 9,
+      "positionM": [
+        0.07125,
+        0.0404,
+        -0.07125
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C084",
+      "group": 9,
+      "positionM": [
+        0.07125,
+        0.0404,
+        -0.0475
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C085",
+      "group": 9,
+      "positionM": [
+        0.07125,
+        0.0404,
+        -0.02375
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C086",
+      "group": 9,
+      "positionM": [
+        0.07125,
+        0.0404,
+        0.0
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C087",
+      "group": 9,
+      "positionM": [
+        0.07125,
+        0.0404,
+        0.02375
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C088",
+      "group": 9,
+      "positionM": [
+        0.07125,
+        0.0404,
+        0.0475
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C089",
+      "group": 9,
+      "positionM": [
+        0.07125,
+        0.0404,
+        0.07125
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C090",
+      "group": 9,
+      "positionM": [
+        0.07125,
+        0.0404,
+        0.095
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C091",
+      "group": 10,
+      "positionM": [
+        0.095,
+        0.0404,
+        -0.095
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C092",
+      "group": 10,
+      "positionM": [
+        0.095,
+        0.0404,
+        -0.07125
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C093",
+      "group": 10,
+      "positionM": [
+        0.095,
+        0.0404,
+        -0.0475
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C094",
+      "group": 10,
+      "positionM": [
+        0.095,
+        0.0404,
+        -0.02375
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C095",
+      "group": 10,
+      "positionM": [
+        0.095,
+        0.0404,
+        0.0
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C096",
+      "group": 10,
+      "positionM": [
+        0.095,
+        0.0404,
+        0.02375
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C097",
+      "group": 10,
+      "positionM": [
+        0.095,
+        0.0404,
+        0.0475
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C098",
+      "group": 10,
+      "positionM": [
+        0.095,
+        0.0404,
+        0.07125
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C099",
+      "group": 10,
+      "positionM": [
+        0.095,
+        0.0404,
+        0.095
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C100",
+      "group": 11,
+      "positionM": [
+        0.11875,
+        0.0404,
+        -0.095
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C101",
+      "group": 11,
+      "positionM": [
+        0.11875,
+        0.0404,
+        -0.07125
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C102",
+      "group": 11,
+      "positionM": [
+        0.11875,
+        0.0404,
+        -0.0475
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C103",
+      "group": 11,
+      "positionM": [
+        0.11875,
+        0.0404,
+        -0.02375
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C104",
+      "group": 11,
+      "positionM": [
+        0.11875,
+        0.0404,
+        0.0
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C105",
+      "group": 11,
+      "positionM": [
+        0.11875,
+        0.0404,
+        0.02375
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C106",
+      "group": 11,
+      "positionM": [
+        0.11875,
+        0.0404,
+        0.0475
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C107",
+      "group": 11,
+      "positionM": [
+        0.11875,
+        0.0404,
+        0.07125
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C108",
+      "group": 11,
+      "positionM": [
+        0.11875,
+        0.0404,
+        0.095
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C109",
+      "group": 12,
+      "positionM": [
+        0.1425,
+        0.0404,
+        -0.095
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C110",
+      "group": 12,
+      "positionM": [
+        0.1425,
+        0.0404,
+        -0.07125
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C111",
+      "group": 12,
+      "positionM": [
+        0.1425,
+        0.0404,
+        -0.0475
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C112",
+      "group": 12,
+      "positionM": [
+        0.1425,
+        0.0404,
+        -0.02375
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C113",
+      "group": 12,
+      "positionM": [
+        0.1425,
+        0.0404,
+        0.0
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C114",
+      "group": 12,
+      "positionM": [
+        0.1425,
+        0.0404,
+        0.02375
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C115",
+      "group": 12,
+      "positionM": [
+        0.1425,
+        0.0404,
+        0.0475
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C116",
+      "group": 12,
+      "positionM": [
+        0.1425,
+        0.0404,
+        0.07125
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    },
+    {
+      "id": "C117",
+      "group": 12,
+      "positionM": [
+        0.1425,
+        0.0404,
+        0.095
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "polarity": 1
+    }
+  ],
+  "layout": {
+    "kind": "grid",
+    "gapM": 0.0025,
+    "layers": 1
+  },
+  "enclosure": {
+    "shape": "rectangle",
+    "sizeM": [
+      0.31625,
+      0.0808,
+      0.22125
+    ],
+    "polygon": [],
+    "wallM": 0.002
+  },
+  "cooling": {
+    "mode": "air",
+    "hWm2K": 35,
+    "direction": "x",
+    "flowKgs": 0.02,
+    "inletC": 25,
+    "contactWk": 0.15,
+    "fanW": 3
+  },
+  "sensors": [
+    {
+      "id": "edge",
+      "cellId": "C001"
+    },
+    {
+      "id": "centre",
+      "cellId": "C059"
+    }
+  ],
+  "scenario": {
+    "name": "Proposal · hot charge",
+    "ambientC": 35,
+    "initialC": 35,
+    "initialSoc": 0.1,
+    "targetSoc": 1.0,
+    "seed": 42,
+    "variationPct": 0,
+    "ambientRampC": 0,
+    "solarW": 0,
+    "fanFailureS": null,
+    "sampleS": 30,
+    "maxStepS": 2,
+    "steps": [
+      {
+        "kind": "charge",
+        "rateC": 1,
+        "durationS": 7200
+      },
+      {
+        "kind": "cv",
+        "cutoffC": 0.05,
+        "durationS": 7200
+      }
+    ],
+    "repeats": 1
+  },
+  "limits": {
+    "massKg": 15,
+    "peakC": 55,
+    "nominalV": [
+      45,
+      51
+    ],
+    "minUsableWh": 1800,
+    "maxChargeMin": 90
+  }
+}

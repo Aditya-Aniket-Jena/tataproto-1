@@ -1,0 +1,30 @@
+{
+  "name": "volttwin-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc -p tsconfig.json --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "node tests/e2e/walkthrough.mjs",
+    "test:layouts": "node --test tests/domain/layouts.test.mjs",
+    "test:diagnostics": "node --test tests/domain/diagnostics.test.mjs",
+    "test:credibility": "node --test tests/domain/credibility.test.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "0.460.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-isokit": "0.6.0",
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.32",
+    "@types/react-dom": "18.3.7",
+    "@types/three": "0.169.0",
+    "playwright-core": "1.65.2",
+    "typescript": "5.9.3",
+    "vite": "5.4.21"
+  }
+}
