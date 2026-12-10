@@ -1,10 +1,11 @@
 import {useMemo} from 'react'
 import type {ReactNode} from 'react'
-import {Activity,Battery,Clock3,Flame,Gauge,Layers3,Thermometer,Zap} from 'lucide-react'
+import {Activity,Battery,Clock3,Flame,Gauge,Layers3,LayoutGrid,Split,Thermometer,Zap} from 'lucide-react'
 import type {Check,Frame,Point,RecordRun} from '@contracts'
 import {clock,fmt,isNumber} from './analysis'
 import {activeCeiling,cellReadings,controlColor,controlSegments,temperatureBins,temperatureColor} from './diagnostics'
 import SignalChart from './SignalChart'
+import {CurrentSharing,LayoutHeatmap} from './CellCharts'
 import type {Signal} from './SignalChart'
 import './dashboard.css'
 
@@ -94,6 +95,12 @@ export default function Dashboard({run,index,onIndex,selected,onSelect,canSelect
           return <button key={i} disabled={!canSelect||!n} aria-label={`${n} cells from ${fmt(bin.low,2)} to ${fmt(bin.high,2)} °C`} onClick={()=>{const hottest=bin.cells.reduce((a,b)=>a.temperature>b.temperature?a:b);select([hottest.id])}}><span className="vx-bin-count">{n}</span><span className="vx-bin-track"><i style={{height:height+'%',background:colors((bin.low+bin.high)/2)}}/></span></button>
         })}</div><div className="vx-hist-axis"><span>{fmt(bins[0].low,2)} °C</span><span>Cell temperature</span><span>{fmt(bins.at(-1)!.high,2)} °C</span></div><p className="vx-footnote">Each cell is counted once. Select a bar to inspect its hottest cell.</p></>:<p className="vx-no-data">Cell temperatures are unavailable.</p>}
       </Panel>
+      {run.result.cellIds.length>1&&<Panel title="Cell temperature by position" subtitle={`Physical top view at ${clock(frame.t)}`} icon={LayoutGrid} badge={run.design.cooling?.mode}>
+        <LayoutHeatmap run={run} frame={frame} selected={selected} onSelect={select} canSelect={canSelect} color={colors}/>
+      </Panel>}
+      {run.result.cellIds.length>1&&<Panel title="Current sharing" subtitle={`Branch currents at ${clock(frame.t)}`} icon={Split}>
+        <CurrentSharing run={run} frame={frame} selected={selected} onSelect={select} canSelect={canSelect}/>
+      </Panel>}
       <Panel title="Controller timeline" subtitle="Recorded states across elapsed time" icon={Clock3} badge={clock(timelineEnd-timelineStart)}>
         {segments.length?<><div className="vx-control-track" role="group" aria-label="Controller state timeline">{segments.map((s,i)=><button key={i} style={{width:100*(s.to-s.from)/duration+'%',background:controlColor(s.state)}} aria-label={`${s.state} from ${clock(s.from)} to ${clock(s.to)}`} title={`${s.state} · ${clock(s.from)}–${clock(s.to)}`} onClick={()=>onIndex(s.index)}/>)}</div><div className="vx-timeline-cursor" style={{left:`${Math.max(0,Math.min(100,(frame.t-timelineStart)/duration*100))}%`}}/><div className="vx-hist-axis"><span>{clock(timelineStart)}</span><span>Selected {clock(frame.t)}</span><span>{clock(timelineEnd)}</span></div><div className="vx-state-legend">{[...new Set(segments.map(s=>s.state))].map(state=><span key={state}><i style={{background:controlColor(state)}}/>{state}</span>)}</div><p className="vx-footnote">States hold between recorded samples. Select a segment to inspect its start.</p></>:<p className="vx-no-data">No elapsed state intervals recorded.</p>}
       </Panel>

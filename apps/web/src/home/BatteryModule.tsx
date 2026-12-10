@@ -1,159 +1,217 @@
-import {type CSSProperties, useEffect, useRef, useState} from 'react'
-import {Box, Cursor, curve, Glow, Plate, Press, path, playSound, project, Ripple, Signal, useDemoTap, type Vec3} from 'react-isokit'
+import {type CSSProperties, type ReactNode, useEffect, useRef, useState} from 'react'
+import {Box, Cursor, Plate, Press, playSound, project, Ripple, useDemoTap, type Vec3} from 'react-isokit'
 import 'react-isokit/styles.css'
 
-/* An isometric battery module whose lid lifts to show a per-cell temperature map.
- * Hovering peeks the lid; pressing it opens the module and runs a sample charge.
- * The first time the figure scrolls into view, a guided cursor presses it once. */
+/* Exploded view of the baseline 13S9P module (117 cylindrical cells), drawn in the
+ * react-isokit line style. Hovering the figure lifts every layer out of the enclosure
+ * and labels it; pressing the cover pins the exploded view open or closes it again.
+ * The first time the figure scrolls into view, a guided cursor opens it once. */
 
 type Phase = 'sealed' | 'open' | 'closed'
 
-const BASE = {x:0, y:0, z:0, w:224, d:150, h:8}
-const TRAY = {x:18, y:28, z:BASE.h, w:132, d:88, h:30}
-const LID = {x:TRAY.x, y:TRAY.y, z:TRAY.z + TRAY.h, w:TRAY.w, d:TRAY.d, h:8}
-const LIFT = 52
-const POST = {x:184, y:18, z:BASE.h, w:32, d:24, h:62}
-const CAP = {x:181, y:15, z:POST.z + POST.h, w:38, d:30, h:5}
-const GROUND = BASE.h + 0.6
-
-// 9 × 5 visible cells on the tray's top face (stylised; the real baseline is 13S9P).
-const COLS = 9, ROWS = 5, PITCH = 13, CELL_R = 4.9
-const OX = (TRAY.w - (COLS - 1) * PITCH) / 2, OY = (TRAY.d - (ROWS - 1) * PITCH) / 2
-const stops = ['#2c6fb3', '#3fa7a0', '#e8c547', '#e07b39', '#b8333a']
-function heat(x:number) {
-  const v = Math.max(0, Math.min(1, x)) * (stops.length - 1), k = Math.min(stops.length - 2, Math.floor(v)), f = v - k
-  const a = stops[k].match(/\w\w/g)!.map(h => parseInt(h, 16)), b = stops[k + 1].match(/\w\w/g)!.map(h => parseInt(h, 16))
-  return `rgb(${a.map((c, i) => Math.round(c + (b[i] - c) * f)).join(',')})`
-}
-// Sample field: the middle of the pack runs hottest, as in a passively cooled module.
-const CELLS = Array.from({length:COLS * ROWS}, (_, i) => {
-  const c = i % COLS, r = Math.floor(i / COLS)
-  const t = 40.7 + 2.4 * Math.exp(-((c - 4) ** 2) / 9 - ((r - 2) ** 2) / 3)
-  return {c, r, t, k:Math.abs(c - 4) + Math.abs(r - 2)}
+// Footprint follows the baseline enclosure (316 × 221 mm), x along the long side.
+const W = 143, D = 100, WALL = 3, TUB_H = 52, FLOOR = 3, GAP = 13
+const IN = {x:WALL, y:WALL, w:W - 2 * WALL, d:D - 2 * WALL}
+const COLS = 13, ROWS = 9, PITCH = 10.4, CELL_R = 4.5
+const OX = (IN.w - (COLS - 1) * PITCH) / 2, OY = (IN.d - (ROWS - 1) * PITCH) / 2
+const GRID = Array.from({length:COLS * ROWS}, (_, i) => ({c:i % COLS, r:Math.floor(i / COLS)}))
+// Busbar strips join neighbouring series groups: column 0 alone, then pairs (1,2) … (11,12).
+// The BMS board sits towards the front edge so it stays visible below the raised cover.
+const BMS = {x:30, y:58, w:58, d:30}
+const BUS_STRIPS = Array.from({length:7}, (_, k) => {
+  const a = k === 0 ? 0 : 2 * k - 1, b = 2 * k, x = IN.x + OX + a * PITCH - 3.6
+  return {a, b, x, w:(b - a) * PITCH + 7.2}
 })
-const T_MIN = Math.min(...CELLS.map(c => c.t)), T_MAX = Math.max(...CELLS.map(c => c.t))
 
-// Cable from the controller post to the module's side terminal.
-const TERMINAL:Vec3 = [TRAY.x + TRAY.w, TRAY.y + TRAY.d - 22, TRAY.z + 18]
-const GLAND:Vec3 = [POST.x + 12, POST.y + POST.d, POST.z + 4]
-const LEAD_POINTS:readonly Vec3[] = [
-  TERMINAL,
-  [TERMINAL[0] + 7, TERMINAL[1], TERMINAL[2]],
-  ...curve([TERMINAL[0] + 7, TERMINAL[1], TERMINAL[2]], [TERMINAL[0] + 14, TERMINAL[1] + 4, GROUND + 6], [TERMINAL[0] + 14, TERMINAL[1] + 12, GROUND], [TERMINAL[0] + 22, TERMINAL[1] + 14, GROUND], 14),
-  ...curve([TERMINAL[0] + 22, TERMINAL[1] + 14, GROUND], [GLAND[0] - 2, TERMINAL[1] + 16, GROUND], [GLAND[0], GLAND[1] + 8, GROUND], [GLAND[0], GLAND[1] + 3, GROUND + 1], 12),
-  [GLAND[0], GLAND[1] + 1, GLAND[2] - 1],
-  GLAND,
-]
-const LEAD = path(LEAD_POINTS)
-const SIGNAL_PATH = [...LEAD_POINTS].reverse()
-
-const [LIFT_X, LIFT_Y] = project(0, 0, LIFT)
-const LIFT_STYLE = {'--lift-x':`${LIFT_X}px`, '--lift-y':`${LIFT_Y}px`} as CSSProperties
-const OPEN_MS = 520, SIGNAL_MS = 620, SETTLE_MS = OPEN_MS + SIGNAL_MS
-const SEGMENTS = [0, 1, 2, 3, 4] as const
-const READOUTS:Record<Phase, string> = {
-  sealed:'module sealed · press the lid',
-  open:`sample charge · peak ${T_MAX.toFixed(1)} °C · spread ${(T_MAX - T_MIN).toFixed(1)} °C`,
-  closed:'lid closed · press to inspect again',
+// Internal layers bottom to top. Assembled, they sit inside the tub and the cover rests
+// on its rim. Exploded, each one rises so that GAP separates it from the layer below.
+const STACK = [
+  ['sink', 7], ['tim', 1.6], ['lower', 3], ['cells', 30], ['upper', 3], ['bus', 1.2], ['bms', 2.4], ['cover', 5],
+] as const
+type LayerId = typeof STACK[number][0]
+const L = {} as Record<LayerId, {z:number; h:number; lift:number; i:number}>
+{
+  let assembled = FLOOR, exploded = TUB_H + GAP
+  STACK.forEach(([id, h], i) => {
+    // The cover rises further, so the BMS board underneath stays in view.
+    if (id === 'cover') {assembled = TUB_H; exploded += GAP * 1.5}
+    L[id] = {z:assembled, h, lift:exploded - assembled, i:i + 1}
+    assembled += h; exploded += h + GAP
+  })
 }
+// The enclosure drops by half the cover's travel, so both states stay centred.
+const SHIFT = Math.round(L.cover.lift / 2)
+
+// Callout columns sit just outside the module's left and right corners.
+const XL = project(0, D, 0)[0] - 16, XR = project(W, 0, 0)[0] + 16
+const VIEW = {x:-202, y:-L.cover.lift + SHIFT - 64, w:424, h:0}
+VIEW.h = project(W, D, 0)[1] + SHIFT + 10 - VIEW.y
+// Closed, the assembled module is scaled up about its own centre and moved to the middle of
+// the view, so it fills the card; exploding returns it to 1× so every layer and label fits.
+const CLOSED_SCALE = 1.45
+const MOD = {cx:(project(0, D, 0)[0] + project(W, 0, 0)[0]) / 2, cy:(project(0, 0, TUB_H + 5)[1] + project(W, D, 0)[1]) / 2}
+// Nudged down-left so the corner readout on the hero card clears the cover.
+const CLOSED = {dx:VIEW.x + VIEW.w / 2 - MOD.cx - 26, dy:VIEW.y + VIEW.h / 2 - MOD.cy + 36}
+
+const DEMO_HOLD_MS = 2800
+const READOUTS:Record<Phase, string> = {
+  sealed:'13S9P · 117 cells · hover to open',
+  open:'117 × Samsung INR21700-50E · 10.39 kg module',
+  closed:'13S9P · 117 cells · move away, then hover',
+}
+
+function Callout({at, side, i, children}:{at:Vec3; side:'L' | 'R'; i:number; children:ReactNode}) {
+  const [x, y] = project(...at), col = side === 'L' ? XL : XR, s = side === 'L' ? -1 : 1
+  return <g className="bm-callout" style={{'--i':i} as CSSProperties} aria-hidden="true">
+    <circle className="bm-callout-dot" cx={x} cy={y} r={1.4}/>
+    <path className="bm-callout-line" d={`M${x} ${y}L${x + s * 5} ${y - 5}H${col}`}/>
+    <text className="bm-callout-text" x={col + s * 4} y={y - 5} textAnchor={side === 'L' ? 'end' : 'start'} dominantBaseline="middle">{children}</text>
+  </g>
+}
+
+function Layer({id, children}:{id:LayerId; children:ReactNode}) {
+  return <g className="bm-layer" style={{'--lift':`${-L[id].lift}px`, '--i':L[id].i} as CSSProperties}>{children}</g>
+}
+
+const holes = (r:number) => GRID.map(({c, r:row}) => <circle key={`${c}-${row}`} className="ik-well" cx={OX + c * PITCH} cy={OY + row * PITCH} r={r}/>)
+const mid = (id:LayerId) => L[id].z + L[id].h / 2
+const leftOf = (id:LayerId):Vec3 => [IN.x, IN.y + IN.d, mid(id)]
+const rightOf = (id:LayerId):Vec3 => [IN.x + IN.w, IN.y, mid(id)]
 
 export default function BatteryModule() {
   const [run, setRun] = useState<{phase:Phase; step:number}>({phase:'sealed', step:0})
   const stop = useRef(() => {}), timer = useRef(0)
   useEffect(() => () => {window.clearTimeout(timer.current); stop.current()}, [])
   const {phase, step} = run, open = phase === 'open'
+
   const toggle = (audible:boolean) => {
     window.clearTimeout(timer.current); stop.current()
     const next:Phase = open ? 'closed' : 'open'
-    if (audible && next === 'open') {
-      stop.current = playSound('whoosh')
-      timer.current = window.setTimeout(() => {stop.current = playSound('charge', {duration:SIGNAL_MS / 1000})}, OPEN_MS)
-    }
-    if (audible && next === 'closed') stop.current = playSound('latch')
+    if (audible) stop.current = playSound(next === 'open' ? 'whoosh' : 'latch')
     setRun({phase:next, step:step + 1})
   }
-  const demo = useDemoTap(() => {if (phase === 'sealed') toggle(false)}, {delay:900})
+  // The guided demo opens the module, then lets it settle back so hovering takes over.
+  const demo = useDemoTap(() => {
+    if (phase !== 'sealed') return
+    toggle(false)
+    timer.current = window.setTimeout(() => setRun(r => r.phase === 'open' ? {phase:'sealed', step:r.step + 1} : r), DEMO_HOLD_MS)
+  }, {delay:900})
   const press = () => {demo.dismiss(); toggle(true)}
 
+  const cover = L.cover, cz = cover.z + cover.h
   return <Plate {...demo.plate}
-    fig="VoltTwin" name="Battery module" hint={open ? 'Press the lid to close' : 'Hover, then press the lid'}
-    readout={READOUTS[phase]} className="bm-plate" data-open={open} credit={false}
-    style={{'--bm-open':`${OPEN_MS}ms`, '--bm-settle':`${SETTLE_MS}ms`} as CSSProperties}
-    fit={[BASE, {...LID, h:LID.h + LIFT}, {...CAP, z:0, h:CAP.z + CAP.h}]} aspect={1.45}
-    label="An isometric battery module on a test plate, cabled to a controller post. Press the lid to lift it: the cells underneath light up as a temperature map from a sample charge, a signal runs from the controller to the module and the controller screen shows the peak cell temperature. Press again to close the lid.">
+    fig="VoltTwin" name="Battery module · exploded view"
+    hint={open ? 'Press the cover to close' : 'Hover to explode · press the cover to pin'}
+    readout={READOUTS[phase]} className="bm-plate" credit={false}
+    data-open={open} data-hover={phase !== 'closed'}
+    onPointerLeave={() => {if (phase === 'closed') setRun(r => ({...r, phase:'sealed'}))}}
+    style={{'--shift':`${SHIFT}px`, '--bm-scale':CLOSED_SCALE, '--bm-dx':`${CLOSED.dx}px`, '--bm-dy':`${CLOSED.dy}px`, '--bm-ox':`${MOD.cx}px`, '--bm-oy':`${MOD.cy}px`} as CSSProperties}
+    viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`}
+    label="Exploded view of a 13S9P battery module with 117 cylindrical cells. Hover or press the cover to lift the layers apart: bottom enclosure, aluminium heat sink, thermal interface layer, lower cell holder, the cells, upper cell holder, metallic busbars, BMS circuit board and top cover.">
     <g ref={demo.ref}>
-      <Box {...BASE} r={12} top={<>
-        <path className="ik-detail" d={`M8 ${TRAY.y - 6}H${TRAY.x + TRAY.w + 8}V${TRAY.y + TRAY.d + 6}H8`}/>
-        {[[BASE.w - 10, 10], [BASE.w - 10, BASE.d - 10], [10, BASE.d - 10]].map(([cx, cy]) => <circle key={`${cx}-${cy}`} className="ik-fill" cx={cx} cy={cy} r={1.6}/>)}
-      </>}/>
+      <g className="bm-all">
+        {/* Enclosure, back half: the two far walls and the floor. */}
+        <Box x={0} y={0} z={0} w={WALL} d={D} h={TUB_H} r={1}/>
+        <Box x={0} y={0} z={0} w={W} d={WALL} h={TUB_H} r={1}/>
+        <Box x={IN.x} y={IN.y} z={0} w={IN.w} d={IN.d} h={FLOOR}/>
 
-      {/* Tray with the cell grid on its top face. */}
-      <Box {...TRAY} r={7}
-        top={<>
-          <rect className="ik-well" x={3} y={3} width={TRAY.w - 6} height={TRAY.d - 6} rx={5}/>
-          {CELLS.map(({c, r, t, k}) => <g key={`${c}-${r}`} style={{'--k':k} as CSSProperties}>
-            <Glow on={open} className="bm-lit">
-              <circle className="bm-cell" cx={OX + c * PITCH} cy={OY + r * PITCH} r={CELL_R} style={{'--heat':heat((t - T_MIN) / (T_MAX - T_MIN))} as CSSProperties}/>
-            </Glow>
-            <circle className="ik-detail" cx={OX + c * PITCH} cy={OY + r * PITCH} r={1.5}/>
-          </g>)}
-        </>}
-        front={<>
-          {Array.from({length:6}, (_, k) => <path key={k} className="ik-detail" d={`M${8 + k * 4} 7V${TRAY.h - 7}`}/>)}
-          <text className="ik-label" x={40} y={11}>13S9P · NMC</text>
-          {SEGMENTS.map(k => <g key={k} style={{'--k':k} as CSSProperties}>
-            <Glow on={open} className="bm-lit"><rect className="bm-seg" x={40 + k * 7.4} y={16} width={6} height={3.4} rx={0.9}/></Glow>
-          </g>)}
-          <rect className="ik-detail" x={TRAY.w - 30} y={8} width={20} height={12} rx={2.5}/>
-          <path className="ik-detail" d={`M${TRAY.w - 25} 14h10M${TRAY.w - 20} 11v6`}/>
-        </>}
-        side={<>
-          <circle className="ik-well" cx={22} cy={TRAY.z + TRAY.h - TERMINAL[2]} r={3.4}/>
-          <circle className="ik-fill" cx={22} cy={TRAY.z + TRAY.h - TERMINAL[2]} r={1.1}/>
-          <circle className="ik-well" cx={TRAY.d - 22} cy={TRAY.z + TRAY.h - TERMINAL[2]} r={3.4}/>
-          <path className="ik-detail" d={`M${TRAY.d - 24} ${TRAY.z + TRAY.h - TERMINAL[2]}h4`}/>
-          <path className="ik-detail" d={`M8 ${TRAY.h - 5}H${TRAY.d - 8}`}/>
-        </>}/>
+        <Layer id="sink">
+          <Box x={IN.x} y={IN.y} z={L.sink.z} w={IN.w} d={IN.d} h={L.sink.h} r={2}
+            top={Array.from({length:22}, (_, k) => <path key={k} className="ik-detail" d={`M${4 + k * 6.1} 4V${IN.d - 4}`}/>)}
+            front={Array.from({length:44}, (_, k) => <path key={k} className="ik-detail" d={`M${2.4 + k * 3.05} 1.4V${L.sink.h}`}/>)}
+            side={Array.from({length:30}, (_, k) => <path key={k} className="ik-detail" d={`M${2.4 + k * 3.05} 1.4V${L.sink.h}`}/>)}/>
+          <Callout at={rightOf('sink')} side="R" i={1}>Aluminium heat sink</Callout>
+        </Layer>
 
-      {/* Lid: the part you press. It peeks on hover and lifts when open. */}
-      <g className="bm-lid" style={LIFT_STYLE}>
-        <Press label={open ? 'Close the module lid' : 'Open the module lid'} material="metal" onPress={press} data-hot={!open}>
-          <g><Box {...LID} r={7}
+        <Layer id="tim">
+          <g className="bm-tim"><Box x={IN.x + 2} y={IN.y + 2} z={L.tim.z} w={IN.w - 4} d={IN.d - 4} h={L.tim.h} r={2}
+            top={GRID.filter((_, k) => k % 2 === 0).map(({c, r}) => <circle key={`${c}-${r}`} className="ik-fill bm-speck" cx={OX + c * PITCH} cy={OY + r * PITCH} r={0.5}/>)}/></g>
+          <Callout at={[IN.x + 2, IN.y + IN.d - 2, mid('tim')]} side="L" i={2}>Thermal interface layer</Callout>
+        </Layer>
+
+        <Layer id="lower">
+          <Box x={IN.x} y={IN.y} z={L.lower.z} w={IN.w} d={IN.d} h={L.lower.h} r={2} top={holes(CELL_R - 0.6)}/>
+          <Callout at={rightOf('lower')} side="R" i={3}>Lower cell holder</Callout>
+        </Layer>
+
+        <Layer id="cells">
+          <Box x={IN.x} y={IN.y} z={L.cells.z} w={IN.w} d={IN.d} h={L.cells.h}
             top={<>
-              <rect className="ik-detail" x={10} y={10} width={LID.w - 20} height={LID.d - 20} rx={6}/>
-              <path className="ik-detail" d="M6 0L1 9h4.4L3 16l7-10H5.6L8 0z" transform={`translate(${LID.w / 2 - 5} ${LID.d / 2 - 8})`}/>
-              {[[6, 6], [LID.w - 6, 6], [6, LID.d - 6], [LID.w - 6, LID.d - 6]].map(([cx, cy]) => <circle key={`${cx}-${cy}`} className="ik-fill" cx={cx} cy={cy} r={1.2}/>)}
+              <rect className="ik-well" width={IN.w} height={IN.d}/>
+              {GRID.map(({c, r}) => <g key={`${c}-${r}`}>
+                <circle className="bm-cell-top" cx={OX + c * PITCH} cy={OY + r * PITCH} r={CELL_R}/>
+                <circle className="ik-detail" cx={OX + c * PITCH} cy={OY + r * PITCH} r={1.7}/>
+              </g>)}
             </>}
-            front={<path className="ik-detail" d={`M10 ${LID.h / 2}H${LID.w - 10}`}/>}/></g>
-        </Press>
-        {phase === 'sealed' && demo.phase !== 'aim' && demo.phase !== 'press' ? <Ripple x={LID.x + 20} y={LID.y + 14} z={LID.z + LID.h} w={LID.w - 40} d={LID.d - 28} r={8}/> : null}
+            front={<>
+              <rect className="ik-well" width={IN.w} height={L.cells.h}/>
+              {Array.from({length:COLS}, (_, c) => <rect key={c} className="bm-cyl" x={OX + c * PITCH - CELL_R} y={0.6} width={CELL_R * 2} height={L.cells.h - 1.2} rx={1.4}/>)}
+            </>}
+            side={<>
+              <rect className="ik-well" width={IN.d} height={L.cells.h}/>
+              {Array.from({length:ROWS}, (_, r) => <rect key={r} className="bm-cyl" x={OY + r * PITCH - CELL_R} y={0.6} width={CELL_R * 2} height={L.cells.h - 1.2} rx={1.4}/>)}
+            </>}/>
+          <Callout at={leftOf('cells')} side="L" i={4}>117 cells / 13S9P</Callout>
+        </Layer>
+
+        <Layer id="upper">
+          <Box x={IN.x} y={IN.y} z={L.upper.z} w={IN.w} d={IN.d} h={L.upper.h} r={2} top={holes(CELL_R - 0.6)}/>
+          <Callout at={rightOf('upper')} side="R" i={5}>Upper cell holder</Callout>
+        </Layer>
+
+        <Layer id="bus">
+          {/* One strip per pair of series groups, with the two pack terminals at the ends. */}
+          {BUS_STRIPS.map(({a, b, x, w}) => <Box key={a} x={x} y={IN.y + 3} z={L.bus.z} w={w} d={IN.d - 6} h={L.bus.h} r={1}
+            top={GRID.filter(g => g.c >= a && g.c <= b).map(({c, r}) => <circle key={`${c}-${r}`} className="ik-fill" cx={IN.x + OX + c * PITCH - x} cy={OY + r * PITCH - 3} r={0.8}/>)}/>)}
+          <g className="bm-tab"><Box x={IN.x - 6} y={IN.y + IN.d - 14} z={L.bus.z} w={8} d={7} h={L.bus.h + 0.6} r={1}/></g>
+          <g className="bm-tab"><Box x={IN.x + IN.w - 2} y={IN.y + 6} z={L.bus.z} w={8} d={7} h={L.bus.h + 0.6} r={1}/></g>
+          <Callout at={[IN.x + IN.w + 6, IN.y + 6, mid('bus')]} side="R" i={6}>Metallic busbars</Callout>
+        </Layer>
+
+        <Layer id="bms">
+          <g className="bm-pcb"><Box x={BMS.x} y={BMS.y} z={L.bms.z} w={BMS.w} d={BMS.d} h={L.bms.h} r={1.5}
+            top={<>
+              {[6, 12, 18, 24].map(y => <path key={y} className="ik-detail" d={`M4 ${y}H${y % 12 ? 20 : 30}`}/>)}
+              <path className="ik-detail" d="M36 4V12H52M36 26V18H52"/>
+              {[[4, 4], [54, 4], [4, 26], [54, 26]].map(([cx, cy]) => <circle key={`${cx}-${cy}`} className="ik-fill" cx={cx} cy={cy} r={0.9}/>)}
+            </>}/></g>
+          {[{x:BMS.x + 22, y:BMS.y + 3, w:9, d:8}, {x:BMS.x + 35, y:BMS.y + 4, w:12, d:10}, {x:BMS.x + 8, y:BMS.y + 16, w:10, d:8}, {x:BMS.x + 38, y:BMS.y + 19, w:8, d:6}].map(chip =>
+            <g key={chip.x} className="bm-chip"><Box {...chip} z={L.bms.z + L.bms.h} h={1.8} r={0.6}/></g>)}
+          <Callout at={[BMS.x, BMS.y + BMS.d, mid('bms')]} side="L" i={7}>BMS circuit board</Callout>
+        </Layer>
+
+        <Layer id="cover">
+          <Press label={open ? 'Close the exploded view' : 'Open the exploded view'} material="metal" onPress={press} data-hot={phase === 'sealed'}>
+            <g><Box x={0} y={0} z={cover.z} w={W} d={D} h={cover.h} r={6}
+              top={<>
+                <rect className="ik-detail" x={7} y={7} width={W - 14} height={D - 14} rx={5}/>
+                <text className="bm-brand" x={24} y={46} fontSize={17}>VoltTwin</text>
+                <path className="bm-brand-line" d="M24 53H70"/>
+                <text className="ik-label" x={24} y={62} fontSize={4.6}>13S9P · 117 × 21700</text>
+                {[[5, 5], [W - 5, 5], [5, D - 5], [W - 5, D - 5]].map(([cx, cy]) => <circle key={`${cx}-${cy}`} className="ik-fill" cx={cx} cy={cy} r={1.2}/>)}
+              </>}
+              front={<path className="ik-detail" d={`M8 ${cover.h / 2}H${W - 8}`}/>}/></g>
+          </Press>
+          {phase === 'sealed' && demo.phase !== 'aim' && demo.phase !== 'press' ? <Ripple x={22} y={18} z={cz} w={W - 44} d={D - 36} r={8}/> : null}
+          <Callout at={[W, 0, cover.z + cover.h / 2]} side="R" i={8}>Top cover</Callout>
+        </Layer>
+
+        {/* Enclosure, front half, drawn last so it hides whatever is still inside. */}
+        <Box x={W - WALL} y={0} z={0} w={WALL} d={D} h={TUB_H} r={1}
+          side={<>
+            {Array.from({length:5}, (_, k) => <path key={k} className="ik-detail" d={`M${D - 30 + k * 4} 12V${TUB_H - 12}`}/>)}
+            <path className="ik-detail" d={`M8 ${TUB_H - 5}H${D - 8}`}/>
+          </>}/>
+        <Box x={0} y={D - WALL} z={0} w={W} d={WALL} h={TUB_H} r={1}
+          front={<>
+            <path className="ik-detail" d={`M8 6H${W - 8}`}/>
+            <text className="ik-label" x={10} y={16} fontSize={5}>VOLTTWIN · 13S9P</text>
+            {Array.from({length:6}, (_, k) => <path key={k} className="ik-detail" d={`M${W - 34 + k * 4.5} 14V${TUB_H - 14}`}/>)}
+            <path className="ik-detail" d={`M8 ${TUB_H - 5}H${W - 8}`}/>
+          </>}/>
+        <Callout at={[0, D, 26]} side="L" i={0}>Bottom enclosure</Callout>
+        <Cursor at={[W / 2, D / 2, cz]} phase={demo.phase}/>
       </g>
-
-      {/* Controller post with a screen. */}
-      <Box {...POST} r={5}
-        front={<>
-          <rect className="ik-screen" x={4} y={6} width={POST.w - 8} height={22} rx={3}/>
-          <g key={`s-${step}`} className="ik-enter" style={{animationDelay:`${open ? SETTLE_MS : 0}ms`}}>
-            <text className="ik-screen-text ik-dim" x={7} y={13} fontSize={4.6}>{open ? 'peak cell' : 'standby'}</text>
-          </g>
-          <Glow><g key={`b-${step}`}>{open ? <>
-            <text className="ik-screen-text bm-solving" x={7} y={23} fontSize={5.4}>solving</text>
-            <g className="ik-enter" style={{animationDelay:`${SETTLE_MS}ms`}}><text className="ik-screen-text" x={7} y={23} fontSize={6.4}>{T_MAX.toFixed(1)}°C</text></g>
-          </> : <g className="ik-enter"><text className="ik-screen-text" x={7} y={23} fontSize={6.4}>--.-°C</text></g>}</g></Glow>
-          <Glow on={open} className="bm-lit"><rect className="bm-strip" x={6} y={33} width={POST.w - 12} height={2.6} rx={1.3}/></Glow>
-          <text className="ik-label" x={5} y={45}>BMS</text>
-          {Array.from({length:3}, (_, k) => <path key={k} className="ik-detail" d={`M5 ${50 + k * 3}h${POST.w - 10}`}/>)}
-          <circle className="ik-well" cx={GLAND[0] - POST.x} cy={POST.h - 4} r={2}/>
-        </>}
-        side={<>
-          <rect className="ik-well" x={5} y={18} width={POST.d - 10} height={14} rx={3}/>
-          {Array.from({length:4}, (_, k) => <path key={k} className="ik-detail" d={`M5 ${40 + k * 3}h${POST.d - 10}`}/>)}
-        </>}/>
-      <Box {...CAP} r={5} top={<circle className="ik-detail" cx={CAP.w / 2} cy={CAP.d / 2} r={4.5}/>}/>
-
-      <path className="ik-line" d={LEAD}/>
-      {open ? <Signal key={step} points={SIGNAL_PATH} delay={OPEN_MS} duration={SIGNAL_MS}/> : null}
-      <Cursor at={[LID.x + LID.w / 2, LID.y + LID.d / 2, LID.z + LID.h]} phase={demo.phase}/>
     </g>
   </Plate>
 }

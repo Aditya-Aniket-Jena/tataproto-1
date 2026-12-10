@@ -36,6 +36,8 @@ class Study:
             raise ValueError("Study exceeds the time-step or result-size budget. Increase sample interval or shorten the protocol.")
         self.soc = np.full(self.n, self.sc["initialSoc"], dtype=float)
         self.temp_k = np.full(self.thermal.size, self.sc["initialC"] + K0, dtype=float)
+        self.temp0_k = self.temp_k.copy()
+        self.solar = 0.
         self.sensors = {s["id"]: self.electrical.ids.index(s["cellId"]) for s in design["sensors"]}
         self.t = 0.
         self.delivered = self.accepted = self.loss = self.aux = self.age_hours = 0.
@@ -168,6 +170,7 @@ class Study:
         self.delivered += max(0., wh)
         self.accepted += max(0., -wh)
         self.loss += float(q.sum() * dt / 3600)
+        self.solar += float(self.sc["solarW"] * dt / 3600)
         if self.thermal.mode in ("air", "liquid") and not self.failure:
             self.aux += self.cooling["fanW"] * dt / 3600
         # Normalized equivalent exposure, averaged over cells and time (temperature only).
@@ -339,13 +342,26 @@ class Study:
                             "deliveredWh": self.delivered, "acceptedWh": self.accepted, "lossWh": self.loss,
                             "auxWh": self.aux, "chargeMin": self.charge_min,
                             "ageingIndex": self.age_hours * 3600 / self.t if self.t else initial_age,
-                            "peakCellId": self.peak_id},
+                            "peakCellId": self.peak_id, "heatBalance": _heat_balance(self)},
                 "assumptions": assumptions, "warnings": warnings, "stepSummaries": self.step_summaries,
                 "settings": {"maxStepS": self.dt_max, "sampleS": self.sample_s, "thermalMethod": "backward Euler",
                              "ambientRampHorizonS": self.horizon, "seed": self.sc["seed"], "variationPct": self.sc["variationPct"]},
                 "modelGraph": {"branches": self.n, "thermalNodes": self.thermal.size,
                                "thermalInterfaces": self.thermal.edges, "packResistanceOhm": self.electrical.pack_r},
                 "parameterSource": self.cell["source"], "parameterProvenance": self.cell["provenance"]}
+
+
+def _heat_balance(study):
+    # Where the generated heat ended up. Stored heat is each thermal node's capacity times its
+    # temperature rise over the run; backward Euler conserves energy exactly, so the remainder
+    # is the heat that left through the ambient and coolant boundaries (negative if it entered).
+    caps = study.thermal.running.capacities
+    rise = study.temp_k - study.temp0_k
+    cells = float(caps[:study.n] @ rise[:study.n] / 3600)
+    enclosure = float(caps[study.n:] @ rise[study.n:] / 3600)
+    generated = study.loss + study.solar
+    return {"generatedWh": generated, "solarWh": study.solar, "cellsWh": cells,
+            "enclosureWh": enclosure, "removedWh": generated - cells - enclosure}
 
 
 def run_network(design, progress=None, cancelled=None):

@@ -4,6 +4,7 @@ import type {RecordRun,ResultsProps} from '@contracts'
 import {fmt,compareCandidates,defaultWeights,primaryIds,profileLabel,protocolLabel,recommendation,slotOf,type Candidate,type Weights} from './analysis'
 import {Reference,Status} from './Common'
 import ComparisonVisuals from './ComparisonVisuals'
+import DecisionCharts from './DecisionCharts'
 import './comparison.css'
 import {downloadReport} from './report'
 
@@ -57,6 +58,7 @@ export default function Comparison(p:ResultsProps){
       <details className="vr-details"><summary><SlidersHorizontal size={14}/>Preference weights</summary><p>Among feasible designs, the lowest mass, estimated cost and peak temperature each earn full utility. Equal values earn the same utility. The normalized total uses the sum of these weights.</p><div className="vr-weight-grid">{(['mass','cost','temperature'] as const).map(key=><label key={key}>{key==='mass'?'Mass':key==='cost'?'BOM estimate':'Peak temperature'} <output>{weights[key]}</output><input aria-label={key+' weight'} type="range" min="0" max="100" value={weights[key]} onChange={e=>setWeights({...weights,[key]:Number(e.target.value)})}/></label>)}</div></details>
       <button className="vr-link" onClick={()=>p.onMode('Traceability')}>Open traceability <ArrowRight size={15}/></button>
     </div>
+    <DecisionCharts rows={rows} ready={complete}/>
     <details className="vr-details"><summary>Common conditions and limits</summary><dl className="vr-dl"><div><dt>Protocol</dt><dd>{protocolLabel(p.design)}</dd></div><div><dt>Initial cell temperature / SOC</dt><dd>{p.design.scenario.initialC} °C / {fmt(100*p.design.scenario.initialSoc,0)}%</dd></div><div><dt>Voltage / window energy</dt><dd>{p.design.limits.nominalV.join('–')} V / ≥ {p.design.limits.minUsableWh} Wh</dd></div><div><dt>Project temperature / charge duration</dt><dd>≤ {p.design.limits.peakC} °C / {p.design.limits.maxChargeMin==null?'no duration target':'≤ '+p.design.limits.maxChargeMin+' min'}</dd></div></dl></details>
     <Reference/>
     <div className="vr-pane"><div className="vr-pane-head"><h3><Thermometer size={16}/>Sensitivity sweep</h3><button onClick={p.onSweep} disabled={p.busy}>Run sweep</button></div><p>Compare sampled ambient temperatures and charge rates on this design.</p>

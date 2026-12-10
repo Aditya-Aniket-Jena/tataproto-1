@@ -80,6 +80,10 @@ try{
   const analysis=page.getByRole('region',{name:'Simulation analysis'})
   await analysis.getByRole('slider',{name:'Recorded time'}).waitFor({timeout:120000})
   const {dashboard}=await import('./dashboard.mjs');await dashboard({page,url,analysis,done,scratch})
+  {const projectId=await page.locator('[data-project-id][aria-current=true]').getAttribute('data-project-id')
+   const jobs=await (await fetch(url+'/api/runs?projectId='+encodeURIComponent(projectId))).json()
+   const record=await (await fetch(url+'/api/runs/'+jobs[0].id+'/result')).json()
+   const {cellCharts}=await import('./charts.mjs');await cellCharts({analysis,record,done})}
   await clickFrame()
   const slider=analysis.getByRole('slider',{name:'Recorded time',exact:true})
   assert.equal(await slider.inputValue(),'0')
@@ -110,6 +114,7 @@ try{
   const html=await fs.readFile(saved,'utf8');assert.match(html,/Option A/);assert.equal((html.match(/Stored module footprint/g)||[]).length,3)
   assert.ok(html.includes(project.designHash));assert.match(html,/Proposal reference calculation/)
   done('Three actual variants, hard constraints, recommended option and standalone comparison evidence')
+  {const {decisionCharts}=await import('./charts.mjs');await decisionCharts({page,url,done})}
   await compare.getByRole('button',{name:'Open traceability'}).click()
   const trace=page.getByRole('region',{name:'Traceability log'})
   await trace.getByRole('heading',{name:'Requirement evidence'}).waitFor()
@@ -165,6 +170,7 @@ try{
   }
   if(process.env.VOLTTWIN_CUSTOM_ONLY==='1'){const {customComparison}=await import('./custom-comparison.mjs');await customComparison({page,url,nav,done})}
   if(process.env.VOLTTWIN_LAYOUTS==='1'||process.env.VOLTTWIN_LAYOUTS_ONLY==='1'){const {layouts}=await import('./layouts.mjs');await layouts({page,url,nav,done})}
+  if(process.env.VOLTTWIN_LAYOUTS_ONLY!=='1'&&process.env.VOLTTWIN_CUSTOM_ONLY!=='1'){const {restoredModule}=await import('./charts.mjs');await restoredModule({page,url,done})}
   assert.deepEqual(pageErrors,[])
   console.log(JSON.stringify({passed:checks.length,display:'1440x900',pageErrors,baseURL:url},null,2))
 }finally{

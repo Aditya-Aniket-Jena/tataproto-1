@@ -245,3 +245,24 @@ def test_probe_switch_changes_only_observation_and_thermal_contacts_recompile():
     base = ThermalNetwork(d)
     d["cells"][0]["positionM"][1] += .025
     assert ThermalNetwork(d).edges != base.edges
+
+
+def test_heat_balance_closes_and_matches_recorded_temperatures():
+    d = preset()
+    r = run_network(d)
+    s, hb = r["summary"], r["summary"]["heatBalance"]
+    assert hb["generatedWh"] == pytest.approx(s["lossWh"] + hb["solarWh"])
+    assert hb["generatedWh"] == pytest.approx(hb["cellsWh"] + hb["enclosureWh"] + hb["removedWh"])
+    last = r["frames"][-1]
+    assert last["t"] == pytest.approx(s["durationS"])
+    stored = sum(d["cell"]["massKg"] * d["cell"]["cpJkgK"] * (t - d["scenario"]["initialC"]) for t in last["tempC"]) / 3600
+    assert hb["cellsWh"] == pytest.approx(stored, rel=1e-6, abs=1e-6)
+    assert hb["removedWh"] > 0  # passive module at a fixed 35 °C ambient sheds heat
+    # With no convection to the surroundings, every watt-hour of heat stays in the module.
+    sealed = preset()
+    sealed["cooling"]["hWm2K"] = 0
+    sealed["scenario"]["steps"] = sealed["scenario"]["steps"][:1]
+    sealed["scenario"]["steps"][0]["durationS"] = 600
+    hb = run_network(sealed)["summary"]["heatBalance"]
+    assert hb["generatedWh"] > 1
+    assert hb["removedWh"] == pytest.approx(0, abs=1e-9 + 1e-9 * hb["generatedWh"])

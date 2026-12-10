@@ -1,0 +1,58 @@
+/* Plain-CSS rewrite of the Money River's Tailwind / shadcn classes, in VoltTwin's palette.
+ * The studio is light only; the .dark block keeps the original's hook for a dark theme. */
+.saffra-river{
+  --saffra-c1:#087f73;--saffra-c2:#6483c1;--saffra-c3:#d68b46;--saffra-c4:#9b6baa;--saffra-c5:#526d37;--saffra-c6:#7d8e93;
+  --mr-card:#fff;--mr-fg:#14272c;--mr-muted:#5d6f74;--mr-muted-bg:#eef3f3;--mr-border:#dbe3e4;--mr-ring:#087f73;--mr-pop:#fff}
+.dark .saffra-river{
+  --saffra-c1:#19a99c;--saffra-c2:#8ba7e0;--saffra-c3:#f0a35e;--saffra-c4:#c39ad2;--saffra-c5:#8fb35c;--saffra-c6:#a6b4b8;
+  --mr-card:#111f22;--mr-fg:#e6eef0;--mr-muted:#93a6ab;--mr-muted-bg:#15272b;--mr-border:#22353a;--mr-ring:#19a99c;--mr-pop:#15272b}
+@keyframes saffra-river-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes saffra-river-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  .saffra-river-node{transform-box:fill-box;transform-origin:50% 50%;animation:saffra-river-grow .8s cubic-bezier(.16,1,.3,1) both}
+  .saffra-river-label{animation:saffra-river-fade .5s ease-out both}
+}
+.mr{width:100%;box-sizing:border-box;border:1px solid var(--mr-border);border-radius:20px;background:var(--mr-card);color:var(--mr-fg);
+  padding:20px 22px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.mr-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.mr-head h3{margin:0;font-size:17px;font-weight:650;letter-spacing:-.01em}
+.mr-head p{margin:2px 0 0;font-size:13px;color:var(--mr-muted)}
+.mr-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mr-switch{display:flex;border-radius:999px;background:var(--mr-muted-bg);padding:4px}
+.saffra-river .mr-switch button{border:0;background:none;border-radius:999px;padding:6px 13px;font:600 12px/1.2 inherit;color:var(--mr-muted);cursor:pointer;transition:color .15s,background .15s}
+.saffra-river .mr-switch button:hover{color:var(--mr-fg)}
+.saffra-river .mr-switch button[aria-pressed="true"]{background:var(--mr-card);color:var(--mr-fg);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.mr button:focus-visible{outline:2px solid var(--mr-ring);outline-offset:2px}
+.mr-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.mr-sum div{border-radius:14px;background:var(--mr-muted-bg);padding:9px 12px}
+.mr-sum dt{font-size:12px;font-weight:500;color:var(--mr-muted)}
+.mr-sum dd{margin:0;font-size:18px;font-weight:650;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.mr-box{position:relative;width:100%;user-select:none;-webkit-user-select:none}
+.mr-box svg{display:block;overflow:visible}
+.mr-ribbon,.mr-node{cursor:pointer;transition:opacity .2s}
+.saffra-river .mr-label{position:absolute;min-height:0;line-height:1.25;display:block;left:0;top:0;border:0;background:none;padding:0;border-radius:6px;text-align:left;font-weight:600;color:var(--mr-fg);
+  cursor:pointer;transition:color .2s;font-family:inherit}
+.saffra-river .mr-label b{font-variant-numeric:tabular-nums}
+.saffra-river .mr-label[data-dim="true"],.saffra-river .mr-label[data-dim="true"] b{color:var(--mr-muted)}
+.saffra-river .mr-col1{display:flex;height:26px;align-items:center;gap:6px;white-space:nowrap;border-radius:999px;background:var(--mr-card);
+  padding:0 9px 0 7px;font-size:12px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 1px var(--mr-border)}
+.saffra-river .mr-col1 i{width:8px;height:8px;border-radius:50%}
+.saffra-river .mr-col1 b{font-weight:600;color:var(--mr-muted)}
+.saffra-river .mr-col0{display:flex;flex-direction:column;align-items:flex-end;text-align:right;line-height:1.2}
+.saffra-river .mr-col0 span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;color:var(--mr-muted)}
+.saffra-river .mr-col0 b{font-size:14px;font-weight:700;letter-spacing:-.01em}
+.saffra-river .mr-col2{display:flex;align-items:baseline;gap:6px;white-space:nowrap;font-size:12.5px}
+.saffra-river .mr-col2 span{opacity:.8}
+.saffra-river .mr-col2 b{font-weight:700}
+.mr-tip{pointer-events:none;position:absolute;z-index:10;display:flex;flex-direction:column;transform:translateX(-50%);border-radius:12px;
+  border:1px solid var(--mr-border);background:var(--mr-pop);padding:7px 11px;font-size:12px;color:var(--mr-fg);box-shadow:0 10px 24px -10px rgba(0,0,0,.3)}
+.mr-tip b{font-weight:600}.mr-tip small{color:var(--mr-muted)}
+@media (max-width:560px){.mr{padding:16px}.mr-sum dd{font-size:15px}}
+.saffra-river .mr-label:hover{background:none}
+.saffra-river .mr-col1:hover{background:var(--mr-card)}
+.mr-swipe{display:none;margin:0 0 6px;font-size:11px;color:var(--mr-muted)}
+@media (max-width:640px){
+  .mr-swipe{display:block}
+  .mr-scroll{overflow-x:auto;overscroll-behavior-x:contain;padding-top:4px;margin:0 -4px;padding-left:4px;padding-right:4px}
+  .mr-scroll .mr-box{min-width:600px}
+}

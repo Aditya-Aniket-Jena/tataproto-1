@@ -8,10 +8,10 @@ export async function dashboard({page,url,analysis,done,scratch}){
   const jobs=await (await fetch(url+'/api/runs?projectId='+encodeURIComponent(projectId))).json()
   const record=await (await fetch(url+'/api/runs/'+jobs[0].id+'/result')).json()
   const frame=record.result.frames.at(-1)
-  assert.equal(await overview.locator('.vx-panel').count(),8)
+  assert.equal(await overview.locator('.vx-panel').count(),10)
   assert.match(await analysis.locator('[data-stat="Peak temperature"] .vx-stat-value').innerText(),new RegExp(record.result.summary.peakC.toFixed(1)))
   assert.equal(await overview.locator('.vx-cell-map g[role="button"]').count(),record.result.cellIds.length)
-  const counts=await overview.locator('.vx-bin-count').allTextContents()
+  const counts=await overview.getByRole('region',{name:'Temperature distribution',exact:true}).locator('.vx-bin-count').allTextContents()
   assert.equal(counts.reduce((sum,n)=>sum+Number(n),0),frame.tempC.length)
   const trace=overview.getByRole('slider',{name:'Power chart time',exact:true})
   await trace.focus();await trace.press('ArrowLeft')
@@ -38,5 +38,5 @@ export async function dashboard({page,url,analysis,done,scratch}){
     try {await analysis.screenshot({path:process.env.VOLTTWIN_DASHBOARD_SCREENSHOT,timeout:8000});console.log('Dashboard screenshot saved')}
     catch(e){console.log('Screenshot unavailable: '+e.message.split('\n')[0])}
   }
-  done('Eight recorded-data visualizations, six statistics, synchronized charts, ID-based cell selection and mobile layout')
+  done('Ten recorded-data visualizations, six statistics, synchronized charts, ID-based cell selection and mobile layout')
 }
