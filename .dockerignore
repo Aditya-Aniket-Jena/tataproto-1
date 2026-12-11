@@ -1,0 +1,11 @@
+node_modules
+.venv
+dist
+.volttwin*
+deck
+artifacts
+testing_component
+library-read-*
+**/__pycache__
+.pytest_cache
+*.png
