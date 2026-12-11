@@ -35,6 +35,6 @@ Results opens on **Overview**, with six summary cards and eight recorded-data vi
 ## Deploy
 
 - **Hugging Face Space (primary, free):** the `Dockerfile` builds the web app and runs the API on port 7860 in one container. After `uvx --from huggingface_hub hf auth login` (Write token), run `uv run --no-project --with huggingface_hub python scripts/deploy_hf_space.py` to create or update `<user>/volttwin`; it uploads only the files the container needs. Runs are kept in `/tmp`, so they reset when the Space restarts; the presets reload on start.
-- **Vercel (optional front door):** `vercel.json` builds `dist/` and rewrites `/api/*` to `https://gunjanshrivastava-volttwin.hf.space`, keeping the browser same-origin.
+- **Vercel (optional front door):** `vercel.json` builds `dist/` and rewrites `/api/*` to `https://volttwin-api-production.up.railway.app` (Railway, built from the `Dockerfile`), keeping the browser same-origin.
 - **Render (alternative):** `render.yaml` runs the API as a Python service with a disk at `/data`.
 - Python dependencies come from `requirements.txt` (`uv export --frozen --no-dev --no-hashes --no-emit-project -o requirements.txt`).
