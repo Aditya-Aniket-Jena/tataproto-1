@@ -16,14 +16,12 @@ ENV PYTHONUNBUFFERED=1 \
     PYBAMM_DISABLE_TELEMETRY=true \
     VOLTTWIN_DATA_DIR=/tmp/volttwin \
     PORT=7860
-RUN useradd -m -u 1000 user
-WORKDIR /home/user/app
+WORKDIR /app
 COPY requirements.txt .
 RUN pip install --upgrade pip && pip install -r requirements.txt
-COPY --chown=user packages ./packages
-COPY --chown=user services ./services
-COPY --chown=user data ./data
-COPY --chown=user --from=web /app/dist ./dist
-USER user
+COPY packages ./packages
+COPY services ./services
+COPY data ./data
+COPY --from=web /app/dist ./dist
 EXPOSE 7860
 CMD ["sh", "-c", "uvicorn services.api.main:app --host 0.0.0.0 --port ${PORT}"]
