@@ -1,0 +1,212 @@
+{
+ "base": "http://127.0.0.1:8771",
+ "scale": 2,
+ "captured": "2026-12-10T22:32:22.607Z",
+ "shots": {
+  "s5_home_hero": {
+   "file": "s5_home_hero.png",
+   "w": 564.9375,
+   "h": 523.078125,
+   "boxes": {}
+  },
+  "s5_home_full": {
+   "file": "s5_home_full.png",
+   "w": 1440,
+   "h": 900,
+   "boxes": {}
+  },
+  "s1_workbench": {
+   "file": "s1_workbench.png",
+   "w": 1440,
+   "h": 900,
+   "boxes": {
+    "variants": [
+     32.7,
+     167,
+     223,
+     232.5
+    ],
+    "inspector": [
+     1151.3,
+     264,
+     239,
+     16.8
+    ],
+    "cellmodel": [
+     1151.3,
+     353.2,
+     239,
+     52.4
+    ],
+    "summary": [
+     256.7,
+     721,
+     876.7,
+     77.8
+    ],
+    "editor": [
+     256.7,
+     270,
+     876.7,
+     451
+    ],
+    "run": [
+     1266.8,
+     98,
+     140.5,
+     36
+    ],
+    "tools": [
+     270.7,
+     329,
+     38,
+     225
+    ]
+   }
+  },
+  "s2_results_cells": {
+   "file": "s2_results_cells.png",
+   "w": 428.328125,
+   "h": 658.875,
+   "boxes": {
+    "map": [
+     10,
+     10,
+     408.3,
+     380.2
+    ],
+    "hottest": [
+     202.5,
+     193.5,
+     23.2,
+     23.2
+    ],
+    "timeline": [
+     10,
+     402.2,
+     408.3,
+     246.7
+    ]
+   }
+  },
+  "s2b_results_overview": {
+   "file": "s2b_results_overview.png",
+   "w": 1440,
+   "h": 900,
+   "boxes": {}
+  },
+  "s6_validation": {
+   "file": "s6_validation.png",
+   "w": 1440,
+   "h": 900,
+   "boxes": {}
+  },
+  "s3_compare": {
+   "file": "s3_compare.png",
+   "w": 1326.65625,
+   "h": 716.1875,
+   "boxes": {
+    "recommendation": [
+     10,
+     10,
+     1306.7,
+     280.6
+    ],
+    "radar": [
+     10,
+     320.6,
+     646.3,
+     385.6
+    ],
+    "margins": [
+     670.3,
+     320.6,
+     646.3,
+     385.6
+    ],
+    "marginsCharge": [
+     689.3,
+     390.1,
+     174.1,
+     48.9
+    ],
+    "marginsMass": [
+     689.3,
+     439,
+     174.1,
+     48.9
+    ]
+   }
+  },
+  "s3b_compare_indicators": {
+   "file": "s3b_compare_indicators.png",
+   "w": 1440,
+   "h": 900,
+   "boxes": {
+    "indicators": [
+     66.7,
+     -0.3,
+     1306.7,
+     621.9
+    ]
+   }
+  },
+  "s4_report_hashes": {
+   "file": "s4_report_hashes.png",
+   "w": 964,
+   "h": 774.9375,
+   "boxes": {
+    "job": [
+     24,
+     176.7,
+     245.9,
+     37.7
+    ],
+    "designHash": [
+     24,
+     214.4,
+     245.9,
+     37.7
+    ],
+    "scenarioHash": [
+     24,
+     252.1,
+     245.9,
+     37.7
+    ]
+   }
+  },
+  "s4b_report_top": {
+   "file": "s4b_report_top.png",
+   "w": 1440,
+   "h": 900,
+   "boxes": {}
+  },
+  "s4c_traceability": {
+   "file": "s4c_traceability.png",
+   "w": 1440,
+   "h": 900,
+   "boxes": {
+    "evidence": [
+     66.7,
+     1179,
+     1306.7,
+     833.3
+    ],
+    "run": [
+     85.7,
+     1113.8,
+     1268.7,
+     32.2
+    ],
+    "csv": [
+     66.7,
+     3897.1,
+     138.1,
+     31.5
+    ]
+   }
+  }
+ },
+ "errors": []
+}

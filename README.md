@@ -15,6 +15,11 @@ PYBAMM_DISABLE_TELEMETRY=true .venv/bin/python -m uvicorn services.api.main:app 
 
 Open http://127.0.0.1:8766. Local projects and runs persist in `.volttwin`. Use `VOLTTWIN_DATA_DIR` to select an independent workspace. Run one API process, which supervises bounded solver workers.
 
+## Deploy
+
+- **API on Render** (`render.yaml`): one Python web service runs `uvicorn`, which spawns the solver workers and keeps SQLite on a 1 GB disk at `/data`. Measured peak memory is about 200 MB with two jobs, so the 512 MB Starter plan is enough. Dependencies come from `requirements.txt` (regenerate with `uv export --frozen --no-dev --no-hashes --no-emit-project -o requirements.txt`).
+- **Web app on Vercel** (`vercel.json`): builds `dist/` with `npm run build` and rewrites `/api/*` to the Render service, so the browser stays same-origin and no CORS setup is needed. If Render assigns a URL other than `https://volttwin-api.onrender.com`, change the rewrite destination in `vercel.json`.
+
 ```sh
 npm run typecheck
 .venv/bin/python -m pytest -q

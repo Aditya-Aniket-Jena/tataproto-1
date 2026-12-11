@@ -1,0 +1,2820 @@
+{
+ "Winner1-GARUD": {
+  "summary": {
+   "label": "Winner1-GARUD",
+   "pages": 16,
+   "page_pt": [
+    1440.0,
+    810.0
+   ],
+   "page_in": [
+    20.0,
+    11.25
+   ],
+   "fonts_char_share": [
+    [
+     "Poppins-Regular",
+     46.2
+    ],
+    [
+     "Poppins-Bold",
+     36.1
+    ],
+    [
+     "CanvaSans-Bold",
+     7.0
+    ],
+    [
+     "Poppins-Italic",
+     5.8
+    ],
+    [
+     "Poppins-BoldItalic",
+     3.3
+    ],
+    [
+     "CanvaSans-Regular",
+     1.1
+    ],
+    [
+     "TTRoundsCondensed-Bold",
+     0.2
+    ],
+    [
+     "NotoSans-Bold",
+     0.0
+    ],
+    [
+     "NotoSans-Regular",
+     0.0
+    ],
+    [
+     "Type3 (1934 0 R)-Regular",
+     0.0
+    ],
+    [
+     "NotoSans-BoldItalic",
+     0.0
+    ],
+    [
+     "Type3 (2398 0 R)-Regular",
+     0.0
+    ]
+   ],
+   "sizes_char_share": [
+    [
+     10.0,
+     6.7,
+     16.3
+    ],
+    [
+     12.0,
+     8.0,
+     12.5
+    ],
+    [
+     15.0,
+     10.0,
+     11.2
+    ],
+    [
+     14.0,
+     9.3,
+     9.1
+    ],
+    [
+     13.0,
+     8.7,
+     8.5
+    ],
+    [
+     16.5,
+     11.0,
+     6.2
+    ],
+    [
+     11.5,
+     7.7,
+     4.5
+    ],
+    [
+     16.0,
+     10.7,
+     4.4
+    ],
+    [
+     17.0,
+     11.3,
+     3.5
+    ],
+    [
+     13.5,
+     9.0,
+     3.4
+    ],
+    [
+     9.0,
+     6.0,
+     2.3
+    ],
+    [
+     12.5,
+     8.3,
+     2.0
+    ],
+    [
+     18.0,
+     12.0,
+     1.9
+    ],
+    [
+     10.5,
+     7.0,
+     1.8
+    ]
+   ],
+   "text_colors": [
+    [
+     "#003068",
+     38.4
+    ],
+    [
+     "#003060",
+     27.1
+    ],
+    [
+     "#2070B8",
+     4.3
+    ],
+    [
+     "#C07008",
+     4.1
+    ],
+    [
+     "#4088C8",
+     3.2
+    ],
+    [
+     "#D02038",
+     2.6
+    ],
+    [
+     "#40A010",
+     2.6
+    ],
+    [
+     "#206000",
+     2.5
+    ],
+    [
+     "#000000",
+     2.1
+    ],
+    [
+     "#FFFFFF",
+     1.9
+    ]
+   ],
+   "fill_colors_by_area": [
+    [
+     "#FFFFFF",
+     23.5
+    ],
+    [
+     "#000000",
+     23.1
+    ],
+    [
+     "#FFFFD0",
+     17.4
+    ],
+    [
+     "#4088C8",
+     6.8
+    ],
+    [
+     "#003060",
+     5.7
+    ],
+    [
+     "#F8B040",
+     4.5
+    ],
+    [
+     "#0058A8",
+     3.4
+    ],
+    [
+     "#80C0FF",
+     3.3
+    ],
+    [
+     "#FFFFF0",
+     2.2
+    ],
+    [
+     "#FFD010",
+     1.1
+    ],
+    [
+     "#FFE870",
+     1.1
+    ],
+    [
+     "#FFFFB0",
+     0.9
+    ],
+    [
+     "#E87820",
+     0.7
+    ],
+    [
+     "#FFF0F0",
+     0.7
+    ]
+   ],
+   "stroke_colors": [
+    [
+     "#F09820",
+     81
+    ],
+    [
+     "#4088C8",
+     44
+    ],
+    [
+     "#0058A8",
+     41
+    ],
+    [
+     "#F8B040",
+     15
+    ],
+    [
+     "#309800",
+     10
+    ],
+    [
+     "#003068",
+     9
+    ],
+    [
+     "#F8A000",
+     9
+    ],
+    [
+     "#000000",
+     8
+    ]
+   ],
+   "raster_palette": [
+    [
+     "#FFFFFF",
+     38.6
+    ],
+    [
+     "#4F8ABB",
+     7.1
+    ],
+    [
+     "#C4D8DB",
+     6.9
+    ],
+    [
+     "#CEBCA0",
+     6.1
+    ],
+    [
+     "#FFFFCA",
+     6.0
+    ],
+    [
+     "#81ADC1",
+     5.4
+    ],
+    [
+     "#F2F2F4",
+     5.1
+    ],
+    [
+     "#FBE6AC",
+     4.4
+    ],
+    [
+     "#453E46",
+     4.3
+    ],
+    [
+     "#E3E7E1",
+     4.3
+    ],
+    [
+     "#F5F6F8",
+     4.0
+    ],
+    [
+     "#FFFDFE",
+     3.7
+    ],
+    [
+     "#FFFEE8",
+     2.3
+    ],
+    [
+     "#F8FCF1",
+     1.7
+    ]
+   ],
+   "words_per_page_mean": 364,
+   "quiet_mean": 0.639
+  },
+  "pages": [
+   {
+    "page": 1,
+    "w_pt": 1440.0,
+    "h_pt": 810.0,
+    "title": null,
+    "title_size_pt": null,
+    "title_font": null,
+    "title_color": null,
+    "words": 17,
+    "spans": 5,
+    "distinct_sizes": 3,
+    "top_sizes": [
+     [
+      34.5,
+      50
+     ],
+     [
+      55.0,
+      30
+     ],
+     [
+      53.0,
+      10
+     ]
+    ],
+    "nav_text": [],
+    "drawings": 2,
+    "shape_kinds": {
+     "rect": 2
+    },
+    "title_bands": [],
+    "bg_rect": "#FFFFFF",
+    "images": 1,
+    "full_bleed_images": 1,
+    "image_cover_pct": 0.0,
+    "text_margins": {
+     "left_pct": 48.3,
+     "right_pct": 3.2,
+     "top_pct": 35.4,
+     "bottom_pct": 11.5
+    },
+    "ppt_scale": 0.6666,
+    "bg": "#F8F8F8",
+    "quiet": 0.736,
+    "edge_density": 0.026
+   },
+   {
+    "page": 2,
+    "w_pt": 1440.0,
+    "h_pt": 810.0,
+    "title": "GNSS-DENIED NAVIGATION: PROBLEM & SOLUTION",
+    "title_size_pt": 36.0,
+    "title_font": [
+     "Poppins",
+     "Bold"
+    ],
+    "title_color": "#FFFFFF",
+    "words": 364,
+    "spans": 126,
+    "distinct_sizes": 12,
+    "top_sizes": [
+     [
+      9.5,
+      521
+     ],
+     [
+      14.0,
+      405
+     ],
+     [
+      18.0,
+      399
+     ],
+     [
+      12.0,
+      367
+     ],
+     [
+      21.0,
+      184
+     ]
+    ],
+    "nav_text": [
+     "ground-truth data",
+     "faults",
+     "PROBLEM & SOLUTION",
+     "RESULTS",
+     "CONSTRAINTS & ROADMAP",
+     "SYSTEM ARCHITECTURE",
+     "IMPLEMENTATION FLOW",
+     "DATASET USED"
+    ],
+    "drawings": 141,
+    "shape_kinds": {
+     "rect": 69,
+     "rounded-rect": 5,
+     "path": 44,
+     "polygon": 10,
+     "ellipse": 5,
+     "line": 8
+    },
+    "title_bands": [],
+    "bg_rect": "#FFFFFF",
+    "images": 7,
+    "full_bleed_images": 0,
+    "image_cover_pct": 15.0,
+    "text_margins": {
+     "left_pct": 1.1,
+     "right_pct": 1.0,
+     "top_pct": 2.2,
+     "bottom_pct": 7.7
+    },
+    "ppt_scale": 0.6666,
+    "bg": "#F8F8F8",
+    "quiet": 0.751,
+    "edge_density": 0.1725
+   },
+   {
+    "page": 3,
+    "w_pt": 1440.0,
+    "h_pt": 810.0,
+    "title": "SYSTEM ARCHITECTURE",
+    "title_size_pt": 36.0,
+    "title_font": [
+     "Poppins",
+     "Bold"
+    ],
+    "title_color": "#FFFFFF",
+    "words": 446,
+    "spans": 134,
+    "distinct_sizes": 11,
+    "top_sizes": [
+     [
+      12.0,
+      1445
+     ],
+     [
+      14.0,
+      585
+     ],
+     [
+      13.5,
+      366
+     ],
+     [
+      16.0,
+      261
+     ],
+     [
+      16.5,
+      101
+     ]
+    ],
+    "nav_text": [
+     "errors against the local map.",
+     "nav_bringup",
+     "Launch files, configs, visualization",
+     "-",
+     "PROBLEM & SOLUTION",
+     "RESULTS",
+     "CONSTRAINTS & ROADMAP",
+     "SYSTEM ARCHITECTURE",
+     "IMPLEMENTATION FLOW",
+     "DATASET USED"
+    ],
+    "drawings": 106,
+    "shape_kinds": {
+     "rect": 34,
+     "polygon": 13,
+     "path": 52,
+     "rounded-rect": 6,
+     "line": 1
+    },
+    "title_bands": [],
+    "bg_rect": "#FFFFFF",
+    "images": 6,
+    "full_bleed_images": 0,
+    "image_cover_pct": 7.8,
+    "text_margins": {
+     "left_pct": 1.0,
+     "right_pct": 1.1,
+     "top_pct": 2.2,
+     "bottom_pct": 8.9
+    },
+    "ppt_scale": 0.6666,
+    "bg": "#F8F8F8",
+    "quiet": 0.649,
+    "edge_density": 0.1665
+   },
+   {
+    "page": 4,
+    "w_pt": 1440.0,
+    "h_pt": 810.0,
+    "title": "SYSTEM ARCHITECTURE",
+    "title_size_pt": 36.0,
+    "title_font": [
+     "Poppins",
+     "Bold"
+    ],
+    "title_color": "#FFFFFF",
+    "words": 596,
+    "spans": 160,
+    "distinct_sizes": 12,
+    "top_sizes": [
+     [
+      12.0,
+      1666
+     ],
+     [
+      10.0,
+      600
+     ],
+     [
+      11.5,
+      506
+     ],
+     [
+      14.0,
+      298
+     ],
+     [
+      16.0,
+      238
+     ]
+    ],
+    "nav_text": [
+     "accurately calculate the vehicle's position and",
+     "orientation.",
+     "motion.",
+     "+ Integrity",
+     "PROBLEM & SOLUTION",
+     "RESULTS",
+     "CONSTRAINTS & ROADMAP",
+     "SYSTEM ARCHITECTURE",
+     "IMPLEMENTATION FLOW",
+     "DATASET USED"
+    ],
+    "drawings": 191,
+    "shape_kinds": {
+     "rect": 49,
+     "rounded-rect": 24,
+     "path": 100,
+     "polygon": 12,
+     "line": 5,
+     "ellipse": 1
+    },
+    "title_bands": [],
+    "bg_rect": "#FFFFFF",
+    "images": 3,
+    "full_bleed_images": 0,
+    "image_cover_pct": 4.3,
+    "text_margins": {
+     "left_pct": 1.5,
+     "right_pct": 1.5,
+     "top_pct": 2.2,
+     "bottom_pct": 9.2
+    },
+    "ppt_scale": 0.6666,
+    "bg": "#F8F8F8",
+    "quiet": 0.558,
+    "edge_density": 0.1805
+   },
+   {
+    "page": 5,
+    "w_pt": 1440.0,
+    "h_pt": 810.0,
+    "title": "IMPLEMENTATION FLOW",
+    "title_size_pt": 36.0,
+    "title_font": [
+     "Poppins",
+     "Bold"
+    ],
+    "title_color": "#FFFFFF",
+    "words": 602,
+    "spans": 212,
+    "distinct_sizes": 20,
+    "top_sizes": [
+     [
+      10.0,
+      930
+     ],
+     [
+      13.0,
+      715
+     ],
+     [
+      11.5,
+      313
+     ],
+     [
+      12.0,
+      312
+     ],
+     [
+      12.5,
+      305
+     ]
+    ],
+    "nav_text": [
+     "Covariance extraction",
+     "Fallback stub for non-GTSAM builds",
+     "Supports moving-start initialization",
+     "Fully unit-tested (25+ tests)",
+     "ICP-based loop closure",
+     "FAST-LIO2 production wrapper",
+     "Advance key index safely",
+     "PROBLEM & SOLUTION",
+     "RESULTS",
+     "CONSTRAINTS & ROADMAP",
+     "SYSTEM ARCHITECTURE",
+     "IMPLEMENTATION FLOW",
+     "DATASET USED"
+    ],
+    "drawings": 150,
+    "shape_kinds": {
+     "rect": 39,
+     "polygon": 8,
+     "line": 7,
+     "path": 94,
+     "rounded-rect": 2
+    },
+    "title_bands": [],
+    "bg_rect": "#FFFFFF",
+    "images": 2,
+    "full_bleed_images": 0,
+    "image_cover_pct": 3.0,
+    "text_margins": {
+     "left_pct": 0.7,
+     "right_pct": 0.5,
+     "top_pct": 2.2,
+     "bottom_pct": 8.3
+    },
+    "ppt_scale": 0.6666,
+    "bg": "#F8F8F8",
+    "quiet": 0.563,
+    "edge_density": 0.1818
+   },
+   {
+    "page": 6,
+    "w_pt": 1440.0,
+    "h_pt": 810.0,
+    "title": "IMPLEMENTATION FLOW",
+    "title_size_pt": 36.0,
+    "title_font": [
+     "Poppins",
+     "Bold"
+    ],
+    "title_color": "#FFFFFF",
+    "words": 511,
+    "spans": 179,
+    "distinct_sizes": 22,
+    "top_sizes": [
+     [
+      16.5,
+      914
+     ],
+     [
+      13.0,
+      444
+     ],
+     [
+      15.0,
+      377
+     ],
+     [
+      14.0,
+      265
+     ],
+     [
+      8.0,
+      201
+     ]
+    ],
+    "nav_text": [
+     "\u03a3\u2095",
+     "= Horizontal covariance",
+     "Unit-tested safety logic",
+     "False Alarm Rate: < 10",
+     "\u207b\u2075",
+     "PROBLEM & SOLUTION",
+     "RESULTS",
+     "CONSTRAINTS & ROADMAP",
+     "SYSTEM ARCHITECTURE",
+     "IMPLEMENTATION FLOW",
+     "DATASET USED"
+    ],
+    "drawings": 167,
+    "shape_kinds": {
+     "rect": 69,
+     "polygon": 13,
+     "path": 71,
+     "rounded-rect": 7,
+     "line": 7
+    },
+    "title_bands": [],
+    "bg_rect": "#FFFFFF",
+    "images": 3,
+    "full_bleed_images": 0,
+    "image_cover_pct": 3.2,
+    "text_margins": {
+     "left_pct": 1.1,
+     "right_pct": 0.9,
+     "top_pct": 2.2,
+     "bottom_pct": 7.7
+    },
+    "ppt_scale": 0.6666,
+    "bg": "#F8F8F8",
+    "quiet": 0.556,
+    "edge_density": 0.1717
+   },
+   {
+    "page": 7,
+    "w_pt": 1440.0,
+    "h_pt": 810.0,
+    "title": "DATASET DETAILS",
+    "title_size_pt": 36.0,
+    "title_font": [
+     "Poppins",
+     "Bold"
+    ],
+    "title_color": "#FFFFFF",
+    "words": 456,
+    "spans": 171,
+    "distinct_sizes": 11,
+    "top_sizes": [
+     [
+      13.0,
+      1357
+     ],
+     [
+      14.0,
+      829
+     ],
+     [
+      15.0,
+      167
+     ],
+     [
+      16.5,
+      164
+     ],
+     [
+      21.0,
+      86
+     ]
+    ],
+    "nav_text": [
+     "correction. Proves system resilience under total GNSS outage.",
+     "Time Synchronization:",
+     "All sensor streams aligned to a common",
+     "ROS clock via sim_time. Hardware PPS used .",
+     "PROBLEM & SOLUTION",
+     "RESULTS",
+     "CONSTRAINTS & ROADMAP",
+     "SYSTEM ARCHITECTURE",
+     "IMPLEMENTATION FLOW",
+     "DATASET USED"
+    ],
+    "drawings": 166,
+    "shape_kinds": {
+     "rect": 123,
+     "polygon": 7,
+     "rounded-rect": 1,
+     "path": 33,
+     "line": 1,
+     "ellipse": 1
+    },
+    "title_bands": [],
+    "bg_rect": "#FFFFFF",
+    "images": 3,
+    "full_bleed_images": 0,
+    "image_cover_pct": 3.7,
+    "text_margins": {
+     "left_pct": 1.9,
+     "right_pct": 0.1,
+     "top_pct": 2.2,
+     "bottom_pct": 9.4
+    },
+    "ppt_scale": 0.6666,
+    "bg": "#F8F8F8",
+    "quiet": 0.665,
+    "edge_density": 0.1766
+   },
+   {
+    "page": 8,
+    "w_pt": 1440.0,
+    "h_pt": 810.0,
+    "title": "SYSTEM CONSTRAINTS & ENGINEERING MITIGATION STRATEGY",
+    "title_size_pt": 29.8,
+    "title_font": [
+     "Poppins",
+     "Bold"
+    ],
+    "title_color": "#FFFFFF",
+    "words": 333,
+    "spans": 186,
+    "distinct_sizes": 17,
+    "top_sizes": [
+     [
+      11.5,
+      840
+     ],
+     [
+      16.5,
+      239
+     ],
+     [
+      7.0,
+      161
+     ],
+     [
+      15.5,
+      142
+     ],
+     [
+      6.0,
+      103
+     ]
+    ],
+    "nav_text": [
+     "Localization Accuracy",
+     "Scalability & Cost",
+     "PROBLEM & SOLUTION",
+     "RESULTS",
+     "CONSTRAINTS & ROADMAP",
+     "SYSTEM ARCHITECTURE",
+     "IMPLEMENTATION FLOW",
+     "DATASET USED"
+    ],
+    "drawings": 162,
+    "shape_kinds": {
+     "rect": 59,
+     "polygon": 44,
+     "line": 9,
+     "path": 30,
+     "rounded-rect": 20
+    },
+    "title_bands": [],
+    "bg_rect": "#FFFFFF",
+    "images": 7,
+    "full_bleed_images": 0,
+    "image_cover_pct": 3.8,
+    "text_margins": {
+     "left_pct": 0.2,
+     "right_pct": 0.3,
+     "top_pct": 2.3,
+     "bottom_pct": 7.8
+    },
+    "ppt_scale": 0.6666,
+    "bg": "#F8F8F8",
+    "quiet": 0.665,
+    "edge_density": 0.1514
+   },
+   {
+    "page": 9,
+    "w_pt": 1440.0,
+    "h_pt": 810.0,
+    "title": "DATASET (3 & 4) RESULTS",
+    "title_size_pt": 36.0,
+    "title_font": [
+     "Poppins",
+     "Bold"
+    ],
+    "title_color": "#FFFFFF",
+    "words": 486,
+    "spans": 149,
+    "distinct_sizes": 10,
+    "top_sizes": [
+     [
+      10.0,
+      1522
+     ],
+     [
+      12.0,
+      406
+     ],
+     [
+      14.0,
+      401
+     ],
+     [
+      15.0,
+      341
+     ],
+     [
+      13.0,
+      148
+     ]
+    ],
+    "nav_text": [
+     "LiDAR-inertial odometry without any GNSS corrections.",
+     "critical result for subterranean operation.",
+     "consistent with published benchmarks for subterranean",
+     "environments.",
+     "RESULT :",
+     "GOOD",
+     "PROBLEM & SOLUTION",
+     "RESULTS",
+     "CONSTRAINTS & ROADMAP",
+     "SYSTEM ARCHITECTURE",
+     "IMPLEMENTATION FLOW",
+     "DATASET USED"
+    ],
+    "drawings": 104,
+    "shape_kinds": {
+     "rect": 64,
+     "line": 3,
+     "path": 32,
+     "polygon": 5
+    },
+    "title_bands": [],
+    "bg_rect": "#FFFFFF",
+    "images": 10,
+    "full_bleed_images": 0,
+    "image_cover_pct": 25.6,
+    "text_margins": {
+     "left_pct": 1.0,
+     "right_pct": 0.8,
+     "top_pct": 2.2,
+     "bottom_pct": 8.5
+    },
+    "ppt_scale": 0.6666,
+    "bg": "#F8F8F8",
+    "quiet": 0.645,
+    "edge_density": 0.1517
+   },
+   {
+    "page": 10,
+    "w_pt": 1440.0,
+    "h_pt": 810.0,
+    "title": "COMPARISON OF DATASET RESULTS",
+    "title_size_pt": 36.0,
+    "title_font": [
+     "Poppins",
+     "Bold"
+    ],
+    "title_color": "#FFFFFF",
+    "words": 388,
+    "spans": 121,
+    "distinct_sizes": 8,
+    "top_sizes": [
+     [
+      10.0,
+      1393
+     ],
+     [
+      15.0,
+      877
+     ],
+     [
+      13.0,
+      142
+     ],
+     [
+      16.5,
+      96
+     ],
+     [
+      11.0,
+      62
+     ]
+    ],
+    "nav_text": [
+     "8 ROS 2",
+     "3 WORKFLOWS",
+     "4 VALIDATED",
+     "45 UNIT",
+     "PROBLEM & SOLUTION",
+     "RESULTS",
+     "CONSTRAINTS & ROADMAP",
+     "SYSTEM ARCHITECTURE",
+     "IMPLEMENTATION FLOW",
+     "DATASET USED"
+    ],
+    "drawings": 96,
+    "shape_kinds": {
+     "rect": 69,
+     "line": 2,
+     "path": 23,
+     "polygon": 2
+    },
+    "title_bands": [],
+    "bg_rect": "#FFFFFF",
+    "images": 7,
+    "full_bleed_images": 0,
+    "image_cover_pct": 24.3,
+    "text_margins": {
+     "left_pct": 0.7,
+     "right_pct": 1.0,
+     "top_pct": 2.2,
+     "bottom_pct": 7.5
+    },
+    "ppt_scale": 0.6666,
+    "bg": "#F8F8F8",
+    "quiet": 0.734,
+    "edge_density": 0.15
+   },
+   {
+    "page": 11,
+    "w_pt": 1440.0,
+    "h_pt": 810.0,
+    "title": "PHASED ROADMAP & MARKET",
+    "title_size_pt": 36.0,
+    "title_font": [
+     "Poppins",
+     "Bold"
+    ],
+    "title_color": "#FFFFFF",
+    "words": 481,
+    "spans": 186,
+    "distinct_sizes": 20,
+    "top_sizes": [
+     [
+      9.0,
+      863
+     ],
+     [
+      15.0,
+      626
+     ],
+     [
+      10.5,
+      248
+     ],
+     [
+      16.5,
+      190
+     ],
+     [
+      17.5,
+      135
+     ]
+    ],
+    "nav_text": [
+     "MONTHS",
+     "+1 EXTRA TRIP/DAY = \u20b95\u20138L ADDITIONAL ANNUAL REVENUE",
+     "System Cost:",
+     "\u20b92.99 lakh",
+     "PROBLEM & SOLUTION",
+     "RESULTS",
+     "CONSTRAINTS & ROADMAP",
+     "SYSTEM ARCHITECTURE",
+     "IMPLEMENTATION FLOW",
+     "DATASET USED"
+    ],
+    "drawings": 170,
+    "shape_kinds": {
+     "rect": 97,
+     "line": 4,
+     "path": 59,
+     "polygon": 4,
+     "rounded-rect": 6
+    },
+    "title_bands": [],
+    "bg_rect": "#FFFFFF",
+    "images": 3,
+    "full_bleed_images": 0,
+    "image_cover_pct": 3.2,
+    "text_margins": {
+     "left_pct": 2.3,
+     "right_pct": 1.0,
+     "top_pct": 2.2,
+     "bottom_pct": 7.7
+    },
+    "ppt_scale": 0.6666,
+    "bg": "#F8F8F8",
+    "quiet": 0.538,
+    "edge_density": 0.1634
+   },
+   {
+    "page": 12,
+    "w_pt": 1440.0,
+    "h_pt": 810.0,
+    "title": "APPENDIX-A : DATASET (1 & 2) RESULTS",
+    "title_size_pt": 36.0,
+    "title_font": [
+     "Poppins",
+     "Bold"
+    ],
+    "title_color": "#FFFFFF",
+    "words": 481,
+    "spans": 140,
+    "distinct_sizes": 10,
+    "top_sizes": [
+     [
+      10.0,
+      1450
+     ],
+     [
+      14.0,
+      430
+     ],
+     [
+      12.0,
+      410
+     ],
+     [
+      15.0,
+      343
+     ],
+     [
+      13.0,
+      148
+     ]
+    ],
+    "nav_text": [
+     "of 2.99 m over 232 seconds of driving.",
+     "transitions.",
+     "error. Long-term drift correction via GTSAM loop closure",
+     "would mitigate this in practice.",
+     "RESULT :",
+     "GOOD",
+     "PROBLEM & SOLUTION",
+     "RESULTS",
+     "CONSTRAINTS & ROADMAP",
+     "SYSTEM ARCHITECTURE",
+     "IMPLEMENTATION FLOW",
+     "DATASET USED"
+    ],
+    "drawings": 104,
+    "shape_kinds": {
+     "rect": 64,
+     "line": 3,
+     "path": 32,
+     "polygon": 5
+    },
+    "title_bands": [],
+    "bg_rect": "#FFFFFF",
+    "images": 10,
+    "full_bleed_images": 0,
+    "image_cover_pct": 26.1,
+    "text_margins": {
+     "left_pct": 1.0,
+     "right_pct": 0.8,
+     "top_pct": 2.2,
+     "bottom_pct": 8.5
+    },
+    "ppt_scale": 0.6666,
+    "bg": "#F8F8F8",
+    "quiet": 0.661,
+    "edge_density": 0.1512
+   },
+   {
+    "page": 13,
+    "w_pt": 1440.0,
+    "h_pt": 810.0,
+    "title": "APPENDIX-B : SIMULATION PROOF",
+    "title_size_pt": 36.0,
+    "title_font": [
+     "Poppins",
+     "Bold"
+    ],
+    "title_color": "#FFFFFF",
+    "words": 46,
+    "spans": 9,
+    "distinct_sizes": 5,
+    "top_sizes": [
+     [
+      17.0,
+      153
+     ],
+     [
+      23.5,
+      70
+     ],
+     [
+      16.5,
+      35
+     ],
+     [
+      36.0,
+      29
+     ],
+     [
+      21.0,
+      28
+     ]
+    ],
+    "nav_text": [],
+    "drawings": 4,
+    "shape_kinds": {
+     "rect": 4
+    },
+    "title_bands": [],
+    "bg_rect": "#FFFFFF",
+    "images": 7,
+    "full_bleed_images": 0,
+    "image_cover_pct": 62.9,
+    "text_margins": {
+     "left_pct": 0.8,
+     "right_pct": 8.0,
+     "top_pct": 3.3,
+     "bottom_pct": 4.5
+    },
+    "ppt_scale": 0.6666,
+    "bg": "#F8F8F8",
+    "quiet": 0.34,
+    "edge_density": 0.098
+   },
+   {
+    "page": 14,
+    "w_pt": 1440.0,
+    "h_pt": 810.0,
+    "title": "APPENDIX-C : GITHUB PROJECT STRUCTURE",
+    "title_size_pt": 36.0,
+    "title_font": [
+     "Poppins",
+     "Bold"
+    ],
+    "title_color": "#FFFFFF",
+    "words": 189,
+    "spans": 84,
+    "distinct_sizes": 8,
+    "top_sizes": [
+     [
+      16.0,
+      718
+     ],
+     [
+      13.5,
+      427
+     ],
+     [
+      12.5,
+      194
+     ],
+     [
+      18.0,
+      110
+     ],
+     [
+      21.5,
+      39
+     ]
+    ],
+    "nav_text": [
+     "Simulation",
+     "CARLA 0.9.15 + AirSim",
+     "ROS 2 bridge",
+     "Urban + mountain terrain testing",
+     "Deployment",
+     "Docker (x86 + Jetson)",
+     "colcon Release build",
+     "Dev + edge production targets"
+    ],
+    "drawings": 76,
+    "shape_kinds": {
+     "rect": 19,
+     "path": 44,
+     "rounded-rect": 1,
+     "polygon": 9,
+     "line": 2,
+     "ellipse": 1
+    },
+    "title_bands": [
+     {
+      "y0": 0.625,
+      "y1": 0.68,
+      "fill": "#FFD600"
+     }
+    ],
+    "bg_rect": "#FFFFFF",
+    "images": 2,
+    "full_bleed_images": 0,
+    "image_cover_pct": 3.0,
+    "text_margins": {
+     "left_pct": 5.3,
+     "right_pct": 4.8,
+     "top_pct": 2.5,
+     "bottom_pct": 9.4
+    },
+    "ppt_scale": 0.6666,
+    "bg": "#F8F8F8",
+    "quiet": 0.541,
+    "edge_density": 0.1267
+   },
+   {
+    "page": 15,
+    "w_pt": 1440.0,
+    "h_pt": 810.0,
+    "title": "APPENDIX-D : VALIDATION & SENSOR HEALTH MONITORING",
+    "title_size_pt": 36.0,
+    "title_font": [
+     "Poppins",
+     "Bold"
+    ],
+    "title_color": "#FFFFFF",
+    "words": 63,
+    "spans": 9,
+    "distinct_sizes": 4,
+    "top_sizes": [
+     [
+      11.0,
+      257
+     ],
+     [
+      24.0,
+      72
+     ],
+     [
+      36.0,
+      50
+     ],
+     [
+      13.5,
+      44
+     ]
+    ],
+    "nav_text": [],
+    "drawings": 9,
+    "shape_kinds": {
+     "rect": 7,
+     "line": 2
+    },
+    "title_bands": [],
+    "bg_rect": "#FFFFFF",
+    "images": 11,
+    "full_bleed_images": 0,
+    "image_cover_pct": 62.2,
+    "text_margins": {
+     "left_pct": 3.1,
+     "right_pct": 4.6,
+     "top_pct": 2.2,
+     "bottom_pct": 40.6
+    },
+    "ppt_scale": 0.6666,
+    "bg": "#F8F8F8",
+    "quiet": 0.802,
+    "edge_density": 0.0998
+   },
+   {
+    "page": 16,
+    "w_pt": 1440.0,
+    "h_pt": 810.0,
+    "title": "REFERENCES",
+    "title_size_pt": 36.0,
+    "title_font": [
+     "Poppins",
+     "Bold"
+    ],
+    "title_color": "#FFFFFF",
+    "words": 365,
+    "spans": 53,
+    "distinct_sizes": 5,
+    "top_sizes": [
+     [
+      15.0,
+      1237
+     ],
+     [
+      17.0,
+      1086
+     ],
+     [
+      23.0,
+      87
+     ],
+     [
+      16.0,
+      68
+     ],
+     [
+      36.0,
+      10
+     ]
+    ],
+    "nav_text": [
+     "[10] M. JOERGER AND B. PERVAN, \"FAULT DETECTION AND EXCLUSION USING",
+     "SOLUTION",
+     "SEPARATION,\" IEEE T-AES, 2016. \u2014 INTEGRITY MONITORING METHODOLOGY."
+    ],
+    "drawings": 10,
+    "shape_kinds": {
+     "rect": 5,
+     "polygon": 2,
+     "ellipse": 3
+    },
+    "title_bands": [],
+    "bg_rect": "#FFFFFF",
+    "images": 2,
+    "full_bleed_images": 0,
+    "image_cover_pct": 3.0,
+    "text_margins": {
+     "left_pct": 3.6,
+     "right_pct": 5.0,
+     "top_pct": 3.5,
+     "bottom_pct": 9.1
+    },
+    "ppt_scale": 0.6666,
+    "bg": "#F8F8F8",
+    "quiet": 0.818,
+    "edge_density": 0.1396
+   }
+  ]
+ },
+ "Winner2-Destiny": {
+  "summary": {
+   "label": "Winner2-Destiny",
+   "pages": 16,
+   "page_pt": [
+    1440.0,
+    810.0
+   ],
+   "page_in": [
+    20.0,
+    11.25
+   ],
+   "fonts_char_share": [
+    [
+     "Poppins-Bold",
+     55.7
+    ],
+    [
+     "Poppins-Regular",
+     15.3
+    ],
+    [
+     "Aileron-Bold",
+     13.1
+    ],
+    [
+     "Aileron-BoldItalic",
+     6.0
+    ],
+    [
+     "CanvaSans-Regular",
+     2.6
+    ],
+    [
+     "CanvaSans-Bold",
+     2.4
+    ],
+    [
+     "Aileron-Italic",
+     2.1
+    ],
+    [
+     "Aileron-Regular",
+     1.6
+    ],
+    [
+     "Arimo-Bold",
+     0.9
+    ],
+    [
+     "Montserrat-BoldItalic",
+     0.2
+    ],
+    [
+     "ArialMTPro-Bold",
+     0.1
+    ],
+    [
+     "Type3 (119 0 R)-Regular",
+     0.1
+    ]
+   ],
+   "sizes_char_share": [
+    [
+     13.0,
+     8.7,
+     16.2
+    ],
+    [
+     16.5,
+     11.0,
+     12.3
+    ],
+    [
+     14.0,
+     9.3,
+     11.8
+    ],
+    [
+     16.0,
+     10.7,
+     11.2
+    ],
+    [
+     14.5,
+     9.7,
+     10.4
+    ],
+    [
+     13.5,
+     9.0,
+     5.7
+    ],
+    [
+     12.5,
+     8.3,
+     4.2
+    ],
+    [
+     15.0,
+     10.0,
+     3.6
+    ],
+    [
+     17.0,
+     11.3,
+     3.3
+    ],
+    [
+     11.5,
+     7.7,
+     2.9
+    ],
+    [
+     20.0,
+     13.3,
+     2.3
+    ],
+    [
+     19.0,
+     12.7,
+     2.0
+    ],
+    [
+     17.5,
+     11.7,
+     1.6
+    ],
+    [
+     10.5,
+     7.0,
+     1.4
+    ]
+   ],
+   "text_colors": [
+    [
+     "#000000",
+     20.0
+    ],
+    [
+     "#FFFFFF",
+     19.5
+    ],
+    [
+     "#004098",
+     18.5
+    ],
+    [
+     "#005090",
+     15.3
+    ],
+    [
+     "#003080",
+     13.3
+    ],
+    [
+     "#0048B0",
+     9.7
+    ],
+    [
+     "#0868D0",
+     1.5
+    ],
+    [
+     "#084098",
+     1.0
+    ],
+    [
+     "#104898",
+     0.5
+    ],
+    [
+     "#00A8E0",
+     0.3
+    ]
+   ],
+   "fill_colors_by_area": [
+    [
+     "#F0F8FF",
+     28.4
+    ],
+    [
+     "#000000",
+     21.1
+    ],
+    [
+     "#38B0F8",
+     10.7
+    ],
+    [
+     "#1060C8",
+     10.6
+    ],
+    [
+     "#30A8F0",
+     6.4
+    ],
+    [
+     "#FFFFFF",
+     3.8
+    ],
+    [
+     "#C0E8FF",
+     2.8
+    ],
+    [
+     "#F8F0E8",
+     2.7
+    ],
+    [
+     "#004098",
+     2.2
+    ],
+    [
+     "#78D0FF",
+     1.7
+    ],
+    [
+     "#C0C868",
+     1.0
+    ],
+    [
+     "#FF7820",
+     0.9
+    ],
+    [
+     "#1870D8",
+     0.9
+    ],
+    [
+     "#D8F8FF",
+     0.8
+    ]
+   ],
+   "stroke_colors": [
+    [
+     "#004098",
+     106
+    ],
+    [
+     "#000000",
+     38
+    ],
+    [
+     "#104898",
+     19
+    ],
+    [
+     "#FF3030",
+     9
+    ],
+    [
+     "#683088",
+     8
+    ],
+    [
+     "#D8D8D8",
+     6
+    ],
+    [
+     "#D02020",
+     6
+    ],
+    [
+     "#005090",
+     5
+    ]
+   ],
+   "raster_palette": [
+    [
+     "#FFFFFF",
+     33.9
+    ],
+    [
+     "#ECF9FE",
+     11.3
+    ],
+    [
+     "#F2F5F6",
+     7.1
+    ],
+    [
+     "#C8D8DC",
+     6.1
+    ],
+    [
+     "#1F56A0",
+     6.1
+    ],
+    [
+     "#3CACF4",
+     6.1
+    ],
+    [
+     "#FAFBFC",
+     5.3
+    ],
+    [
+     "#8EA2BB",
+     4.9
+    ],
+    [
+     "#279DDF",
+     4.6
+    ],
+    [
+     "#94C4E0",
+     4.4
+    ],
+    [
+     "#FEFDFE",
+     3.8
+    ],
+    [
+     "#547AAC",
+     3.2
+    ],
+    [
+     "#EAE6DB",
+     2.9
+    ],
+    [
+     "#FEFDFB",
+     0.3
+    ]
+   ],
+   "words_per_page_mean": 167,
+   "quiet_mean": 0.634
+  },
+  "pages": [
+   {
+    "page": 1,
+    "w_pt": 1440.0,
+    "h_pt": 810.0,
+    "title": null,
+    "title_size_pt": null,
+    "title_font": null,
+    "title_color": null,
+    "words": 11,
+    "spans": 4,
+    "distinct_sizes": 3,
+    "top_sizes": [
+     [
+      29.0,
+      43
+     ],
+     [
+      89.5,
+      14
+     ],
+     [
+      45.0,
+      8
+     ]
+    ],
+    "nav_text": [],
+    "drawings": 2,
+    "shape_kinds": {
+     "rect": 2
+    },
+    "title_bands": [],
+    "bg_rect": "#FFFFFF",
+    "images": 1,
+    "full_bleed_images": 1,
+    "image_cover_pct": 0.0,
+    "text_margins": {
+     "left_pct": 50.2,
+     "right_pct": 2.9,
+     "top_pct": 56.5,
+     "bottom_pct": 15.8
+    },
+    "ppt_scale": 0.6666,
+    "bg": "#F8F8F8",
+    "quiet": 0.732,
+    "edge_density": 0.0213
+   },
+   {
+    "page": 2,
+    "w_pt": 1440.0,
+    "h_pt": 810.0,
+    "title": "STAGE-WISE PROBLEM AND ROOT CAUSE ANALYSIS",
+    "title_size_pt": 35.0,
+    "title_font": [
+     "Poppins",
+     "Bold"
+    ],
+    "title_color": "#FFFFFF",
+    "words": 241,
+    "spans": 91,
+    "distinct_sizes": 8,
+    "top_sizes": [
+     [
+      14.0,
+      527
+     ],
+     [
+      15.0,
+      405
+     ],
+     [
+      16.0,
+      398
+     ],
+     [
+      20.0,
+      99
+     ],
+     [
+      21.0,
+      54
+     ]
+    ],
+    "nav_text": [
+     "Thermal Drone",
+     "Lightweight autonomous drone with",
+     "long endurance",
+     "\u2b50\u2b50",
+     "charging.",
+     "PROBLEM IDENTIFICATION",
+     "PROPOSED STRATEGY",
+     "SIMULATIONS AND VALIDATIONS",
+     "HARDWARE ANALYSIS",
+     "RISK PROFILLING & TIMELINE"
+    ],
+    "drawings": 147,
+    "shape_kinds": {
+     "rect": 59,
+     "line": 20,
+     "path": 59,
+     "polygon": 3,
+     "rounded-rect": 5,
+     "ellipse": 1
+    },
+    "title_bands": [
+     {
+      "y0": 0.0,
+      "y1": 0.082,
+      "fill": "#3BADF6"
+     }
+    ],
+    "bg_rect": "#FFFFFF",
+    "images": 12,
+    "full_bleed_images": 0,
+    "image_cover_pct": 29.1,
+    "text_margins": {
+     "left_pct": 0.6,
+     "right_pct": 0.0,
+     "top_pct": 1.1,
+     "bottom_pct": 8.0
+    },
+    "ppt_scale": 0.6666,
+    "bg": "#F8F8F8",
+    "quiet": 0.618,
+    "edge_density": 0.1237
+   },
+   {
+    "page": 3,
+    "w_pt": 1440.0,
+    "h_pt": 810.0,
+    "title": "TAKEOFF / LANDING PHASE : MECHANICAL ARM DEPLOYMENT",
+    "title_size_pt": 35.0,
+    "title_font": [
+     "Poppins",
+     "Bold"
+    ],
+    "title_color": "#FFFFFF",
+    "words": 319,
+    "spans": 115,
+    "distinct_sizes": 16,
+    "top_sizes": [
+     [
+      12.5,
+      457
+     ],
+     [
+      14.0,
+      306
+     ],
+     [
+      11.5,
+      249
+     ],
+     [
+      8.5,
+      206
+     ],
+     [
+      13.5,
+      188
+     ]
+    ],
+    "nav_text": [
+     "Electromagnetic systems cannot adapt to train turns, wind disturbances,",
+     "or platform vibration, increasing the risk of missed or unsafe landings.",
+     "stabilizes it using vibration-isolated couplers, and projects it safely",
+     "above the train\u2019s turbulence zone for immediate autonomous flight.",
+     "PROBLEM IDENTIFICATION",
+     "PROPOSED STRATEGY",
+     "SIMULATIONS AND VALIDATIONS",
+     "HARDWARE ANALYSIS",
+     "RISK PROFILLING & TIMELINE"
+    ],
+    "drawings": 95,
+    "shape_kinds": {
+     "rect": 81,
+     "line": 3,
+     "path": 9,
+     "polygon": 2
+    },
+    "title_bands": [
+     {
+      "y0": 0.0,
+      "y1": 0.082,
+      "fill": "#3BADF6"
+     }
+    ],
+    "bg_rect": "#FFFFFF",
+    "images": 27,
+    "full_bleed_images": 0,
+    "image_cover_pct": 33.6,
+    "text_margins": {
+     "left_pct": 0.6,
+     "right_pct": 0.4,
+     "top_pct": 1.0,
+     "bottom_pct": 9.1
+    },
+    "ppt_scale": 0.6666,
+    "bg": "#F8F8F8",
+    "quiet": 0.561,
+    "edge_density": 0.1538
+   },
+   {
+    "page": 4,
+    "w_pt": 1440.0,
+    "h_pt": 810.0,
+    "title": "SYNCHRONIZATION PHASE : SENSOR & ARCHITECTURE",
+    "title_size_pt": 36.9,
+    "title_font": [
+     "Poppins",
+     "Bold"
+    ],
+    "title_color": "#FFFFFF",
+    "words": 202,
+    "spans": 81,
+    "distinct_sizes": 11,
+    "top_sizes": [
+     [
+      14.0,
+      510
+     ],
+     [
+      16.0,
+      325
+     ],
+     [
+      17.0,
+      237
+     ],
+     [
+      18.0,
+      77
+     ],
+     [
+      19.0,
+      52
+     ]
+    ],
+    "nav_text": [
+     "for reliable UAV control.",
+     "pose estimation.",
+     "PROBLEM IDENTIFICATION",
+     "PROPOSED STRATEGY",
+     "SIMULATIONS AND VALIDATIONS",
+     "HARDWARE ANALYSIS",
+     "RISK PROFILLING & TIMELINE"
+    ],
+    "drawings": 121,
+    "shape_kinds": {
+     "rect": 78,
+     "polygon": 22,
+     "rounded-rect": 3,
+     "line": 12,
+     "path": 6
+    },
+    "title_bands": [
+     {
+      "y0": 0.0,
+      "y1": 0.082,
+      "fill": "#3BADF6"
+     }
+    ],
+    "bg_rect": "#FFFFFF",
+    "images": 26,
+    "full_bleed_images": 0,
+    "image_cover_pct": 17.0,
+    "text_margins": {
+     "left_pct": 0.6,
+     "right_pct": 1.2,
+     "top_pct": 0.7,
+     "bottom_pct": 8.3
+    },
+    "ppt_scale": 0.6666,
+    "bg": "#E8F8F8",
+    "quiet": 0.413,
+    "edge_density": 0.1232
+   },
+   {
+    "page": 5,
+    "w_pt": 1440.0,
+    "h_pt": 810.0,
+    "title": "TRACKING PHASE : USING TRANSFORMATION MODELS",
+    "title_size_pt": 35.0,
+    "title_font": [
+     "Poppins",
+     "Bold"
+    ],
+    "title_color": "#FFFFFF",
+    "words": 234,
+    "spans": 105,
+    "distinct_sizes": 10,
+    "top_sizes": [
+     [
+      14.0,
+      436
+     ],
+     [
+      16.5,
+      392
+     ],
+     [
+      13.0,
+      195
+     ],
+     [
+      13.5,
+      178
+     ],
+     [
+      20.5,
+      111
+     ]
+    ],
+    "nav_text": [
+     "Image",
+     "Encoding",
+     "Detection",
+     "Output",
+     "Small Object Detection",
+     "PROBLEM IDENTIFICATION",
+     "PROPOSED STRATEGY",
+     "SIMULATIONS AND VALIDATIONS",
+     "HARDWARE ANALYSIS",
+     "RISK PROFILLING & TIMELINE"
+    ],
+    "drawings": 219,
+    "shape_kinds": {
+     "rect": 63,
+     "line": 10,
+     "polygon": 75,
+     "ellipse": 13,
+     "path": 58
+    },
+    "title_bands": [
+     {
+      "y0": 0.0,
+      "y1": 0.082,
+      "fill": "#3BADF6"
+     }
+    ],
+    "bg_rect": "#FFFFFF",
+    "images": 13,
+    "full_bleed_images": 0,
+    "image_cover_pct": 16.3,
+    "text_margins": {
+     "left_pct": 0.5,
+     "right_pct": 1.1,
+     "top_pct": 1.1,
+     "bottom_pct": 7.7
+    },
+    "ppt_scale": 0.6666,
+    "bg": "#F8F8F8",
+    "quiet": 0.417,
+    "edge_density": 0.1286
+   },
+   {
+    "page": 6,
+    "w_pt": 1440.0,
+    "h_pt": 810.0,
+    "title": "STABILISATION  : PID + RM SMC CONTROLLERS",
+    "title_size_pt": 35.0,
+    "title_font": [
+     "Poppins",
+     "Bold"
+    ],
+    "title_color": "#FFFFFF",
+    "words": 253,
+    "spans": 89,
+    "distinct_sizes": 11,
+    "top_sizes": [
+     [
+      16.5,
+      599
+     ],
+     [
+      12.5,
+      257
+     ],
+     [
+      13.5,
+      174
+     ],
+     [
+      14.5,
+      173
+     ],
+     [
+      14.0,
+      117
+     ]
+    ],
+    "nav_text": [
+     "Feedback",
+     "PID + SMC achieves faster stabilisation",
+     "with minimal oscillation",
+     "and lower tracking error compared to PID-only control.",
+     "PROBLEM IDENTIFICATION",
+     "PROPOSED STRATEGY",
+     "SIMULATIONS AND VALIDATIONS",
+     "HARDWARE ANALYSIS",
+     "RISK PROFILLING & TIMELINE"
+    ],
+    "drawings": 40,
+    "shape_kinds": {
+     "rect": 23,
+     "line": 4,
+     "path": 13
+    },
+    "title_bands": [
+     {
+      "y0": 0.001,
+      "y1": 0.083,
+      "fill": "#3BADF6"
+     }
+    ],
+    "bg_rect": "#FFFFFF",
+    "images": 21,
+    "full_bleed_images": 0,
+    "image_cover_pct": 30.7,
+    "text_margins": {
+     "left_pct": 0.6,
+     "right_pct": 1.2,
+     "top_pct": 1.4,
+     "bottom_pct": 9.3
+    },
+    "ppt_scale": 0.6666,
+    "bg": "#F8F8F8",
+    "quiet": 0.638,
+    "edge_density": 0.1362
+   },
+   {
+    "page": 7,
+    "w_pt": 1440.0,
+    "h_pt": 810.0,
+    "title": "OBSTACLE AVOIDANCE : SCENERIOS FOR SAFE MOVEMENT",
+    "title_size_pt": 35.0,
+    "title_font": [
+     "Poppins",
+     "Bold"
+    ],
+    "title_color": "#FFFFFF",
+    "words": 209,
+    "spans": 68,
+    "distinct_sizes": 9,
+    "top_sizes": [
+     [
+      14.5,
+      414
+     ],
+     [
+      16.5,
+      318
+     ],
+     [
+      13.5,
+      294
+     ],
+     [
+      17.0,
+      133
+     ],
+     [
+      17.5,
+      126
+     ]
+    ],
+    "nav_text": [
+     "PROBLEM IDENTIFICATION",
+     "PROPOSED STRATEGY",
+     "SIMULATIONS AND VALIDATIONS",
+     "HARDWARE ANALYSIS",
+     "RISK PROFILLING & TIMELINE"
+    ],
+    "drawings": 44,
+    "shape_kinds": {
+     "rect": 24,
+     "path": 18,
+     "line": 2
+    },
+    "title_bands": [
+     {
+      "y0": 0.0,
+      "y1": 0.082,
+      "fill": "#3BADF6"
+     }
+    ],
+    "bg_rect": "#FFFFFF",
+    "images": 21,
+    "full_bleed_images": 0,
+    "image_cover_pct": 68.6,
+    "text_margins": {
+     "left_pct": 0.6,
+     "right_pct": 1.2,
+     "top_pct": 1.0,
+     "bottom_pct": 7.8
+    },
+    "ppt_scale": 0.6666,
+    "bg": "#E8F8F8",
+    "quiet": 0.434,
+    "edge_density": 0.121
+   },
+   {
+    "page": 8,
+    "w_pt": 1440.0,
+    "h_pt": 810.0,
+    "title": "FAIL SAFE MECHANISM & RESULTS VALIDATION",
+    "title_size_pt": 36.9,
+    "title_font": [
+     "Poppins",
+     "Bold"
+    ],
+    "title_color": "#FFFFFF",
+    "words": 176,
+    "spans": 58,
+    "distinct_sizes": 8,
+    "top_sizes": [
+     [
+      14.5,
+      566
+     ],
+     [
+      17.0,
+      179
+     ],
+     [
+      17.5,
+      129
+     ],
+     [
+      16.0,
+      109
+     ],
+     [
+      19.5,
+      62
+     ]
+    ],
+    "nav_text": [
+     "safe hover, or",
+     "emergency landing",
+     "based on environment and remaining sensor",
+     "data.",
+     "PROBLEM IDENTIFICATION",
+     "PROPOSED STRATEGY",
+     "SIMULATIONS AND VALIDATIONS",
+     "HARDWARE ANALYSIS",
+     "RISK PROFILLING & TIMELINE"
+    ],
+    "drawings": 426,
+    "shape_kinds": {
+     "rect": 24,
+     "line": 2,
+     "polygon": 5,
+     "path": 324,
+     "ellipse": 66,
+     "rounded-rect": 4,
+     "quad": 1
+    },
+    "title_bands": [
+     {
+      "y0": 0.0,
+      "y1": 0.082,
+      "fill": "#3BADF6"
+     }
+    ],
+    "bg_rect": "#FFFFFF",
+    "images": 18,
+    "full_bleed_images": 0,
+    "image_cover_pct": 46.6,
+    "text_margins": {
+     "left_pct": 0.6,
+     "right_pct": 0.4,
+     "top_pct": 1.0,
+     "bottom_pct": 9.6
+    },
+    "ppt_scale": 0.6666,
+    "bg": "#F8F8F8",
+    "quiet": 0.677,
+    "edge_density": 0.0998
+   },
+   {
+    "page": 9,
+    "w_pt": 1440.0,
+    "h_pt": 810.0,
+    "title": "WEBOTS AND MATLAB SIMULATION RESULTS",
+    "title_size_pt": 36.5,
+    "title_font": [
+     "Poppins",
+     "Bold"
+    ],
+    "title_color": "#FFFFFF",
+    "words": 176,
+    "spans": 62,
+    "distinct_sizes": 5,
+    "top_sizes": [
+     [
+      16.5,
+      626
+     ],
+     [
+      14.5,
+      465
+     ],
+     [
+      16.0,
+      109
+     ],
+     [
+      20.0,
+      84
+     ],
+     [
+      36.5,
+      36
+     ]
+    ],
+    "nav_text": [
+     "Simulation",
+     "Communication delay simulation",
+     "PROBLEM IDENTIFICATION",
+     "PROPOSED STRATEGY",
+     "SIMULATIONS AND VALIDATIONS",
+     "HARDWARE ANALYSIS",
+     "RISK PROFILLING & TIMELINE"
+    ],
+    "drawings": 43,
+    "shape_kinds": {
+     "rect": 21,
+     "path": 18,
+     "polygon": 3,
+     "line": 1
+    },
+    "title_bands": [
+     {
+      "y0": 0.0,
+      "y1": 0.082,
+      "fill": "#3BADF6"
+     }
+    ],
+    "bg_rect": "#FFFFFF",
+    "images": 14,
+    "full_bleed_images": 1,
+    "image_cover_pct": 62.8,
+    "text_margins": {
+     "left_pct": 0.6,
+     "right_pct": -0.5,
+     "top_pct": 0.8,
+     "bottom_pct": 8.1
+    },
+    "ppt_scale": 0.6666,
+    "bg": "#F8F8F8",
+    "quiet": 0.48,
+    "edge_density": 0.1105
+   },
+   {
+    "page": 10,
+    "w_pt": 1440.0,
+    "h_pt": 810.0,
+    "title": "SYSTEM ARCHITECHURE AND OPTIMAL WEIGHT",
+    "title_size_pt": 36.5,
+    "title_font": [
+     "Poppins",
+     "Bold"
+    ],
+    "title_color": "#FFFFFF",
+    "words": 220,
+    "spans": 100,
+    "distinct_sizes": 9,
+    "top_sizes": [
+     [
+      16.0,
+      567
+     ],
+     [
+      14.5,
+      296
+     ],
+     [
+      16.5,
+      244
+     ],
+     [
+      18.0,
+      108
+     ],
+     [
+      7.0,
+      40
+     ]
+    ],
+    "nav_text": [
+     "(80 gm)",
+     "processing loads.",
+     "(5 gm)",
+     "PROBLEM IDENTIFICATION",
+     "PROPOSED STRATEGY",
+     "SIMULATIONS AND VALIDATIONS",
+     "HARDWARE ANALYSIS",
+     "RISK PROFILLING & TIMELINE"
+    ],
+    "drawings": 74,
+    "shape_kinds": {
+     "rect": 36,
+     "path": 17,
+     "ellipse": 13,
+     "line": 5,
+     "polygon": 3
+    },
+    "title_bands": [
+     {
+      "y0": 0.0,
+      "y1": 0.082,
+      "fill": "#3BADF6"
+     }
+    ],
+    "bg_rect": "#FFFFFF",
+    "images": 5,
+    "full_bleed_images": 0,
+    "image_cover_pct": 43.0,
+    "text_margins": {
+     "left_pct": 0.6,
+     "right_pct": 0.7,
+     "top_pct": 0.8,
+     "bottom_pct": 8.1
+    },
+    "ppt_scale": 0.6666,
+    "bg": "#F8F8F8",
+    "quiet": 0.727,
+    "edge_density": 0.1282
+   },
+   {
+    "page": 11,
+    "w_pt": 1440.0,
+    "h_pt": 810.0,
+    "title": "RISK MATRIX, TIMELINE AND TESTS",
+    "title_size_pt": 36.5,
+    "title_font": [
+     "Poppins",
+     "Bold"
+    ],
+    "title_color": "#FFFFFF",
+    "words": 282,
+    "spans": 155,
+    "distinct_sizes": 13,
+    "top_sizes": [
+     [
+      14.0,
+      254
+     ],
+     [
+      11.5,
+      243
+     ],
+     [
+      13.0,
+      233
+     ],
+     [
+      13.5,
+      210
+     ],
+     [
+      10.5,
+      198
+     ]
+    ],
+    "nav_text": [
+     "PROBABILITY",
+     "LOW",
+     "HIGH",
+     "Export Feasibility",
+     "Study",
+     "PROBLEM IDENTIFICATION",
+     "PROPOSED STRATEGY",
+     "SIMULATIONS AND VALIDATIONS",
+     "HARDWARE ANALYSIS",
+     "RISK PROFILLING & TIMELINE"
+    ],
+    "drawings": 190,
+    "shape_kinds": {
+     "rect": 160,
+     "polygon": 14,
+     "path": 1,
+     "ellipse": 8,
+     "line": 7
+    },
+    "title_bands": [
+     {
+      "y0": 0.0,
+      "y1": 0.082,
+      "fill": "#3BADF6"
+     }
+    ],
+    "bg_rect": "#FFFFFF",
+    "images": 20,
+    "full_bleed_images": 0,
+    "image_cover_pct": 33.5,
+    "text_margins": {
+     "left_pct": 0.4,
+     "right_pct": 1.1,
+     "top_pct": 0.8,
+     "bottom_pct": 8.3
+    },
+    "ppt_scale": 0.6666,
+    "bg": "#F8F8F8",
+    "quiet": 0.42,
+    "edge_density": 0.0998
+   },
+   {
+    "page": 12,
+    "w_pt": 1440.0,
+    "h_pt": 810.0,
+    "title": null,
+    "title_size_pt": null,
+    "title_font": null,
+    "title_color": null,
+    "words": 4,
+    "spans": 2,
+    "distinct_sizes": 1,
+    "top_sizes": [
+     [
+      117.0,
+      18
+     ]
+    ],
+    "nav_text": [],
+    "drawings": 22,
+    "shape_kinds": {
+     "rect": 4,
+     "path": 17,
+     "ellipse": 1
+    },
+    "title_bands": [],
+    "bg_rect": "#FFFFFF",
+    "images": 1,
+    "full_bleed_images": 1,
+    "image_cover_pct": 0.0,
+    "text_margins": {
+     "left_pct": 23.4,
+     "right_pct": 28.4,
+     "top_pct": 39.6,
+     "bottom_pct": 39.5
+    },
+    "ppt_scale": 0.6666,
+    "bg": "#F8F8F8",
+    "quiet": 0.742,
+    "edge_density": 0.0128
+   },
+   {
+    "page": 13,
+    "w_pt": 1440.0,
+    "h_pt": 810.0,
+    "title": "References:",
+    "title_size_pt": 61.0,
+    "title_font": [
+     "Poppins",
+     "Bold"
+    ],
+    "title_color": "#03A8E2",
+    "words": 315,
+    "spans": 32,
+    "distinct_sizes": 2,
+    "top_sizes": [
+     [
+      13.0,
+      2501
+     ],
+     [
+      61.0,
+      11
+     ]
+    ],
+    "nav_text": [
+     "ROBUST REGULATION OF A PVTOL AIRCRAFT SUBJECT TO CROSSWIND DISTURBANCES: PASSIVITY AND INTEGRAL SLIDING MODE APPROACH CARLOS AGUILAR-IBANEZ 1 , MIGUEL S. SUAREZ-CASTANON",
+     "MANUELJIME \u00b4NEZ-LIZA\u00b4RRAGA , DE JESUSJOSERUBIO, BELEMSALDIVAR",
+     "HTTPS://DOI.ORG/10.1371/JOURNAL.PONE.0307398"
+    ],
+    "drawings": 26,
+    "shape_kinds": {
+     "rect": 14,
+     "path": 12
+    },
+    "title_bands": [],
+    "bg_rect": "#FFFFFF",
+    "images": 4,
+    "full_bleed_images": 1,
+    "image_cover_pct": 3.1,
+    "text_margins": {
+     "left_pct": 6.0,
+     "right_pct": 3.8,
+     "top_pct": 14.9,
+     "bottom_pct": 10.0
+    },
+    "ppt_scale": 0.6666,
+    "bg": "#F8F8F8",
+    "quiet": 0.687,
+    "edge_density": 0.1184
+   },
+   {
+    "page": 14,
+    "w_pt": 1440.0,
+    "h_pt": 810.0,
+    "title": "ANNEXURE",
+    "title_size_pt": 38.3,
+    "title_font": [
+     "Aileron",
+     "Bold"
+    ],
+    "title_color": "#FFFFFF",
+    "words": 24,
+    "spans": 8,
+    "distinct_sizes": 3,
+    "top_sizes": [
+     [
+      19.0,
+      148
+     ],
+     [
+      20.0,
+      109
+     ],
+     [
+      38.5,
+      8
+     ]
+    ],
+    "nav_text": [
+     "Youtube Link :",
+     "GitHub Repo :",
+     "https://www.youtube.com/watch?v=T6WPiIpgKqM",
+     "https://github.com/prateeksingh0708/TATA-Elxsi-Teliport-S03-Team-Destiny/upload/main"
+    ],
+    "drawings": 7,
+    "shape_kinds": {
+     "rect": 5,
+     "quad": 1,
+     "rounded-rect": 1
+    },
+    "title_bands": [
+     {
+      "y0": 0.0,
+      "y1": 0.082,
+      "fill": "#3BADF6"
+     }
+    ],
+    "bg_rect": "#FFFFFF",
+    "images": 3,
+    "full_bleed_images": 0,
+    "image_cover_pct": 68.9,
+    "text_margins": {
+     "left_pct": 0.9,
+     "right_pct": 10.7,
+     "top_pct": 0.7,
+     "bottom_pct": 9.6
+    },
+    "ppt_scale": 0.6666,
+    "bg": "#F8F8F8",
+    "quiet": 0.856,
+    "edge_density": 0.0543
+   },
+   {
+    "page": 15,
+    "w_pt": 1440.0,
+    "h_pt": 810.0,
+    "title": "ANNEXURE",
+    "title_size_pt": 38.3,
+    "title_font": [
+     "Aileron",
+     "Bold"
+    ],
+    "title_color": "#FFFFFF",
+    "words": 10,
+    "spans": 4,
+    "distinct_sizes": 3,
+    "top_sizes": [
+     [
+      19.0,
+      52
+     ],
+     [
+      21.0,
+      25
+     ],
+     [
+      38.5,
+      8
+     ]
+    ],
+    "nav_text": [],
+    "drawings": 3,
+    "shape_kinds": {
+     "rect": 3
+    },
+    "title_bands": [
+     {
+      "y0": 0.0,
+      "y1": 0.082,
+      "fill": "#3BADF6"
+     }
+    ],
+    "bg_rect": "#FFFFFF",
+    "images": 4,
+    "full_bleed_images": 0,
+    "image_cover_pct": 43.8,
+    "text_margins": {
+     "left_pct": 2.3,
+     "right_pct": 11.8,
+     "top_pct": 1.2,
+     "bottom_pct": 16.5
+    },
+    "ppt_scale": 0.6666,
+    "bg": "#F8F8F8",
+    "quiet": 0.893,
+    "edge_density": 0.0418
+   },
+   {
+    "page": 16,
+    "w_pt": 1440.0,
+    "h_pt": 810.0,
+    "title": "ANNEXURE",
+    "title_size_pt": 38.3,
+    "title_font": [
+     "Aileron",
+     "Bold"
+    ],
+    "title_color": "#FFFFFF",
+    "words": 1,
+    "spans": 1,
+    "distinct_sizes": 1,
+    "top_sizes": [
+     [
+      38.5,
+      8
+     ]
+    ],
+    "nav_text": [],
+    "drawings": 3,
+    "shape_kinds": {
+     "rect": 3
+    },
+    "title_bands": [
+     {
+      "y0": 0.0,
+      "y1": 0.082,
+      "fill": "#3BADF6"
+     }
+    ],
+    "bg_rect": "#FFFFFF",
+    "images": 2,
+    "full_bleed_images": 0,
+    "image_cover_pct": 64.4,
+    "text_margins": {
+     "left_pct": 2.1,
+     "right_pct": 82.7,
+     "top_pct": 1.2,
+     "bottom_pct": 93.1
+    },
+    "ppt_scale": 0.6666,
+    "bg": "#F8F8F8",
+    "quiet": 0.847,
+    "edge_density": 0.0625
+   }
+  ]
+ }
+}
