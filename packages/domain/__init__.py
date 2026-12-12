@@ -40,6 +40,55 @@ def _metrics(d):
                 massKg=sum(r[1] for r in rows),sizeM=[w,h,dep],cost=sum(r[2] for r in rows),
                 currency="CU",bom=[dict(name=name,massKg=mass,cost=cost) for name,mass,cost in rows])
 
+def _interface_checks(d,check,charge,discharge):
+    """Cross-subsystem conflicts between requirements, cell datasheet, protocol, controller and sensing.
+    Status 'warn' never blocks a run or makes a design ineligible; it flags an assumption that needs a decision."""
+    cell,sc,limits=d["cell"],d["scenario"],d["limits"]
+    # Protocol (requested per-cell current) against the cell datasheet ratings.
+    over=[]
+    for st in sc["steps"]:
+        if "rateC" not in st: continue
+        amps=st["rateC"]*cell["capacityAh"]
+        rating,mode=(cell["maxChargeA"],"charge") if st["kind"]=="charge" else (cell["maxDischargeA"],"discharge")
+        if amps>rating+1e-9: over.append(f'{st["kind"]} step asks {amps:.2f} A per cell against the {rating:g} A {mode} rating')
+    requests=[st["rateC"]*cell["capacityAh"] for st in sc["steps"] if "rateC" in st]
+    check("current-rating","Protocol current vs cell rating","warn" if over else "pass" if requests else "na",
+          "; ".join(over)+". The controller limits current, so the protocol is not run as written." if over else
+          f'Highest request {max(requests):.2f} A per cell, within {cell["maxChargeA"]:g} A charge / {cell["maxDischargeA"]:g} A discharge ratings.' if requests else
+          "Protocol has no C-rate steps.")
+    # Start conditions against the cell's temperature windows for the active modes.
+    outside=[]
+    for mode,active in (("charge",charge),("discharge",discharge)):
+        lo,hi=cell[mode+"TempC"]
+        for label,t in (("ambient",sc["ambientC"]),("initial cell",sc["initialC"])):
+            if active and not lo<=t<=hi: outside.append(f'{label} {t:g} °C outside the {mode} window {lo:g}–{hi:g} °C')
+    check("operating-window","Start conditions vs cell window","warn" if outside else "pass" if charge or discharge else "na",
+          "; ".join(outside)+"." if outside else
+          f'Ambient {sc["ambientC"]:g} °C and initial {sc["initialC"]:g} °C lie inside the active cell windows.' if charge or discharge else "No loaded interval.")
+    # Requirement limit against the component limit the controller actually enforces.
+    uppers=[cell[m+"TempC"][1] for m,a in (("charge",charge),("discharge",discharge)) if a]
+    binding=min(uppers) if uppers else None
+    if binding is None:
+        check("limit-consistency","Requirement vs cell temperature limit","na","No loaded interval.")
+    elif limits["peakC"]>binding+1e-9:
+        check("limit-consistency","Requirement vs cell temperature limit","warn",
+              f'Project peak limit {limits["peakC"]:g} °C is above the cell\'s {binding:g} °C datasheet limit for this protocol. '
+              f'The controller cuts off at {binding:g} °C, so {binding:g} °C is the binding limit; lower the requirement or confirm the cell rating.')
+    else:
+        check("limit-consistency","Requirement vs cell temperature limit","pass",
+              f'Project peak limit {limits["peakC"]:g} °C is within the cell\'s {binding:g} °C datasheet limit.')
+    # Sensing: which series groups carry a temperature probe.
+    group_of={c["id"]:c["group"] for c in d["cells"]}
+    covered={group_of[s["cellId"]] for s in d["sensors"] if s["cellId"] in group_of}
+    n=len(d["cells"])
+    if not d["sensors"]:
+        check("probe-coverage","Probe coverage","warn","No temperature probes. A physical BMS would have no temperature input; the model reads every cell node.")
+    else:
+        check("probe-coverage","Probe coverage","pass" if len(covered)==d["series"] else "warn",
+              f'{len(d["sensors"])} probe(s) on {n} cells, covering {len(covered)} of {d["series"]} series groups. '
+              +("Every series group is sensed." if len(covered)==d["series"] else
+                "The hottest cell can sit between probes; the simulated controller uses the hottest cell node, a physical BMS only sees probes."))
+
 def preflight(design):
     validate_design(design)
     d=design
@@ -113,6 +162,7 @@ def preflight(design):
             ta=d["scenario"]["ambientC"]
             if any(t<temps[0] or t>temps[1] for t in (t0,ta)):
                 warnings.append(f'Initial battery {t0:g} °C or ambient {ta:g} °C is outside the {key} range {temps[0]:g}–{temps[1]:g} °C. Inspect controller events.')
+    _interface_checks(d,check,charge,discharge)
     check("temperature","Peak temperature","unknown","Run the experiment to compare the model maximum with the project and active cell limits.")
     check("charge-time","Charge termination","unknown" if charge and limits["maxChargeMin"] is not None else "na",
           "CC-CV charge time requires an attained endpoint." if charge else "Protocol has no charge objective.")

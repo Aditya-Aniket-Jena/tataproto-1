@@ -2,7 +2,7 @@ import {AlertCircle,CheckCircle2,CircleHelp,MinusCircle} from 'lucide-react'
 import type {Check,RecordRun} from '@contracts'
 import {checkLabel,fmt,proposalReference} from './analysis'
 
-const icons={pass:CheckCircle2,fail:AlertCircle,unknown:CircleHelp,na:MinusCircle}
+const icons={pass:CheckCircle2,fail:AlertCircle,warn:AlertCircle,unknown:CircleHelp,na:MinusCircle}
 export function Status({state,text}:{state:Check['status'];text?:string}) {
   const Icon=icons[state]
   return <span className={'vr-status vr-'+state}><Icon aria-hidden size={13}/>{text || checkLabel[state]}</span>

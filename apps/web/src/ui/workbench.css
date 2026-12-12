@@ -170,6 +170,7 @@ button{touch-action:manipulation}
 .wb-check>svg{flex:none;margin-top:2px;color:#657a82}
 .wb-check.pass>svg{color:#237b65}
 .wb-check.fail>svg{color:#a24d2e}
+.wb-check.warn>svg{color:#b7791f}
 .wb-check strong,.wb-source strong{display:block;font-weight:610;font-size:11px;color:#344b51}
 .wb-check small,.wb-source span{display:block;font-size:11px;color:#5b7077;line-height:1.5;overflow-wrap:anywhere}
 .wb-check-label{display:flex;align-items:center;gap:6px;font-size:11px;color:#3e565b;padding:7px 0;cursor:pointer}

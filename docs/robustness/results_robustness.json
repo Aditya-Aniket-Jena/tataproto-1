@@ -1,0 +1,1654 @@
+{
+ "description": "Robustness study for the three proposal designs: cell-to-cell variation and end-of-life cells.",
+ "variationPct": 5.0,
+ "seeds": 50,
+ "eol": {
+  "capacityFactor": 0.8,
+  "resistanceFactor": 1.5,
+  "charger": "same absolute current and termination current as new cells"
+ },
+ "designs": {
+  "baseline": {
+   "label": "Baseline (passive, 13S9P NMC)",
+   "design": {
+    "massKg": 10.391223375000001,
+    "nominalV": 47.19,
+    "usableWh": 1872.9711,
+    "massOk": true,
+    "energyOk": true,
+    "voltageOk": true
+   },
+   "nominal": {
+    "status": "succeeded",
+    "reason": "CV taper reached 0.05 C.",
+    "peakC": 43.95749753020908,
+    "spreadC": 4.703424325750291,
+    "chargeMin": 124.53333333333333,
+    "acceptedWh": 1971.3415319445426,
+    "lossWh": 34.6446460183854,
+    "peakCellId": "C059",
+    "probeGapC": 1.7678303265711293e-11,
+    "deratingEvents": 1,
+    "pass": false
+   },
+   "variation": {
+    "passRate": 0.0,
+    "peakC": {
+     "min": 43.92957106443055,
+     "p05": 43.938105584349614,
+     "median": 43.951592906050536,
+     "p95": 43.967261251639,
+     "max": 43.97759487533352,
+     "mean": 43.952912513994036,
+     "n": 50
+    },
+    "spreadC": {
+     "min": 4.762423159454045,
+     "p05": 4.959819798549745,
+     "median": 5.129161641849407,
+     "p95": 5.339102289772256,
+     "max": 5.381992255239709,
+     "mean": 5.133064996598099,
+     "n": 50
+    },
+    "chargeMin": {
+     "min": 124.23333333333333,
+     "p05": 125.16666666666667,
+     "median": 126.85,
+     "p95": 130.06666666666666,
+     "max": 131.0,
+     "mean": 127.11466666666666,
+     "n": 50
+    },
+    "probeGapC": {
+     "min": 0.16142717813829677,
+     "p05": 0.2005390800639475,
+     "median": 0.6797305005753174,
+     "p95": 1.1073286380615173,
+     "max": 1.2337239227651935,
+     "mean": 0.6332853586949011,
+     "n": 50
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "peakC": 43.95423944307646,
+      "spreadC": 5.339102289772256,
+      "chargeMin": 128.5,
+      "probeGapC": 0.7144491295312037,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 2,
+      "peakC": 43.95120172754122,
+      "spreadC": 5.210087451324284,
+      "chargeMin": 126.8,
+      "probeGapC": 1.0412856358341855,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 3,
+      "peakC": 43.951984084559854,
+      "spreadC": 5.1929571169844735,
+      "chargeMin": 127.66666666666667,
+      "probeGapC": 0.23796021566329273,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 4,
+      "peakC": 43.9341664263215,
+      "spreadC": 5.108094745530423,
+      "chargeMin": 125.4,
+      "probeGapC": 0.8521198203287668,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 5,
+      "peakC": 43.94867990195593,
+      "spreadC": 5.150637352533693,
+      "chargeMin": 126.2,
+      "probeGapC": 0.4201522673383806,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 6,
+      "peakC": 43.94680823760615,
+      "spreadC": 5.193967525487949,
+      "chargeMin": 127.6,
+      "probeGapC": 0.5311730482998769,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 7,
+      "peakC": 43.957312560491744,
+      "spreadC": 4.762423159454045,
+      "chargeMin": 126.83333333333333,
+      "probeGapC": 1.0211443594674279,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 8,
+      "peakC": 43.96310915136746,
+      "spreadC": 5.0441041512430616,
+      "chargeMin": 127.53333333333333,
+      "probeGapC": 0.4001209243749031,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 9,
+      "peakC": 43.942135324127605,
+      "spreadC": 5.157496235377607,
+      "chargeMin": 125.7,
+      "probeGapC": 0.25559057044841893,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 10,
+      "peakC": 43.954154112300046,
+      "spreadC": 5.251775433894807,
+      "chargeMin": 125.76666666666667,
+      "probeGapC": 0.16142717813829677,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 11,
+      "peakC": 43.946795432200474,
+      "spreadC": 5.066852175632107,
+      "chargeMin": 126.46666666666667,
+      "probeGapC": 0.8573512043030291,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 12,
+      "peakC": 43.949487032914874,
+      "spreadC": 5.114079114042966,
+      "chargeMin": 127.83333333333333,
+      "probeGapC": 0.7652569415456014,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 13,
+      "peakC": 43.96176238741356,
+      "spreadC": 5.291792609608422,
+      "chargeMin": 129.36666666666667,
+      "probeGapC": 0.904135455244159,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 14,
+      "peakC": 43.95255391905556,
+      "spreadC": 4.984314162365422,
+      "chargeMin": 127.2,
+      "probeGapC": 0.2520743719820189,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 15,
+      "peakC": 43.974990544195464,
+      "spreadC": 5.381992255239709,
+      "chargeMin": 131.0,
+      "probeGapC": 0.8680606190587241,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 16,
+      "peakC": 43.94518699411526,
+      "spreadC": 5.2286028461911656,
+      "chargeMin": 125.7,
+      "probeGapC": 0.6935832248664155,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 17,
+      "peakC": 43.947339464782715,
+      "spreadC": 5.036434030509838,
+      "chargeMin": 125.9,
+      "probeGapC": 0.5723139265788291,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 18,
+      "peakC": 43.94735035288278,
+      "spreadC": 5.005213297858347,
+      "chargeMin": 126.53333333333333,
+      "probeGapC": 0.37073687853154524,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 19,
+      "peakC": 43.96506768548886,
+      "spreadC": 5.099380520302759,
+      "chargeMin": 129.03333333333333,
+      "probeGapC": 0.7043502116127343,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 20,
+      "peakC": 43.95888266302683,
+      "spreadC": 5.019642438737094,
+      "chargeMin": 125.0,
+      "probeGapC": 0.23129748838852038,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 21,
+      "peakC": 43.95232270721641,
+      "spreadC": 5.111883706267861,
+      "chargeMin": 125.93333333333334,
+      "probeGapC": 0.5550313605444899,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 22,
+      "peakC": 43.95345661913228,
+      "spreadC": 5.237041920860406,
+      "chargeMin": 125.93333333333334,
+      "probeGapC": 0.5069945399783364,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 23,
+      "peakC": 43.92957106443055,
+      "spreadC": 5.0071812768736095,
+      "chargeMin": 126.86666666666666,
+      "probeGapC": 0.8480881506637843,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 24,
+      "peakC": 43.967261251639,
+      "spreadC": 5.367958086286194,
+      "chargeMin": 128.7,
+      "probeGapC": 0.7363628845727703,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 25,
+      "peakC": 43.94790327549117,
+      "spreadC": 5.303400894979177,
+      "chargeMin": 126.43333333333334,
+      "probeGapC": 0.2005390800639475,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 26,
+      "peakC": 43.966139961719705,
+      "spreadC": 5.1516511900979935,
+      "chargeMin": 130.06666666666666,
+      "probeGapC": 0.4199662001459501,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 27,
+      "peakC": 43.9451613650312,
+      "spreadC": 4.959819798549745,
+      "chargeMin": 127.83333333333333,
+      "probeGapC": 0.9053397708037778,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 28,
+      "peakC": 43.962220114220656,
+      "spreadC": 5.276602422058545,
+      "chargeMin": 130.5,
+      "probeGapC": 0.5075539556997342,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 29,
+      "peakC": 43.94876905871024,
+      "spreadC": 5.066578604662936,
+      "chargeMin": 127.33333333333333,
+      "probeGapC": 1.1081688855102243,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 30,
+      "peakC": 43.946409781328555,
+      "spreadC": 5.156790046770084,
+      "chargeMin": 126.46666666666667,
+      "probeGapC": 0.632083817772866,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 31,
+      "peakC": 43.95054008239674,
+      "spreadC": 5.056122743367268,
+      "chargeMin": 125.83333333333333,
+      "probeGapC": 0.27749957385083235,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 32,
+      "peakC": 43.97759487533352,
+      "spreadC": 5.323960652624237,
+      "chargeMin": 128.16666666666666,
+      "probeGapC": 1.2337239227651935,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 33,
+      "peakC": 43.938105584349614,
+      "spreadC": 4.949724279530301,
+      "chargeMin": 126.23333333333333,
+      "probeGapC": 0.8864530509040947,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 34,
+      "peakC": 43.963762748393606,
+      "spreadC": 5.24408233828467,
+      "chargeMin": 128.93333333333334,
+      "probeGapC": 0.4891146589848745,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 35,
+      "peakC": 43.957640143818026,
+      "spreadC": 5.036204723919127,
+      "chargeMin": 127.66666666666667,
+      "probeGapC": 0.49101299877696647,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 36,
+      "peakC": 43.959366247462526,
+      "spreadC": 5.1276989536366955,
+      "chargeMin": 127.7,
+      "probeGapC": 0.8910502926789832,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 37,
+      "peakC": 43.96007531630909,
+      "spreadC": 5.277429296821595,
+      "chargeMin": 128.66666666666666,
+      "probeGapC": 1.0300558246532887,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 38,
+      "peakC": 43.95833142006461,
+      "spreadC": 5.002220161642185,
+      "chargeMin": 128.0,
+      "probeGapC": 0.713190061386797,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 39,
+      "peakC": 43.96203107512031,
+      "spreadC": 5.05127126949327,
+      "chargeMin": 127.83333333333333,
+      "probeGapC": 0.8540588104669382,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 40,
+      "peakC": 43.95860596198838,
+      "spreadC": 5.282350644740916,
+      "chargeMin": 127.63333333333334,
+      "probeGapC": 1.1073286380615173,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 41,
+      "peakC": 43.957320735510564,
+      "spreadC": 5.130624330062119,
+      "chargeMin": 127.8,
+      "probeGapC": 0.7448148620485426,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 42,
+      "peakC": 43.938266152325696,
+      "spreadC": 5.154620176358492,
+      "chargeMin": 126.66666666666667,
+      "probeGapC": 0.49244165204265755,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 43,
+      "peakC": 43.94279421155176,
+      "spreadC": 4.979985288207047,
+      "chargeMin": 125.33333333333333,
+      "probeGapC": 0.2753031698161408,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 44,
+      "peakC": 43.94918026408544,
+      "spreadC": 5.191253589526411,
+      "chargeMin": 127.53333333333333,
+      "probeGapC": 0.22380444674456612,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 45,
+      "peakC": 43.94596606203538,
+      "spreadC": 5.208351388581889,
+      "chargeMin": 125.16666666666667,
+      "probeGapC": 0.7363015454592414,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 46,
+      "peakC": 43.96013834589354,
+      "spreadC": 5.191991346395298,
+      "chargeMin": 126.53333333333333,
+      "probeGapC": 0.6658777762842192,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 47,
+      "peakC": 43.95068136929558,
+      "spreadC": 4.9865720883104245,
+      "chargeMin": 125.6,
+      "probeGapC": 0.7871201301313135,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 48,
+      "peakC": 43.948868228715014,
+      "spreadC": 5.029040049154389,
+      "chargeMin": 126.33333333333333,
+      "probeGapC": 0.19262811839962524,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 49,
+      "peakC": 43.94395066646081,
+      "spreadC": 5.122286048744456,
+      "chargeMin": 125.76666666666667,
+      "probeGapC": 0.23810125774883772,
+      "status": "succeeded",
+      "pass": false
+     },
+     {
+      "seed": 50,
+      "peakC": 43.94998356424736,
+      "spreadC": 5.029603601007182,
+      "chargeMin": 124.23333333333333,
+      "probeGapC": 1.0596750262482146,
+      "status": "succeeded",
+      "pass": false
+     }
+    ]
+   },
+   "endOfLife": {
+    "status": "succeeded",
+    "reason": "CV taper reached 0.0625 C.",
+    "peakC": 44.14022945842021,
+    "spreadC": 4.813446410959443,
+    "chargeMin": 123.03333333333333,
+    "acceptedWh": 1580.6771337762148,
+    "lossWh": 35.51319062260239,
+    "peakCellId": "C059",
+    "probeGapC": 1.750777300912887e-11,
+    "deratingEvents": 1,
+    "pass": false,
+    "usableWh": 1498.37688,
+    "energyOk": false,
+    "capacityAh": 35.28
+   },
+   "interfaceChecks": [
+    {
+     "id": "limit-consistency",
+     "label": "Requirement vs cell temperature limit",
+     "status": "warn",
+     "detail": "Project peak limit 55 \u00b0C is above the cell's 45 \u00b0C datasheet limit for this protocol. The controller cuts off at 45 \u00b0C, so 45 \u00b0C is the binding limit; lower the requirement or confirm the cell rating."
+    },
+    {
+     "id": "probe-coverage",
+     "label": "Probe coverage",
+     "status": "warn",
+     "detail": "2 probe(s) on 117 cells, covering 2 of 13 series groups. The hottest cell can sit between probes; the simulated controller uses the hottest cell node, a physical BMS only sees probes."
+    }
+   ]
+  },
+  "option-a": {
+   "label": "Option A (forced air, 13S9P NMC)",
+   "design": {
+    "massKg": 10.871223375000001,
+    "nominalV": 47.19,
+    "usableWh": 1872.9711,
+    "massOk": true,
+    "energyOk": true,
+    "voltageOk": true
+   },
+   "nominal": {
+    "status": "succeeded",
+    "reason": "CV taper reached 0.05 C.",
+    "peakC": 43.094596592787354,
+    "spreadC": 6.1539207293589016,
+    "chargeMin": 82.0,
+    "acceptedWh": 1983.591292603418,
+    "lossWh": 46.87120607262375,
+    "peakCellId": "C104",
+    "probeGapC": 1.1106109843780132,
+    "deratingEvents": 1,
+    "pass": true
+   },
+   "variation": {
+    "passRate": 1.0,
+    "peakC": {
+     "min": 43.032347040259424,
+     "p05": 43.056182862067146,
+     "median": 43.08887574573754,
+     "p95": 43.125327408878036,
+     "max": 43.131354787659404,
+     "mean": 43.089278321210834,
+     "n": 50
+    },
+    "spreadC": {
+     "min": 6.0968071909842365,
+     "p05": 6.198114241653457,
+     "median": 6.369178121060457,
+     "p95": 6.52190223783407,
+     "max": 6.5969304535128686,
+     "mean": 6.369197759187528,
+     "n": 50
+    },
+    "chargeMin": {
+     "min": 80.93333333333334,
+     "p05": 81.56666666666666,
+     "median": 83.23333333333333,
+     "p95": 84.53333333333333,
+     "max": 85.23333333333333,
+     "mean": 83.19333333333334,
+     "n": 50
+    },
+    "probeGapC": {
+     "min": 0.9576828422238464,
+     "p05": 1.0177497637339457,
+     "median": 1.4883443713966074,
+     "p95": 2.1052493440690796,
+     "max": 2.2734040182652393,
+     "mean": 1.5609202874745427,
+     "n": 50
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "peakC": 43.08078739924571,
+      "spreadC": 6.407778917024245,
+      "chargeMin": 83.23333333333333,
+      "probeGapC": 1.5421393120193443,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 2,
+      "peakC": 43.059344139012296,
+      "spreadC": 6.330005967836712,
+      "chargeMin": 82.33333333333333,
+      "probeGapC": 1.692813028452008,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 3,
+      "peakC": 43.10590144019784,
+      "spreadC": 6.4839903247101915,
+      "chargeMin": 83.66666666666667,
+      "probeGapC": 1.1856567548541648,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 4,
+      "peakC": 43.08088367245358,
+      "spreadC": 6.194172005556425,
+      "chargeMin": 83.13333333333334,
+      "probeGapC": 2.0577818967917665,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 5,
+      "peakC": 43.090766195135984,
+      "spreadC": 6.367861144128597,
+      "chargeMin": 83.13333333333334,
+      "probeGapC": 1.4067694434795612,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 6,
+      "peakC": 43.07772543973215,
+      "spreadC": 6.465461170918502,
+      "chargeMin": 83.3,
+      "probeGapC": 1.437415270594613,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 7,
+      "peakC": 43.12956853254883,
+      "spreadC": 6.251501166563003,
+      "chargeMin": 84.2,
+      "probeGapC": 2.1635901389861942,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 8,
+      "peakC": 43.11028650295572,
+      "spreadC": 6.3549886643861555,
+      "chargeMin": 83.5,
+      "probeGapC": 1.3601855196168913,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 9,
+      "peakC": 43.0728961548981,
+      "spreadC": 6.337736038413709,
+      "chargeMin": 82.9,
+      "probeGapC": 1.2362014326851636,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 10,
+      "peakC": 43.115267887010305,
+      "spreadC": 6.404821690861809,
+      "chargeMin": 82.96666666666667,
+      "probeGapC": 1.2161146919069097,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 11,
+      "peakC": 43.05885436823502,
+      "spreadC": 6.315126588197245,
+      "chargeMin": 82.63333333333334,
+      "probeGapC": 1.7477206880406584,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 12,
+      "peakC": 43.10594548047368,
+      "spreadC": 6.227450225880034,
+      "chargeMin": 84.23333333333333,
+      "probeGapC": 1.822539495703154,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 13,
+      "peakC": 43.09132760467543,
+      "spreadC": 6.469225247176723,
+      "chargeMin": 83.76666666666667,
+      "probeGapC": 1.8412870604076943,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 14,
+      "peakC": 43.083036610324996,
+      "spreadC": 6.317776496475233,
+      "chargeMin": 82.83333333333333,
+      "probeGapC": 1.0079566712916517,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 15,
+      "peakC": 43.11494068946814,
+      "spreadC": 6.507541066231568,
+      "chargeMin": 84.53333333333333,
+      "probeGapC": 1.78840903576571,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 16,
+      "peakC": 43.05044558158016,
+      "spreadC": 6.292286520278708,
+      "chargeMin": 81.03333333333333,
+      "probeGapC": 1.3731510844112904,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 17,
+      "peakC": 43.10033921868131,
+      "spreadC": 6.385383154320209,
+      "chargeMin": 83.36666666666666,
+      "probeGapC": 1.7700454543680166,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 18,
+      "peakC": 43.09325722003223,
+      "spreadC": 6.2637938526656285,
+      "chargeMin": 83.26666666666667,
+      "probeGapC": 1.4422885811810033,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 19,
+      "peakC": 43.09759157091793,
+      "spreadC": 6.370495097992318,
+      "chargeMin": 83.76666666666667,
+      "probeGapC": 1.6278438718704251,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 20,
+      "peakC": 43.06881808146767,
+      "spreadC": 6.323048819731525,
+      "chargeMin": 82.33333333333333,
+      "probeGapC": 1.1634163103431092,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 21,
+      "peakC": 43.06319082228282,
+      "spreadC": 6.400553160105176,
+      "chargeMin": 81.93333333333334,
+      "probeGapC": 1.275690851415277,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 22,
+      "peakC": 43.0877901299238,
+      "spreadC": 6.437529541837819,
+      "chargeMin": 82.46666666666667,
+      "probeGapC": 1.4660696589028817,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 23,
+      "peakC": 43.131354787659404,
+      "spreadC": 6.3396604387378375,
+      "chargeMin": 85.23333333333333,
+      "probeGapC": 2.1052493440690796,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 24,
+      "peakC": 43.07269290278521,
+      "spreadC": 6.38870701334713,
+      "chargeMin": 82.46666666666667,
+      "probeGapC": 1.4386827708339638,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 25,
+      "peakC": 43.07511852555439,
+      "spreadC": 6.52190223783407,
+      "chargeMin": 83.36666666666666,
+      "probeGapC": 1.0716592402242213,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 26,
+      "peakC": 43.08091688698471,
+      "spreadC": 6.356803917108891,
+      "chargeMin": 83.46666666666667,
+      "probeGapC": 1.0177497637339457,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 27,
+      "peakC": 43.125327408878036,
+      "spreadC": 6.428569577731253,
+      "chargeMin": 84.96666666666667,
+      "probeGapC": 2.078115051654379,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 28,
+      "peakC": 43.10378457259981,
+      "spreadC": 6.390036029503449,
+      "chargeMin": 84.46666666666667,
+      "probeGapC": 1.3142259239239706,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 29,
+      "peakC": 43.112074389094744,
+      "spreadC": 6.417068409081082,
+      "chargeMin": 84.43333333333334,
+      "probeGapC": 2.2734040182652393,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 30,
+      "peakC": 43.032347040259424,
+      "spreadC": 6.249412552988758,
+      "chargeMin": 81.56666666666666,
+      "probeGapC": 1.3373524634308183,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 31,
+      "peakC": 43.07623803012541,
+      "spreadC": 6.339811728381392,
+      "chargeMin": 82.96666666666667,
+      "probeGapC": 0.9576828422238464,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 32,
+      "peakC": 43.08168372359512,
+      "spreadC": 6.44631441573847,
+      "chargeMin": 82.2,
+      "probeGapC": 2.0063728560264735,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 33,
+      "peakC": 43.10561026173076,
+      "spreadC": 6.4049524147163766,
+      "chargeMin": 83.7,
+      "probeGapC": 2.0968013506874286,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 34,
+      "peakC": 43.065286752433565,
+      "spreadC": 6.372700714719485,
+      "chargeMin": 82.63333333333334,
+      "probeGapC": 1.0591296411064945,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 35,
+      "peakC": 43.08345161886399,
+      "spreadC": 6.366338205325576,
+      "chargeMin": 83.16666666666667,
+      "probeGapC": 1.2083001090585412,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 36,
+      "peakC": 43.11026858412794,
+      "spreadC": 6.446637645431622,
+      "chargeMin": 83.56666666666666,
+      "probeGapC": 2.002315150680431,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 37,
+      "peakC": 43.08962747324847,
+      "spreadC": 6.252000054287521,
+      "chargeMin": 83.63333333333334,
+      "probeGapC": 1.9991679111138865,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 38,
+      "peakC": 43.082215713206836,
+      "spreadC": 6.325491657382088,
+      "chargeMin": 83.23333333333333,
+      "probeGapC": 1.5965086571877123,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 39,
+      "peakC": 43.05937086541417,
+      "spreadC": 6.198114241653457,
+      "chargeMin": 82.03333333333333,
+      "probeGapC": 1.510619083890333,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 40,
+      "peakC": 43.09001335116636,
+      "spreadC": 6.224235188502291,
+      "chargeMin": 82.6,
+      "probeGapC": 2.0676231417661484,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 41,
+      "peakC": 43.11269126917438,
+      "spreadC": 6.487105884061691,
+      "chargeMin": 84.13333333333334,
+      "probeGapC": 1.9124502634380747,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 42,
+      "peakC": 43.089179533790684,
+      "spreadC": 6.489361754885692,
+      "chargeMin": 83.66666666666667,
+      "probeGapC": 1.285700713991389,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 43,
+      "peakC": 43.11031808146555,
+      "spreadC": 6.459869175809615,
+      "chargeMin": 83.23333333333333,
+      "probeGapC": 1.2925012215814604,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 44,
+      "peakC": 43.10962035214067,
+      "spreadC": 6.544963647221834,
+      "chargeMin": 84.13333333333334,
+      "probeGapC": 1.0329932680687648,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 45,
+      "peakC": 43.07111597765197,
+      "spreadC": 6.307325199049501,
+      "chargeMin": 82.46666666666667,
+      "probeGapC": 1.722206467983483,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 46,
+      "peakC": 43.087186087335624,
+      "spreadC": 6.518778964967169,
+      "chargeMin": 83.23333333333333,
+      "probeGapC": 1.7175192409031865,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 47,
+      "peakC": 43.10533064847124,
+      "spreadC": 6.312398186576274,
+      "chargeMin": 82.6,
+      "probeGapC": 1.9224047525672177,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 48,
+      "peakC": 43.088571957684394,
+      "spreadC": 6.269064198545209,
+      "chargeMin": 82.73333333333333,
+      "probeGapC": 1.0520199175672929,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 49,
+      "peakC": 43.117371661778066,
+      "spreadC": 6.5969304535128686,
+      "chargeMin": 84.3,
+      "probeGapC": 1.4023206891498035,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 50,
+      "peakC": 43.056182862067146,
+      "spreadC": 6.0968071909842365,
+      "chargeMin": 80.93333333333334,
+      "probeGapC": 1.9398522655120587,
+      "status": "succeeded",
+      "pass": true
+     }
+    ]
+   },
+   "endOfLife": {
+    "status": "succeeded",
+    "reason": "CV taper reached 0.0625 C.",
+    "peakC": 43.41573818000563,
+    "spreadC": 6.397085375735912,
+    "chargeMin": 79.16666666666667,
+    "acceptedWh": 1593.4967183680417,
+    "lossWh": 48.304334240657624,
+    "peakCellId": "C104",
+    "probeGapC": 1.1514055972245387,
+    "deratingEvents": 1,
+    "pass": true,
+    "usableWh": 1498.37688,
+    "energyOk": false,
+    "capacityAh": 35.28
+   },
+   "interfaceChecks": [
+    {
+     "id": "limit-consistency",
+     "label": "Requirement vs cell temperature limit",
+     "status": "warn",
+     "detail": "Project peak limit 55 \u00b0C is above the cell's 45 \u00b0C datasheet limit for this protocol. The controller cuts off at 45 \u00b0C, so 45 \u00b0C is the binding limit; lower the requirement or confirm the cell rating."
+    },
+    {
+     "id": "probe-coverage",
+     "label": "Probe coverage",
+     "status": "warn",
+     "detail": "2 probe(s) on 117 cells, covering 2 of 13 series groups. The hottest cell can sit between probes; the simulated controller uses the hottest cell node, a physical BMS only sees probes."
+    }
+   ]
+  },
+  "option-b": {
+   "label": "Option B (passive, 15S13P LFP)",
+   "design": {
+    "massKg": 21.25643394,
+    "nominalV": 48.0,
+    "usableWh": 1853.28,
+    "massOk": false,
+    "energyOk": true,
+    "voltageOk": true
+   },
+   "nominal": {
+    "status": "succeeded",
+    "reason": "CV taper reached 0.05 C.",
+    "peakC": 40.97520626872097,
+    "spreadC": 1.5172869608479687,
+    "chargeMin": 55.03333333333333,
+    "acceptedWh": 1944.3222511235865,
+    "lossWh": 34.2362685314358,
+    "peakCellId": "C098",
+    "probeGapC": 1.028865881380625e-11,
+    "deratingEvents": 0,
+    "pass": true
+   },
+   "variation": {
+    "passRate": 1.0,
+    "peakC": {
+     "min": 40.903982805167345,
+     "p05": 40.92676233003755,
+     "median": 41.04507419656085,
+     "p95": 41.12814419704159,
+     "max": 41.152059642883785,
+     "mean": 41.036569523058034,
+     "n": 50
+    },
+    "spreadC": {
+     "min": 2.1205549768764627,
+     "p05": 2.172759081101674,
+     "median": 2.4462571726055273,
+     "p95": 2.649161171328899,
+     "max": 2.723986329905813,
+     "mean": 2.4322368808599957,
+     "n": 50
+    },
+    "chargeMin": {
+     "min": 58.233333333333334,
+     "p05": 58.266666666666666,
+     "median": 58.95,
+     "p95": 59.3,
+     "max": 59.53333333333333,
+     "mean": 58.896,
+     "n": 50
+    },
+    "probeGapC": {
+     "min": 0.05103969973350786,
+     "p05": 0.09374357305466674,
+     "median": 0.7674407032683064,
+     "p95": 1.1613677669870413,
+     "max": 1.3835911580233642,
+     "mean": 0.7468884375844448,
+     "n": 50
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "peakC": 40.903982805167345,
+      "spreadC": 2.521484863799401,
+      "chargeMin": 58.4,
+      "probeGapC": 0.8413956879791158,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 2,
+      "peakC": 41.09910265745134,
+      "spreadC": 2.5628389042723825,
+      "chargeMin": 59.3,
+      "probeGapC": 0.7890521876834669,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 3,
+      "peakC": 41.0321035754086,
+      "spreadC": 2.5077019864612,
+      "chargeMin": 59.13333333333333,
+      "probeGapC": 0.6677271059051577,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 4,
+      "peakC": 40.97837015386227,
+      "spreadC": 2.1205549768764627,
+      "chargeMin": 58.93333333333333,
+      "probeGapC": 0.6518564097945045,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 5,
+      "peakC": 41.109697730704795,
+      "spreadC": 2.7120971428637404,
+      "chargeMin": 59.1,
+      "probeGapC": 0.7587459585585634,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 6,
+      "peakC": 40.974786177052295,
+      "spreadC": 2.423518712557893,
+      "chargeMin": 59.4,
+      "probeGapC": 0.7414195426345032,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 7,
+      "peakC": 40.993450845749464,
+      "spreadC": 2.405134912878623,
+      "chargeMin": 59.53333333333333,
+      "probeGapC": 0.5917158215835912,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 8,
+      "peakC": 41.02215253133312,
+      "spreadC": 2.5352756953848257,
+      "chargeMin": 58.333333333333336,
+      "probeGapC": 0.958989831635563,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 9,
+      "peakC": 41.048433299531155,
+      "spreadC": 2.379401104435374,
+      "chargeMin": 59.233333333333334,
+      "probeGapC": 0.5214886876939886,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 10,
+      "peakC": 41.04248965663413,
+      "spreadC": 2.4051188208189274,
+      "chargeMin": 58.9,
+      "probeGapC": 0.9710084041732898,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 11,
+      "peakC": 40.99379969929237,
+      "spreadC": 2.5144015543376668,
+      "chargeMin": 58.56666666666667,
+      "probeGapC": 0.3665901067349182,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 12,
+      "peakC": 41.023041405650645,
+      "spreadC": 2.234955715430658,
+      "chargeMin": 58.833333333333336,
+      "probeGapC": 0.5975939757234414,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 13,
+      "peakC": 41.09508179923591,
+      "spreadC": 2.3967825969356227,
+      "chargeMin": 58.666666666666664,
+      "probeGapC": 0.6429063966487547,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 14,
+      "peakC": 41.07586691289356,
+      "spreadC": 2.54225303010287,
+      "chargeMin": 59.0,
+      "probeGapC": 1.0615711577020193,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 15,
+      "peakC": 41.03360710676736,
+      "spreadC": 2.723986329905813,
+      "chargeMin": 59.2,
+      "probeGapC": 0.7168448059890125,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 16,
+      "peakC": 40.938670386059584,
+      "spreadC": 2.493943459490424,
+      "chargeMin": 58.46666666666667,
+      "probeGapC": 0.7549247407785629,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 17,
+      "peakC": 40.91164182112357,
+      "spreadC": 2.1704835204483857,
+      "chargeMin": 58.63333333333333,
+      "probeGapC": 0.9418160951217374,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 18,
+      "peakC": 41.091471323218116,
+      "spreadC": 2.482242328882421,
+      "chargeMin": 59.2,
+      "probeGapC": 1.1613677669870413,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 19,
+      "peakC": 41.150986044484966,
+      "spreadC": 2.2945290412351937,
+      "chargeMin": 59.0,
+      "probeGapC": 1.05002829969402,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 20,
+      "peakC": 40.98842770242493,
+      "spreadC": 2.285616895966143,
+      "chargeMin": 58.833333333333336,
+      "probeGapC": 0.6506485793802881,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 21,
+      "peakC": 41.12814419704159,
+      "spreadC": 2.4436733957873003,
+      "chargeMin": 58.93333333333333,
+      "probeGapC": 0.6456936140673406,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 22,
+      "peakC": 41.11655531896241,
+      "spreadC": 2.5455445495555864,
+      "chargeMin": 58.86666666666667,
+      "probeGapC": 1.0636335871618599,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 23,
+      "peakC": 40.98390798496246,
+      "spreadC": 2.3014965933978146,
+      "chargeMin": 59.3,
+      "probeGapC": 0.6597173758266308,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 24,
+      "peakC": 41.11828894047733,
+      "spreadC": 2.544167899415754,
+      "chargeMin": 59.166666666666664,
+      "probeGapC": 1.3835911580233642,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 25,
+      "peakC": 40.972529766662376,
+      "spreadC": 2.649161171328899,
+      "chargeMin": 58.9,
+      "probeGapC": 0.06677893855828643,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 26,
+      "peakC": 41.122255562462385,
+      "spreadC": 2.559748310994678,
+      "chargeMin": 59.03333333333333,
+      "probeGapC": 0.9323201970129276,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 27,
+      "peakC": 41.081628836510674,
+      "spreadC": 2.5981885110695657,
+      "chargeMin": 59.166666666666664,
+      "probeGapC": 0.5816399977317701,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 28,
+      "peakC": 41.054899900052874,
+      "spreadC": 2.172759081101674,
+      "chargeMin": 58.5,
+      "probeGapC": 0.4628760512219401,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 29,
+      "peakC": 41.079004848266834,
+      "spreadC": 2.452207335767241,
+      "chargeMin": 59.233333333333334,
+      "probeGapC": 0.8177281681041677,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 30,
+      "peakC": 40.92676233003755,
+      "spreadC": 2.471542070180135,
+      "chargeMin": 58.86666666666667,
+      "probeGapC": 0.32618435569617077,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 31,
+      "peakC": 40.938308492903445,
+      "spreadC": 2.2734736197149346,
+      "chargeMin": 59.0,
+      "probeGapC": 0.09374357305466674,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 32,
+      "peakC": 41.07058064638767,
+      "spreadC": 2.446424109723125,
+      "chargeMin": 58.733333333333334,
+      "probeGapC": 1.0668986499949256,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 33,
+      "peakC": 41.001634936279686,
+      "spreadC": 2.4040839483839136,
+      "chargeMin": 58.63333333333333,
+      "probeGapC": 0.8118999848091448,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 34,
+      "peakC": 41.095434143792374,
+      "spreadC": 2.392522699279084,
+      "chargeMin": 59.266666666666666,
+      "probeGapC": 0.9570843743099431,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 35,
+      "peakC": 40.92848499364402,
+      "spreadC": 2.3616955071819916,
+      "chargeMin": 58.96666666666667,
+      "probeGapC": 1.005144003172859,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 36,
+      "peakC": 41.050735920230295,
+      "spreadC": 2.4460902354879295,
+      "chargeMin": 59.03333333333333,
+      "probeGapC": 0.9614829505445641,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 37,
+      "peakC": 41.07903040300698,
+      "spreadC": 2.5286926326100456,
+      "chargeMin": 59.06666666666667,
+      "probeGapC": 0.8627849372775813,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 38,
+      "peakC": 41.06424720273395,
+      "spreadC": 2.640874520874661,
+      "chargeMin": 58.96666666666667,
+      "probeGapC": 0.6139828837308983,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 39,
+      "peakC": 40.98401320932328,
+      "spreadC": 2.2266639804001898,
+      "chargeMin": 59.166666666666664,
+      "probeGapC": 0.3441044733721128,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 40,
+      "peakC": 41.101686890267615,
+      "spreadC": 2.274401156274223,
+      "chargeMin": 58.4,
+      "probeGapC": 0.48318921419570415,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 41,
+      "peakC": 41.152059642883785,
+      "spreadC": 2.450916959811252,
+      "chargeMin": 59.03333333333333,
+      "probeGapC": 1.2011738444000457,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 42,
+      "peakC": 41.052731446572864,
+      "spreadC": 2.404328149075468,
+      "chargeMin": 58.93333333333333,
+      "probeGapC": 1.0885510475790738,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 43,
+      "peakC": 41.035720516986316,
+      "spreadC": 2.454839267266493,
+      "chargeMin": 58.766666666666666,
+      "probeGapC": 0.05103969973350786,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 44,
+      "peakC": 40.99049230593323,
+      "spreadC": 2.5021575871462574,
+      "chargeMin": 58.233333333333334,
+      "probeGapC": 1.0771622473228035,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 45,
+      "peakC": 41.08225042636661,
+      "spreadC": 2.285972337274586,
+      "chargeMin": 59.03333333333333,
+      "probeGapC": 0.2690593721483765,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 46,
+      "peakC": 40.967372156996305,
+      "spreadC": 2.212351969508063,
+      "chargeMin": 58.233333333333334,
+      "probeGapC": 0.22231743797351555,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 47,
+      "peakC": 40.962843830794725,
+      "spreadC": 2.294567107080411,
+      "chargeMin": 58.53333333333333,
+      "probeGapC": 0.9106813929100213,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 48,
+      "peakC": 41.04765873648756,
+      "spreadC": 2.61075703710776,
+      "chargeMin": 59.166666666666664,
+      "probeGapC": 1.1086333916461513,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 49,
+      "peakC": 41.10032398297358,
+      "spreadC": 2.424110164707372,
+      "chargeMin": 58.733333333333334,
+      "probeGapC": 1.0614979472622963,
+      "status": "succeeded",
+      "pass": true
+     },
+     {
+      "seed": 50,
+      "peakC": 41.031724948855185,
+      "spreadC": 2.5261105424093557,
+      "chargeMin": 58.266666666666666,
+      "probeGapC": 0.7761354479780493,
+      "status": "succeeded",
+      "pass": true
+     }
+    ]
+   },
+   "endOfLife": {
+    "status": "succeeded",
+    "reason": "CV taper reached 0.0625 C.",
+    "peakC": 42.3668751243261,
+    "spreadC": 1.628887672316182,
+    "chargeMin": 44.6,
+    "acceptedWh": 1568.4675366984818,
+    "lossWh": 40.83639048313801,
+    "peakCellId": "C098",
+    "probeGapC": 9.890754881780595e-12,
+    "deratingEvents": 1,
+    "pass": true,
+    "usableWh": 1482.624,
+    "energyOk": false,
+    "capacityAh": 34.32
+   },
+   "interfaceChecks": [
+    {
+     "id": "mass",
+     "label": "Module mass",
+     "status": "fail",
+     "detail": "21.26 kg including hardware, limit 15 kg."
+    },
+    {
+     "id": "limit-consistency",
+     "label": "Requirement vs cell temperature limit",
+     "status": "warn",
+     "detail": "Project peak limit 55 \u00b0C is above the cell's 45 \u00b0C datasheet limit for this protocol. The controller cuts off at 45 \u00b0C, so 45 \u00b0C is the binding limit; lower the requirement or confirm the cell rating."
+    },
+    {
+     "id": "probe-coverage",
+     "label": "Probe coverage",
+     "status": "warn",
+     "detail": "2 probe(s) on 195 cells, covering 2 of 15 series groups. The hottest cell can sit between probes; the simulated controller uses the hottest cell node, a physical BMS only sees probes."
+    }
+   ]
+  }
+ },
+ "elapsedS": 40.0
+}

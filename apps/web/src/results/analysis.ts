@@ -2,7 +2,7 @@ import type {Check, Design, Frame, Point, RecordRun, ResultsProps} from '@contra
 
 export const primaryIds = ['baseline', 'option-a', 'option-b']
 export const variantLabel: Record<string, string> = {'baseline':'Baseline', 'option-a':'Option A', 'option-b':'Option B'}
-export const checkLabel: Record<Check['status'], string> = {pass:'Pass', fail:'Fail', unknown:'Unknown', na:'N/A'}
+export const checkLabel: Record<Check['status'], string> = {pass:'Pass', fail:'Fail', warn:'Warning', unknown:'Unknown', na:'N/A'}
 export const profileLabel = (p:Design['profile']) => p === 'solar' ? 'Stationary solar' : 'Two-wheeler'
 export const isNumber = (v:unknown):v is number => typeof v === 'number' && Number.isFinite(v)
 export const fmt = (x:unknown, digits=1) => isNumber(x) ? x.toLocaleString('en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits}) : '—'

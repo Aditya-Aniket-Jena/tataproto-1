@@ -8,7 +8,7 @@ import './trace-beams.css'
 
 type Column = 'input' | 'model' | 'requirement'
 type Item = {id:string; column:Column; icon:LucideIcon; title:string; subtitle:string; detail:string; status?:Check['status']}
-const statusColor:Record<Check['status'], [string, string]> = {pass:['#2d8a5f', '#14a99d'], fail:['#b5523a', '#e07b39'], unknown:['#b48a1f', '#e8c547'], na:['#8a9aa0', '#b8c4c7']}
+const statusColor:Record<Check['status'], [string, string]> = {pass:['#2d8a5f', '#14a99d'], fail:['#b5523a', '#e07b39'], warn:['#b48a1f', '#e8a547'], unknown:['#b48a1f', '#e8c547'], na:['#8a9aa0', '#b8c4c7']}
 const columnTitle:Record<Column, string> = {input:'Inputs', model:'Models', requirement:'Requirement checks'}
 
 function worst(checks:(Check | undefined)[]):Check['status'] {

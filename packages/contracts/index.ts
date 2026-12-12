@@ -2,7 +2,7 @@
 export type Vec3 = [number, number, number]
 export type Point = [number, number]
 export type Mode = 'Design'|'Connections'|'Environment'|'Experiments'|'Results'|'Compare'|'Traceability'
-export type Check = {id:string; label:string; status:'pass'|'fail'|'unknown'|'na'; detail:string; componentId?:string}
+export type Check = {id:string; label:string; status:'pass'|'fail'|'warn'|'unknown'|'na'; detail:string; componentId?:string}
 export type CellDef = {
   id:string; name:string; chemistry:string; shape:'cylindrical'|'prismatic'|'pouch';
   sizeM:Vec3; massKg:number; capacityAh:number; nominalV:number; resistanceOhm:number;

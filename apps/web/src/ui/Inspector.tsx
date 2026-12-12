@@ -11,8 +11,8 @@ import Rack from './Rack'
 function Checks({preflight,onSelect}:{preflight:Preflight|null;onSelect:(ids:string[])=>void}) {
   if(!preflight)return <p className="wb-note">Waiting for the compiled design.</p>
   return <><p className="wb-note">{preflight.branches} electrical branches · {preflight.thermalNodes} thermal nodes · {preflight.interfaces} thermal interfaces</p>{preflight.checks.map((c,i)=><div key={c.id+i} className={'wb-check '+c.status}>
-    {c.status==='pass'?<Check size={15}/>:c.status==='fail'?<AlertTriangle size={15}/>:c.status==='unknown'?<CircleHelp size={15}/>:<Minus size={15}/>}
-    <div><strong>{c.label}</strong><small>{c.status==='na'?'Not applicable':c.status} · {c.detail}</small>{c.componentId&&<button className="wb-link" onClick={()=>onSelect([c.componentId!])}>Inspect {c.componentId}</button>}</div></div>)}
+    {c.status==='pass'?<Check size={15}/>:c.status==='fail'||c.status==='warn'?<AlertTriangle size={15}/>:c.status==='unknown'?<CircleHelp size={15}/>:<Minus size={15}/>}
+    <div><strong>{c.label}</strong><small>{c.status==='na'?'Not applicable':c.status==='warn'?'warning':c.status} · {c.detail}</small>{c.componentId&&<button className="wb-link" onClick={()=>onSelect([c.componentId!])}>Inspect {c.componentId}</button>}</div></div>)}
     {preflight.errors.map(m=><p className="wb-field-error" key={m}>{m}</p>)}{preflight.warnings.length>0&&<Fold title="Model warnings">{preflight.warnings.map(w=><p className="wb-note" key={w}>{w}</p>)}</Fold>}</>
 }
 function Limits({design:d,onChange}:EditorProps){

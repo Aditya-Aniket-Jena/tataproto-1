@@ -122,3 +122,22 @@ def test_geometry_drives_thermal_compilation(fixture):
     fixture['cooling']['mode']='liquid'
     after=preflight(fixture)
     assert after['thermalNodes']==before['thermalNodes']+1
+
+
+def test_interface_checks_flag_cross_subsystem_conflicts():
+    design=presets()['baseline']
+    checks={c['id']:c for c in preflight(design)['checks']}
+    assert checks['current-rating']['status']=='pass'
+    assert checks['operating-window']['status']=='pass'
+    assert checks['limit-consistency']['status']=='warn' and '45 °C is the binding limit' in checks['limit-consistency']['detail']
+    assert checks['probe-coverage']['status']=='warn' and '2 of 13 series groups' in checks['probe-coverage']['detail']
+    hot=deepcopy(design)
+    hot['scenario']['ambientC']=hot['scenario']['initialC']=50
+    hot['scenario']['steps'][0]['rateC']=2
+    hot['limits']['peakC']=40
+    report=preflight(hot)
+    checks={c['id']:c for c in report['checks']}
+    assert report['valid'], 'warnings never block compilation'
+    assert checks['current-rating']['status']=='warn' and '9.80 A per cell' in checks['current-rating']['detail']
+    assert checks['operating-window']['status']=='warn'
+    assert checks['limit-consistency']['status']=='pass'
