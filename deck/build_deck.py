@@ -17,6 +17,7 @@ team still has to fill are tagged TO CONFIRM / LINK_TO_ADD so they are easy to f
 from __future__ import annotations
 
 import json
+import math
 import pathlib
 import re
 
@@ -1663,6 +1664,105 @@ def slide_results(d: Deck, sample: dict) -> None:
                  R("34% faster charging than the Baseline for +0.48 kg and +3.7% cost.", color=BLUE_D)])
 
 
+ROBUST = DECK.parent / "docs" / "robustness" / "results_robustness.json"
+
+
+def robustness_facts() -> dict:
+    """Numbers for the robustness slides, read from scripts/robustness_study.py output (never typed by hand)."""
+    o = json.loads(ROBUST.read_text())
+    ds = o["designs"]
+    per_p = ds["baseline"]["design"]["usableWh"] / 9          # nominal-window Wh per parallel string, 13S
+    need_p = math.ceil(1800 / (per_p * o["eol"]["capacityFactor"]))
+    return dict(o=o, ds=ds, per_p=per_p, need_p=need_p, extra_cells=(need_p - 9) * 13,
+                extra_kg=(need_p - 9) * 13 * 0.0695)
+
+
+def slide_robustness(d: Deck) -> None:
+    f = robustness_facts()
+    o, ds = f["o"], f["ds"]
+    v = o["variationPct"]
+    s = d.content("Robustness: cell variation, end of life and interface checks", tab="RESULTS & VALIDATION",
+                  notes=f"Same solver, same scenario. {o['seeds']} seeded runs per design with ±{v:g}% cell resistance "
+                        "and capacity; one end-of-life run per design at 80% capacity and 1.5× resistance; the new "
+                        "preflight interface checks. Script: scripts/robustness_study.py.")
+    keys = ["baseline", "option-a", "option-b"]
+    names = {"baseline": "Baseline", "option-a": "Option A", "option-b": "Option B"}
+    # left: variation table
+    lw = 6.3
+    pill(s, LM, TOP, lw, f"Cell-to-cell variation · ±{v:g}% R and capacity · {o['seeds']} seeds each", size=11)
+    hdr = ["Design", "Peak °C p95", "Spread °C p95", "Charge min p50 / p95", "Probe gap °C p95", "Pass rate"]
+    rows = [hdr]
+    for k in keys:
+        var = ds[k]["variation"]
+        rows.append([[B(names[k])], f"{var['peakC']['p95']:.2f}", f"{var['spreadC']['p95']:.2f}",
+                     f"{var['chargeMin']['median']:.1f} / {var['chargeMin']['p95']:.1f}",
+                     f"{var['probeGapC']['p95']:.2f}", f"{var['passRate']:.0%}"])
+    styles = {(j, 5): dict(**BOLD, color=PASS if ds[k]["variation"]["passRate"] == 1 else FAIL)
+              for j, k in enumerate(keys, start=1)}
+    widths = [1.15, 0.95, 1.05, 1.45, 1.0, 0]
+    widths[-1] = lw - sum(widths[:-1])
+    xs, ys = table(s, LM, TOP + 0.44, widths, [0.42, 0.34, 0.34, 0.34], rows, size=9.5, styles=styles,
+                   first_col=True, align=["l"] + ["c"] * 5, name="Variation table")
+    note_y = ys[-1] + 0.06
+    text(s, LM, note_y, lw, 0.42,
+         [P(R("Pass = completes, charge ≤ 90 min, hottest cell ≤ 45 °C (binding limit). Baseline fails on charge "
+              "time in every run; Option B's runs pass but the design fails the 15 kg mass limit.", size=8.5,
+              color=MUTED))], name="Variation note")
+    # left bottom: charge-time chart
+    cy = note_y + 0.5
+    ch_h = TAKE_Y - 0.1 - cy
+    pill(s, LM, cy, lw, "Charge time: new · ±5% worst 5% · end of life (limit 90 min)", size=11)
+    data = CategoryChartData(number_format='0.0')
+    data.categories = [names[k] for k in keys]
+    data.add_series("New cells", [ds[k]["nominal"]["chargeMin"] for k in keys])
+    data.add_series(f"±{v:g}% p95", [ds[k]["variation"]["chargeMin"]["p95"] for k in keys])
+    data.add_series("End of life", [ds[k]["endOfLife"]["chargeMin"] for k in keys])
+    gf = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, In(LM), In(cy + 0.42), In(lw), In(ch_h - 0.42), data)
+    gf.name = "Chart charge time robustness"
+    ch = gf.chart
+    chart_frame(ch, legend=True, size=9)
+    quiet_axes(ch, grid=True, vmin=0, vmax=140, unit=30, cat_size=9.5)
+    plot = ch.plots[0]
+    plot.gap_width = 60
+    plot.overlap = -5
+    for ser, col in zip(plot.series, (BLUE_D, ORANGE, "8A9AA0")):
+        series_fill(ser, col)
+    data_labels(plot, '0', size=8.5, bold=False)
+    # right: end of life + interface findings
+    rx = LM + lw + 0.25
+    rw = RM - rx
+    pill(s, rx, TOP, rw, "End of life · 80% capacity · 1.5× resistance", size=11)
+    rows = [["Design", "Peak °C", "Charge min", "Usable Wh", "≥ 1,800 Wh"]]
+    for k in keys:
+        e = ds[k]["endOfLife"]
+        rows.append([[B(names[k])], f"{e['peakC']:.2f}", f"{e['chargeMin']:.1f}", f"{e['usableWh']:,.0f}",
+                     "yes" if e["energyOk"] else "no"])
+    styles = {(j, 4): dict(**BOLD, color=PASS if ds[k]["endOfLife"]["energyOk"] else FAIL)
+              for j, k in enumerate(keys, start=1)}
+    widths = [1.2, 0.9, 1.05, 1.05, 0]
+    widths[-1] = rw - sum(widths[:-1])
+    _, ys2 = table(s, rx, TOP + 0.44, widths, [0.36, 0.33, 0.33, 0.33], rows, size=9.5, styles=styles,
+                   first_col=True, align=["l"] + ["c"] * 4, name="End of life table")
+    fy = ys2[-1] + 0.18
+    pill(s, rx, fy, rw, "What the platform flagged", size=11)
+    gap_a = ds["option-a"]["variation"]["probeGapC"]["p95"]
+    items = [[B("Limits disagree."), R(" The project allows 55 °C but the cells' charge limit is 45 °C; the "
+                                       "controller enforces 45 °C, so 45 °C is the real limit.")],
+             [B("Probes miss the hot spot."), R(f" 2 probes cover 2 of 13 series groups; the hottest cell runs up "
+                                                f"to {gap_a:.1f} °C above the hottest probe (Option A, p95).")],
+             [B("End-of-life energy."), R(f" No design keeps 1,800 Wh at 80% capacity. For the 13S NMC designs that needs "
+                                          f"{f['need_p']}P instead of 9P: +{f['extra_cells']} cells, "
+                                          f"≈ +{f['extra_kg']:.1f} kg of cells.")]]
+    yy = callout_list(s, rx, fy + 0.48, rw, items, size=9.5, d=0.25, gap=0.1, name="Robustness finding")
+    if yy > TAKE_Y - 0.08:
+        WARNINGS.append(f"slide {Ctx.slide_no:02d} robustness findings overrun the takeaway ({yy:.2f})")
+    a = ds["option-a"]["variation"]
+    takeaway(s, [R("Option A stays the pick: "),
+                 R(f"{a['passRate']:.0%} of ±{v:g}% runs pass, worst charge {a['chargeMin']['max']:.1f} min. ",
+                   color=BLUE_D),
+                 R(f"Next design change: {f['need_p']}P for end-of-life energy.")])
+
+
 def slide_edge(d: Deck) -> None:
     s = d.content("Competitive edge: where VoltTwin fits", tab="EDGE & FEASIBILITY",
                   notes="VoltTwin sits between a spreadsheet and commercial multiphysics: fast and free like the first, "
@@ -2231,6 +2331,7 @@ def main() -> None:
     slide_engineering(d, sample)
     slide_verification(d)
     slide_results(d, sample)
+    slide_robustness(d)
     slide_edge(d)
     slide_feasibility(d)
     slide_impact(d)

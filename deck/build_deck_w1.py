@@ -109,6 +109,7 @@ def atable(s, x, y, widths, heights, rows, first_col=True, **kw):
 
 STATUS = {"IMPLEMENTED": ("EAF7E4", "4CAF50", PASS, "✓ IMPLEMENTED"), "PARTIAL": ("FFF4D6", OB, WARN, "● PARTIAL"),
           "FUTURE": ("FDECEC", "E53935", FAIL, "○ FUTURE"), "PASS": ("EAF7E4", "4CAF50", PASS, "✓ PASS"),
+          "WARN": ("FFF4D6", OB, WARN, "! WARNING"),
           "FAIL": ("FDECEC", "E53935", FAIL, "✕ FAIL")}
 
 
@@ -508,7 +509,7 @@ def s_flow1(d: W1Deck) -> None:
           [P(B("Recommendation logic:", size=10, color=HO), after=2),
            mb("**Only eligible designs** are ranked", size=9),
            mb("Lower **mass, BOM and peak temperature** preferred", size=9),
-           mb("**Min–max normalised**; weights **35 / 35 / 30**", size=9),
+           mb("**Min–max normalised**; weights **35 / 30 / 35**", size=9),
            mb("Result: **Option A**, the only eligible design", size=9)], name="Recommendation logic")
     otext(s, x, py + 1.22, cw, 0.96,
           [P(B("Traceability:", size=10, color=HO), after=2),
@@ -869,6 +870,103 @@ def s_results(d: W1Deck, sample: dict) -> None:
              [P(B("RESULT : ", size=11, color=NAVY), B(verdict, size=11, color=FAIL if row == 0 else HG))],
              anchor="m", name=f"Result {label}")
         _ = pw
+
+
+def s_robustness(d: W1Deck) -> None:
+    f = core.robustness_facts()
+    o, ds = f["o"], f["ds"]
+    v = o["variationPct"]
+    keys = ["baseline", "option-a", "option-b"]
+    names = {"baseline": "Baseline", "option-a": "Option A", "option-b": "Option B"}
+    s = d.page("Robustness & interface checks", "RESULTS",
+               sub=red_sub("Does the pick survive ~~cell-to-cell variation~~, ~~end-of-life cells~~ and the platform's "
+                           "~~cross-subsystem checks~~?"),
+               notes=f"{o['seeds']} seeded runs per design at ±{v:g}% cell resistance and capacity, one end-of-life run "
+                     "per design (80% capacity, 1.5× resistance, same charger current), and the four new preflight "
+                     "interface checks. Numbers come from docs/robustness/results_robustness.json.")
+    y0 = 1.02
+    lw = 7.55
+    text(s, LM, y0, 5.6, 0.42, [P(B(f"CELL VARIATION (±{v:g}% R & CAPACITY, {o['seeds']} SEEDS) :", size=13,
+                                     color="7A3E00"))], fill="FFE599", radius=0.12, anchor="m",
+         inset=(0.15, 0, 0.1, 0), name="Variation label")
+    rows = [["Design", "Peak °C p95", "Spread °C p95", "Charge min p50 / p95", "Probe gap °C p95", "Pass rate"]]
+    for k in keys:
+        var = ds[k]["variation"]
+        rows.append([names[k], f"{var['peakC']['p95']:.2f}", f"{var['spreadC']['p95']:.2f}",
+                     f"{var['chargeMin']['median']:.1f} / {var['chargeMin']['p95']:.1f}",
+                     f"{var['probeGapC']['p95']:.2f}", f"{var['passRate']:.0%}"])
+    styles = {(j, 5): dict(font="Poppins", bold=True, color=PASS if ds[k]["variation"]["passRate"] == 1 else FAIL)
+              for j, k in enumerate(keys, start=1)}
+    widths = [1.25, 1.1, 1.2, 1.7, 1.25, lw - 6.5]
+    _, ys = atable(s, LM, y0 + 0.52, widths, [0.32, 0.3, 0.3, 0.3], rows, size=9, styles=styles,
+                   align=["l"] + ["c"] * 5, name="Variation table")
+    cy = ys[-1] + 0.14
+    ch_h = 2.25
+    box(s, LM, cy, lw, ch_h, fill=WHITE, line="5B7DB1", line_w=1.0, dash=True, radius=0.08, name="Chart frame robust")
+    data = CategoryChartData(number_format="0.0")
+    data.categories = [names[k] for k in keys]
+    data.add_series("New cells", [ds[k]["nominal"]["chargeMin"] for k in keys])
+    data.add_series(f"±{v:g}% worst 5%", [ds[k]["variation"]["chargeMin"]["p95"] for k in keys])
+    data.add_series("End of life", [ds[k]["endOfLife"]["chargeMin"] for k in keys])
+    gf = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, In(LM + 0.05), In(cy + 0.04), In(lw - 0.1),
+                            In(ch_h - 0.08), data)
+    gf.name = "Chart charge time robustness"
+    ch = gf.chart
+    chart_frame(ch, legend=True, size=8)
+    quiet_axes(ch, grid=True, vmin=0, vmax=140, unit=30, cat_size=8.5)
+    plot = ch.plots[0]
+    plot.gap_width = 55
+    for ser, col in zip(plot.series, (TB, OB, "8A9AA0")):
+        series_fill(ser, col)
+    data_labels(plot, "0", size=8)
+    a = ds["option-a"]["variation"]
+    text(s, LM, cy + ch_h + 0.04, lw, 0.62,
+         [P(B("CHARGE TIME (MIN) · NEW / VARIATION / END OF LIFE · LIMIT 90:", size=9, color=HO), align="c", after=1),
+          mp(f"Option A passes **{a['passRate']:.0%}** of variation runs (worst **{a['chargeMin']['max']:.1f} min**); "
+             f"the Baseline fails charge time in **every** run.", size=8.5, align="c")],
+         {"size": 8.5}, name="Robust chart caption")
+    ky = cy + ch_h + 0.72
+    peak_dev = max(abs(r["peakC"] - ds[k]["nominal"]["peakC"]) for k in keys for r in ds[k]["variation"]["runs"])
+    otext(s, LM, ky, lw, BOT - ky,
+          [P(B("KEY FINDINGS", size=10.5, color=HR), align="c", after=2),
+           mb(f"**Variation barely moves the peak** (at most {peak_dev:.2f} °C): the BMS holds it under 45 °C; the "
+              "cost appears as **longer charging** instead.", size=8.8),
+           mb(f"**End of life:** every design still charges safely, but usable energy falls to about "
+              f"**{ds['option-a']['endOfLife']['usableWh']:,.0f} Wh**, below the 1,800 Wh requirement.", size=8.8)],
+          line=HR, fill="FDEDEC", name="Robust findings")
+    vdash(s, LM + lw + 0.12, y0, BOT)
+    rx = LM + lw + 0.3
+    rw = RM - rx
+    heading(s, rx, y0, rw, "END OF LIFE (80% CAPACITY · 1.5× R)", color=HO, size=12)
+    rows = [["Design", "Peak °C", "Charge min", "Usable Wh", "≥ 1,800"]]
+    for k in keys:
+        e = ds[k]["endOfLife"]
+        rows.append([names[k], f"{e['peakC']:.2f}", f"{e['chargeMin']:.1f}", f"{e['usableWh']:,.0f}",
+                     "yes" if e["energyOk"] else "no"])
+    styles = {(j, 4): dict(font="Poppins", bold=True, color=PASS if ds[k]["endOfLife"]["energyOk"] else FAIL)
+              for j, k in enumerate(keys, start=1)}
+    _, ys2 = atable(s, rx, y0 + 0.36, [1.15, 0.85, 1.0, 1.0, rw - 4.0], [0.3, 0.28, 0.28, 0.28], rows, size=9,
+                    styles=styles, align=["l"] + ["c"] * 4, name="EOL table")
+    sy = ys2[-1] + 0.1
+    text(s, rx, sy, rw, 0.5, [mp(f"13S NMC designs: holding 1,800 Wh at end of life needs **{f['need_p']}P instead of 9P**: "
+                                 f"+{f['extra_cells']} cells, ≈ +{f['extra_kg']:.1f} kg of cells.", size=9,
+                                 align="c")],
+         fill="FFF0BF", line=OB, line_w=1.25, radius=0.05, anchor="m", name="EOL sizing")
+    hy = sy + 0.62
+    heading(s, rx, hy, rw, "INTERFACE CHECKS (NEW IN PREFLIGHT)", color=HB, size=12)
+    gap_a = ds["option-a"]["variation"]["probeGapC"]["p95"]
+    checks = [("PASS", "Protocol current vs cell rating", "4.90 A asked per NMC cell = its 4.9 A rating."),
+              ("PASS", "Start conditions vs cell window", "35 °C inside the 0–45 °C charge window."),
+              ("WARN", "Requirement vs cell limit", "Project allows 55 °C; cells allow 45 °C; the controller enforces "
+                                                    "45 °C."),
+              ("WARN", "Probe coverage", f"2 probes, 2 of 13 series groups; hottest cell up to {gap_a:.1f} °C above "
+                                         "the hottest probe.")]
+    rh = (BOT - hy - 0.4) / len(checks)
+    for k, (st, title, detail) in enumerate(checks):
+        y = hy + 0.38 + k * rh
+        status(s, rx, y + (rh - 0.06 - 0.32) / 2, 1.2, 0.32, st, size=8.5)
+        otext(s, rx + 1.3, y, rw - 1.3, rh - 0.06, [P(B(title, size=9, color=NAVY)), mp(detail, size=8.5)],
+              anchor="m", inset=(0.08, 0.02, 0.06, 0.02), name=f"Check {title[:20]}")
 
 
 def s_comparison(d: W1Deck) -> None:
@@ -1566,6 +1664,7 @@ def main() -> None:
     s_designs(d)
     s_results(d, sample)
     s_comparison(d)
+    s_robustness(d)
     s_constraints(d)
     s_edge(d)
     s_roadmap(d)
