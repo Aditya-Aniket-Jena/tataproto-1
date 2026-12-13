@@ -29,6 +29,22 @@ The thermal balance is Cᵢ dTᵢ/dt = Qᵢ + Σ Gᵢⱼ(Tⱼ − Tᵢ) + Gₐ(T
 
 The network uses backward Euler with a sparse direct linear solve. The requested maximum internal step is capped at 15 s. Sampling remains independent. Electrical states advance with piecewise-constant branch currents. The solver splits at input changes, sample times, step boundaries and scheduled failures. It bisects cell voltage and temperature crossings. CV taper is checked on each internal step, so its reported time has an uncertainty bounded by that step in smooth monotone taper. Global temperature peak and maximum spread are retained with the sampled history. Ambient changes linearly over the declared protocol time limits, including repeated steps.
 
+## Heat balance and energy flow
+
+The network solver records `summary.heatBalance` at the end of a run. All five fields are in Wh.
+
+| Field | Calculation |
+| --- | --- |
+| `generatedWh` | Total cell resistive heat (`lossWh`, integrated from the sum of cell I²R losses) plus absorbed solar heat (`solarWh`). |
+| `solarWh` | Absorbed solar power applied to the shell, integrated over the run. This is already included in `generatedWh`. |
+| `cellsWh` | Change in heat stored in the cell nodes. Sum each node's heat capacity in J/K times its final-minus-initial temperature in K, then divide by 3,600. |
+| `enclosureWh` | The same calculation for all non-cell thermal nodes, including the shell and any modelled cooling plate. |
+| `removedWh` | `generatedWh - cellsWh - enclosureWh`. Positive values indicate net heat leaving through the modelled boundaries (ambient air, coolant or a fixed-temperature reservoir, as configured). Negative values indicate net heat entering through those boundaries. |
+
+The Energy flow charts on Compare and the homepage estimate energy stored by charging as `acceptedWh - lossWh`. Their heat breakdown uses the thermal balance for heat retained in the cells and enclosure and for heat released across the boundaries. Fan or pump electricity is recorded separately as `auxWh`. The thermal solver excludes entropic heat and electrical interconnect losses.
+
+See [`_heat_balance` in the network solver](../services/simulation/network.py).
+
 ## Protocols and protection
 
 CC charge and discharge use unsigned C-rates relative to the nominal pack Ah. Power steps use requested W. A pulse uses its entered period and duty cycle. Imported CSV uses timestamped current in A or power in W and piecewise-constant hold. The last sample holds until the end of the specified step. Ordered steps can repeat. Abrupt input changes preserve timestamped values on both sides.
