@@ -18,8 +18,6 @@ Our entry for **TELIPORT Season 4 (Tata Elxsi)**, Case Study 2: *Reusable Digita
 
 ## 🎬 Demo video
 
-[![VoltTwin Studio, 3-minute demo](docs/screenshots/video-thumbnail.jpg)](https://www.youtube.com/watch?v=P4XG3iBHKmQ)
-
 ▶️ **https://www.youtube.com/watch?v=P4XG3iBHKmQ** · 🌐 **Live app:** https://volttwin-api-production.up.railway.app
 
 ---
