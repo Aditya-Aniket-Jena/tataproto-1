@@ -32,6 +32,22 @@ Results opens on **Overview**, with six summary cards and eight recorded-data vi
 
 **Results → Validation** and **Traceability** expose recomputed run audits, parameter evidence categories, physical-calibration boundaries, and an on-demand four-check synthetic numerical benchmark suite. Download the validation JSON or export a report containing the run audits, parameter categories and source lineage. Use `npm run test:credibility` and `VOLTTWIN_CUSTOM_COMPARISON=1 npm run test:e2e` for the new comparison/validation acceptance checks.
 
+## Regenerate the homepage sample
+
+The homepage charts and playback use [`studio-sample.json`](apps/web/src/home/studio-sample.json), a snapshot of the network solver run on the saved `baseline`, `option-a` and `option-b` presets in `data/presets`. The current presets use a 35 °C ambient and a 1C charge.
+
+- The baseline includes a top-view cell grid and sampled frames with elapsed time in minutes, state of charge, pack current, and cell temperatures. The temperature arrays follow the cell grid order.
+- Each design includes its topology, cell and cooling configuration, peak temperature and cell, maximum temperature spread, charge time, reference mass, nominal voltage, usable energy, accepted energy, cell resistive loss, auxiliary energy and heat balance. The script uses the reference masses recorded in [the model documentation](docs/models.md).
+- The shared limits come from the baseline preset and cover charge time, mass, peak temperature, minimum usable energy and the nominal-voltage range.
+
+Regenerate after solver or preset changes. From the repository root, set up the Python environment with `uv sync --frozen` if needed, then run the generator.
+
+```sh
+.venv/bin/python scripts/home_sample.py apps/web/src/home/studio-sample.json
+```
+
+The script overwrites the sample JSON and prints each design's peak temperature and charge time. Review the generated diff before committing a sample refresh.
+
 ## Deploy
 
 - **Hugging Face Space (primary, free):** the `Dockerfile` builds the web app and runs the API on port 7860 in one container. After `uvx --from huggingface_hub hf auth login` (Write token), run `uv run --no-project --with huggingface_hub python scripts/deploy_hf_space.py` to create or update `<user>/volttwin`; it uploads only the files the container needs. Runs are kept in `/tmp`, so they reset when the Space restarts; the presets reload on start.
