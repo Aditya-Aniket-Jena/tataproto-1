@@ -127,7 +127,16 @@ class Store:
             if not con.execute("SELECT 1 FROM setting WHERE key='seeded'").fetchone():
                 for project_id, design in seeds.items():
                     self._new(con, project_id, design)
+                    con.execute("INSERT OR IGNORE INTO setting VALUES (?, '1')", ("seeded:" + project_id,))
                 con.execute("INSERT INTO setting VALUES ('seeded','1')")
+            # Presets added after a workspace was first seeded are added once; existing projects are never touched.
+            for project_id, design in seeds.items():
+                key = "seeded:" + project_id
+                if con.execute("SELECT 1 FROM setting WHERE key=?", (key,)).fetchone():
+                    continue
+                if not con.execute("SELECT 1 FROM project WHERE id=?", (project_id,)).fetchone():
+                    self._new(con, project_id, design)
+                con.execute("INSERT INTO setting VALUES (?, '1')", (key,))
 
     def _new(self, con, project_id, design):
         stamp = now()

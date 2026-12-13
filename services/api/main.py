@@ -18,7 +18,7 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.middleware.gzip import GZipMiddleware
 
-from packages.domain import catalogue, preflight, presets, validate_design
+from packages.domain import catalogue, preflight, seed_presets, validate_design
 from .jobs import JobManager, ROOT, engine_fingerprint
 from .storage import ApiError, MAX_FINISHED, MAX_PENDING, Store, design_hash
 
@@ -188,7 +188,7 @@ def create_app(data_dir: Path | str | None = None, *, max_workers=2, timeout_s=2
         # Resolve the environment per startup so a test or second installation can select its own data.
         store = Store(Path(data_dir or os.environ.get("VOLTTWIN_DATA_DIR", ROOT / ".volttwin")))
         manager = JobManager(store, max_workers, timeout_s)
-        manager.start(presets())
+        manager.start(seed_presets())
         instance.state.store, instance.state.jobs = store, manager
         try:
             yield

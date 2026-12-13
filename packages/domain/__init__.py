@@ -8,9 +8,15 @@ from .validation import validate_design
 
 DATA = Path(__file__).resolve().parents[2] / "data" / "presets"
 PROPOSAL_IDS = ("baseline","option-a","option-b")
+# Added after the proposal; seeded into new and existing workspaces, never part of the proposal trio.
+EXTRA_PRESET_IDS = ("final-pick",)
 
 def presets():
     return {key: json.loads((DATA/(key+".json")).read_text()) for key in PROPOSAL_IDS}
+
+def seed_presets():
+    """Every preset a workspace starts with: the proposal trio, then the later additions."""
+    return {key: json.loads((DATA/(key+".json")).read_text()) for key in PROPOSAL_IDS+EXTRA_PRESET_IDS}
 
 def catalogue():
     return json.loads((DATA/"catalogue.json").read_text())

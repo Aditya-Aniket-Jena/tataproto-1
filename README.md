@@ -213,6 +213,8 @@ Common scenario: 35 °C ambient, 10 % → full charge at 1C, then constant volta
 
 A robustness study (±5 % cell variation over 50 seeds, plus an end-of-life case at 80 % capacity and 1.5× resistance) is in [docs/robustness](docs/robustness/README.md).
 
+**Final pick: 13S11P forced air.** Option A (13S9P) drops to 1,498 Wh at end of life, below the 1,800 Wh minimum. Adding two parallel rows (143 cells, 13.06 kg, 2,289 Wh) passes all five limits, new and aged. It is in the app as the **Final pick · 13S11P forced air** project. Its end-of-life table, a 300-run Monte Carlo with tornado and ambient sweep, a 56-design search and fault cases are in [docs/annexure](docs/annexure/README.md); rerun them with `.venv/bin/python scripts/annexure_study.py`.
+
 ---
 
 ## 🏗️ How it's built

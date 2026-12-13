@@ -1,0 +1,3624 @@
+{
+ "description": "Annexure C studies for the 13S11P final pick, run with the app's own network solver.",
+ "c1": {
+  "9P EOL": {
+   "massKg": 10.871223375000001,
+   "usableWh": 1498.37688,
+   "nominalV": 47.19,
+   "costCU": 141.223616875,
+   "massOk": true,
+   "energyOk": false,
+   "voltageOk": true,
+   "status": "succeeded",
+   "chargeMin": 79.16666666666667,
+   "peakC": 43.41573818000563,
+   "spreadC": 6.397085375735912,
+   "pass": true,
+   "probeGapBothC": 1.1514055972245387,
+   "probeGapEdgeOnlyC": 6.397085375735344,
+   "bindingC": 45,
+   "allPass": false
+  },
+  "11P new": {
+   "massKg": 13.063910025000002,
+   "usableWh": 2289.1869,
+   "nominalV": 47.19,
+   "costCU": 170.322050125,
+   "massOk": true,
+   "energyOk": true,
+   "voltageOk": true,
+   "status": "succeeded",
+   "chargeMin": 82.0,
+   "peakC": 43.09463472203339,
+   "spreadC": 6.153956821039287,
+   "pass": true,
+   "probeGapBothC": 1.1106229901492952,
+   "probeGapEdgeOnlyC": 6.15395682103906,
+   "bindingC": 45,
+   "allPass": true
+  },
+  "11P EOL": {
+   "massKg": 13.063910025000002,
+   "usableWh": 1831.34952,
+   "nominalV": 47.19,
+   "costCU": 170.322050125,
+   "massOk": true,
+   "energyOk": true,
+   "voltageOk": true,
+   "status": "succeeded",
+   "chargeMin": 79.16666666666667,
+   "peakC": 43.415770337875415,
+   "spreadC": 6.39711686228469,
+   "pass": true,
+   "probeGapBothC": 1.1514170135055792,
+   "probeGapEdgeOnlyC": 6.397116862284577,
+   "bindingC": 45,
+   "allPass": true
+  },
+  "12P EOL": {
+   "massKg": 14.16025335,
+   "usableWh": 1997.8358400000002,
+   "nominalV": 47.19,
+   "costCU": 184.87126675,
+   "massOk": true,
+   "energyOk": true,
+   "voltageOk": true,
+   "status": "succeeded",
+   "chargeMin": 79.16666666666667,
+   "peakC": 43.4157831212263,
+   "spreadC": 6.397127017861919,
+   "pass": true,
+   "probeGapBothC": 1.151420954373691,
+   "probeGapEdgeOnlyC": 6.397127017861862,
+   "bindingC": 45,
+   "allPass": true
+  }
+ },
+ "c3": {
+  "runs": 300,
+  "assumptions": {
+   "ambientC": 35,
+   "hWm2K": [
+    28,
+    42
+   ],
+   "rFactor": [
+    0.9,
+    1.3
+   ],
+   "cellVariationPct": 5,
+   "rngSeed": 2026
+  },
+  "passCount": 190,
+  "passRate": 0.6333333333333333,
+  "ci95": [
+   0.5774356684994387,
+   0.6858594168344984
+  ],
+  "chargeMin": {
+   "median": 87.75,
+   "p05": 79.43333333333334,
+   "p95": 96.93333333333334
+  },
+  "peakCMax": 43.442927357876954,
+  "nominalChargeMin": 82.0,
+  "tornado": {
+   "Ambient 30 / 40 \u00b0C": {
+    "low": 67.76666666666667,
+    "high": 120.63333333333334
+   },
+   "Cell resistance \u00d70.9 / \u00d71.3": {
+    "low": 77.66666666666667,
+    "high": 94.2
+   },
+   "Cooling h 28 / 42 W/m\u00b2K (nominal 35)": {
+    "low": 87.2,
+    "high": 78.1
+   },
+   "Heat capacity cp \u00d70.9 / \u00d71.1": {
+    "low": 83.1,
+    "high": 80.9
+   },
+   "Contact G \u00d70.5 / \u00d72": {
+    "low": 82.0,
+    "high": 82.0
+   },
+   "Cell variation \u00b15 % (10 seeds, min / max)": {
+    "low": 82.53333333333333,
+    "high": 85.5
+   }
+  },
+  "ambientSweep": [
+   {
+    "ambientC": 30,
+    "chargeMin": 67.76666666666667,
+    "peakC": 42.61951835633471,
+    "pass": true
+   },
+   {
+    "ambientC": 31,
+    "chargeMin": 69.73333333333333,
+    "peakC": 42.707605393652386,
+    "pass": true
+   },
+   {
+    "ambientC": 32,
+    "chargeMin": 72.06666666666666,
+    "peakC": 42.798746584249386,
+    "pass": true
+   },
+   {
+    "ambientC": 33,
+    "chargeMin": 74.8,
+    "peakC": 42.893314450112314,
+    "pass": true
+   },
+   {
+    "ambientC": 34,
+    "chargeMin": 78.1,
+    "peakC": 42.991759066963255,
+    "pass": true
+   },
+   {
+    "ambientC": 35,
+    "chargeMin": 82.0,
+    "peakC": 43.09463472203339,
+    "pass": true
+   },
+   {
+    "ambientC": 36,
+    "chargeMin": 86.7,
+    "peakC": 43.20263744558582,
+    "pass": true
+   },
+   {
+    "ambientC": 37,
+    "chargeMin": 92.43333333333334,
+    "peakC": 43.31666161996361,
+    "pass": false
+   },
+   {
+    "ambientC": 38,
+    "chargeMin": 99.56666666666666,
+    "peakC": 43.43788933484075,
+    "pass": false
+   },
+   {
+    "ambientC": 39,
+    "chargeMin": 108.63333333333334,
+    "peakC": 43.56793892923935,
+    "pass": false
+   },
+   {
+    "ambientC": 40,
+    "chargeMin": 120.63333333333334,
+    "peakC": 43.70912917190117,
+    "pass": false
+   }
+  ],
+  "samples": [
+   {
+    "h": 29.66767838949548,
+    "rFactor": 1.1010063020925003,
+    "chargeMin": 91.83333333333333,
+    "peakC": 43.304696993559844,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 35.16551797882299,
+    "rFactor": 1.2440002350597101,
+    "chargeMin": 93.6,
+    "peakC": 43.286352573459,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 29.436915907097436,
+    "rFactor": 0.9893138226711963,
+    "chargeMin": 87.2,
+    "peakC": 43.22237694739607,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 36.41442913339121,
+    "rFactor": 1.122623608769819,
+    "chargeMin": 87.73333333333333,
+    "peakC": 43.159378021278144,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 38.96722735476467,
+    "rFactor": 1.1191245819401794,
+    "chargeMin": 85.96666666666667,
+    "peakC": 43.131543634805666,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 38.22754589372885,
+    "rFactor": 1.2072461291876566,
+    "chargeMin": 90.26666666666667,
+    "peakC": 43.200108490945354,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 38.514363414220654,
+    "rFactor": 1.1346083385977,
+    "chargeMin": 87.2,
+    "peakC": 43.13423458864287,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 31.359077111150977,
+    "rFactor": 1.1456817122719398,
+    "chargeMin": 92.06666666666666,
+    "peakC": 43.2953507917839,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 29.55031161026182,
+    "rFactor": 1.2267045411409487,
+    "chargeMin": 99.86666666666666,
+    "peakC": 43.442927357876954,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 34.29516765595111,
+    "rFactor": 1.2259050753443352,
+    "chargeMin": 92.16666666666667,
+    "peakC": 43.26699057321781,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 37.59249294447909,
+    "rFactor": 1.1717555770702157,
+    "chargeMin": 88.93333333333334,
+    "peakC": 43.183691351484015,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 30.943145256944327,
+    "rFactor": 1.0006052415003117,
+    "chargeMin": 86.46666666666667,
+    "peakC": 43.20145922193865,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 41.718772873168646,
+    "rFactor": 1.2717269192833784,
+    "chargeMin": 89.63333333333334,
+    "peakC": 43.13464749092827,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 39.27190261534469,
+    "rFactor": 1.2998624496041833,
+    "chargeMin": 90.96666666666667,
+    "peakC": 43.19824916678539,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 35.19022565281424,
+    "rFactor": 0.9305279604289293,
+    "chargeMin": 80.13333333333334,
+    "peakC": 43.00012248050268,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 32.76552400928222,
+    "rFactor": 1.122980214768841,
+    "chargeMin": 88.8,
+    "peakC": 43.24537517376183,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 32.0897062422814,
+    "rFactor": 1.0829791192438851,
+    "chargeMin": 87.7,
+    "peakC": 43.224009800236445,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 40.270647339724974,
+    "rFactor": 1.1815902165067653,
+    "chargeMin": 87.3,
+    "peakC": 43.1228614330646,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 36.08392702285932,
+    "rFactor": 0.9098957206243106,
+    "chargeMin": 80.06666666666666,
+    "peakC": 43.02077944601746,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 37.952072673766494,
+    "rFactor": 1.045416892948963,
+    "chargeMin": 83.03333333333333,
+    "peakC": 43.04687679504599,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 33.91104494981154,
+    "rFactor": 1.059509330662992,
+    "chargeMin": 87.33333333333333,
+    "peakC": 43.18876268130987,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 36.200049428360806,
+    "rFactor": 1.0993820335484306,
+    "chargeMin": 88.36666666666666,
+    "peakC": 43.18559805223913,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 29.63027121094023,
+    "rFactor": 1.1025434994773544,
+    "chargeMin": 93.36666666666666,
+    "peakC": 43.293554935718134,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 38.502055064846324,
+    "rFactor": 1.1400660987956328,
+    "chargeMin": 87.33333333333333,
+    "peakC": 43.14277277490885,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 34.87442995290516,
+    "rFactor": 1.266701854838886,
+    "chargeMin": 94.83333333333333,
+    "peakC": 43.29694096659,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 31.621008052100894,
+    "rFactor": 1.0679864602208142,
+    "chargeMin": 89.83333333333333,
+    "peakC": 43.23382777809576,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 40.96726368182665,
+    "rFactor": 1.0916759863881749,
+    "chargeMin": 83.46666666666667,
+    "peakC": 43.017810454393384,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 35.25182128900605,
+    "rFactor": 0.9101504551634677,
+    "chargeMin": 79.5,
+    "peakC": 43.015142690688435,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 31.143348162781958,
+    "rFactor": 0.9515995407644874,
+    "chargeMin": 85.1,
+    "peakC": 43.15747858505006,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 28.684427898214413,
+    "rFactor": 1.1818650559282795,
+    "chargeMin": 95.93333333333334,
+    "peakC": 43.36309583414328,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 40.4155452056733,
+    "rFactor": 0.9410305521407948,
+    "chargeMin": 78.06666666666666,
+    "peakC": 42.90013401622991,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 36.71233573564688,
+    "rFactor": 1.0880161289644614,
+    "chargeMin": 86.66666666666667,
+    "peakC": 43.157292409034255,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 34.74958360478495,
+    "rFactor": 0.9915709073830509,
+    "chargeMin": 82.96666666666667,
+    "peakC": 43.08677740912776,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 40.40289695343513,
+    "rFactor": 1.1506682029387574,
+    "chargeMin": 87.0,
+    "peakC": 43.11679657623881,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 34.39514883935634,
+    "rFactor": 1.0877624145583014,
+    "chargeMin": 87.7,
+    "peakC": 43.20350504206641,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 41.01250566120974,
+    "rFactor": 1.2948902487124996,
+    "chargeMin": 91.0,
+    "peakC": 43.22994964096506,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 35.63885174329646,
+    "rFactor": 1.123918421274663,
+    "chargeMin": 86.93333333333334,
+    "peakC": 43.137112413257,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 37.37655504029275,
+    "rFactor": 1.0230509118680613,
+    "chargeMin": 83.76666666666667,
+    "peakC": 43.08563743725199,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 39.19722803723874,
+    "rFactor": 1.1007598450729952,
+    "chargeMin": 85.7,
+    "peakC": 43.11759196091862,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 34.70450068465263,
+    "rFactor": 1.2537800383625868,
+    "chargeMin": 94.13333333333334,
+    "peakC": 43.291357010224544,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 34.062935641672006,
+    "rFactor": 1.017749657725817,
+    "chargeMin": 85.53333333333333,
+    "peakC": 43.15233359349543,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 31.766503096594484,
+    "rFactor": 0.9132437054808251,
+    "chargeMin": 81.06666666666666,
+    "peakC": 43.087271724763184,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 37.17899793646174,
+    "rFactor": 1.138909286143396,
+    "chargeMin": 87.0,
+    "peakC": 43.119840867442235,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 34.41518435813231,
+    "rFactor": 1.1091555235593251,
+    "chargeMin": 87.7,
+    "peakC": 43.1812613772405,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 34.8532453852825,
+    "rFactor": 1.2686038887495923,
+    "chargeMin": 94.53333333333333,
+    "peakC": 43.284416066078336,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 31.641547245510452,
+    "rFactor": 1.0942276551325802,
+    "chargeMin": 89.6,
+    "peakC": 43.23625900442971,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 35.15773493598287,
+    "rFactor": 1.2304694041525042,
+    "chargeMin": 92.76666666666667,
+    "peakC": 43.310602554573904,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 39.31142987369904,
+    "rFactor": 1.1231352021214294,
+    "chargeMin": 85.63333333333334,
+    "peakC": 43.07895001435861,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 40.70172711067408,
+    "rFactor": 1.2325611689390814,
+    "chargeMin": 89.86666666666666,
+    "peakC": 43.159728580329784,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 32.433199498110845,
+    "rFactor": 1.266724678313438,
+    "chargeMin": 96.93333333333334,
+    "peakC": 43.36544435336731,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 29.377235860663017,
+    "rFactor": 1.1757332525149538,
+    "chargeMin": 94.26666666666667,
+    "peakC": 43.33718188679501,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 38.99117643737103,
+    "rFactor": 1.1060693331325981,
+    "chargeMin": 85.4,
+    "peakC": 43.12492237182886,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 34.34088986298135,
+    "rFactor": 1.2861072813959384,
+    "chargeMin": 96.63333333333334,
+    "peakC": 43.34473974660045,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 41.54174898535663,
+    "rFactor": 1.2369759104489517,
+    "chargeMin": 90.2,
+    "peakC": 43.192669216331865,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 34.708047488048145,
+    "rFactor": 0.9257180620686657,
+    "chargeMin": 80.9,
+    "peakC": 43.052079926979104,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 31.7305259603686,
+    "rFactor": 1.0993683021370435,
+    "chargeMin": 90.6,
+    "peakC": 43.28124598401922,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 29.353275632293617,
+    "rFactor": 1.1990205283660806,
+    "chargeMin": 95.66666666666667,
+    "peakC": 43.37956649002547,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 33.75835172868536,
+    "rFactor": 1.0797579256191274,
+    "chargeMin": 88.66666666666667,
+    "peakC": 43.21366387566451,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 28.19645560749144,
+    "rFactor": 0.9000855876542041,
+    "chargeMin": 84.16666666666667,
+    "peakC": 43.19505197698271,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 36.12895989158949,
+    "rFactor": 1.2728713358532044,
+    "chargeMin": 95.33333333333333,
+    "peakC": 43.28754496646201,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 29.1629179309448,
+    "rFactor": 1.2175082421266785,
+    "chargeMin": 98.63333333333334,
+    "peakC": 43.38610712660159,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 31.46972656020123,
+    "rFactor": 1.1484298647780986,
+    "chargeMin": 92.43333333333334,
+    "peakC": 43.295834714083355,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 38.52597006894857,
+    "rFactor": 1.282546756471802,
+    "chargeMin": 91.16666666666667,
+    "peakC": 43.192825794558985,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 37.35867983555242,
+    "rFactor": 1.1541633944429477,
+    "chargeMin": 87.53333333333333,
+    "peakC": 43.148535823790894,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 30.166652665077414,
+    "rFactor": 1.0253770937460105,
+    "chargeMin": 88.83333333333333,
+    "peakC": 43.269907562758306,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 36.16291615396716,
+    "rFactor": 1.2078111258930062,
+    "chargeMin": 91.36666666666666,
+    "peakC": 43.215916950353176,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 41.29909786619101,
+    "rFactor": 1.0967955669455427,
+    "chargeMin": 84.0,
+    "peakC": 43.05037951750944,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 38.086616867223306,
+    "rFactor": 0.9539458350712169,
+    "chargeMin": 80.66666666666667,
+    "peakC": 43.0025145611541,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 31.12098739014394,
+    "rFactor": 1.1351738069391737,
+    "chargeMin": 91.7,
+    "peakC": 43.279421487194554,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 41.41588445286386,
+    "rFactor": 1.2503975173608852,
+    "chargeMin": 89.93333333333334,
+    "peakC": 43.17086275939096,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 35.06609946541132,
+    "rFactor": 0.9337732834153739,
+    "chargeMin": 81.5,
+    "peakC": 43.05495999699781,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 37.35976822854356,
+    "rFactor": 1.274022365019757,
+    "chargeMin": 92.2,
+    "peakC": 43.21320168651715,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 38.9681314152014,
+    "rFactor": 1.2660064565719045,
+    "chargeMin": 90.66666666666667,
+    "peakC": 43.182590666952024,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 32.284060575871365,
+    "rFactor": 1.0648156594944218,
+    "chargeMin": 89.53333333333333,
+    "peakC": 43.25015732136097,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 39.311929897066264,
+    "rFactor": 1.1080123686996335,
+    "chargeMin": 83.1,
+    "peakC": 43.09538463296906,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 30.753759557486227,
+    "rFactor": 0.9056527494157091,
+    "chargeMin": 82.53333333333333,
+    "peakC": 43.117253229067785,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 29.485875170311864,
+    "rFactor": 1.2551083030504981,
+    "chargeMin": 98.36666666666666,
+    "peakC": 43.386930976417034,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 28.719255221435407,
+    "rFactor": 1.0388071377464307,
+    "chargeMin": 89.76666666666667,
+    "peakC": 43.268457115708145,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 32.94763930949279,
+    "rFactor": 1.207813495233867,
+    "chargeMin": 92.33333333333333,
+    "peakC": 43.25460687240309,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 28.361063319132864,
+    "rFactor": 1.1041551365733875,
+    "chargeMin": 92.83333333333333,
+    "peakC": 43.313325703014584,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 32.5886407461697,
+    "rFactor": 1.021468688399018,
+    "chargeMin": 85.16666666666667,
+    "peakC": 43.15623024597619,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 32.56459847685245,
+    "rFactor": 0.9485491380023052,
+    "chargeMin": 82.83333333333333,
+    "peakC": 43.10515116460704,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 41.28295030096292,
+    "rFactor": 1.128647287543434,
+    "chargeMin": 85.76666666666667,
+    "peakC": 43.091164976953564,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 39.26914061896704,
+    "rFactor": 0.961556233737653,
+    "chargeMin": 81.2,
+    "peakC": 43.00532552381776,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 35.27459221257119,
+    "rFactor": 1.0734430272082778,
+    "chargeMin": 87.2,
+    "peakC": 43.150865420513185,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 32.70986408310712,
+    "rFactor": 1.139287842015405,
+    "chargeMin": 91.86666666666666,
+    "peakC": 43.28318285951849,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 37.49897624516753,
+    "rFactor": 0.9278033898691951,
+    "chargeMin": 79.1,
+    "peakC": 42.98073550409981,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 33.58819897829099,
+    "rFactor": 0.9781975735641434,
+    "chargeMin": 84.5,
+    "peakC": 43.14261450782317,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 40.900376323067356,
+    "rFactor": 0.918094636941644,
+    "chargeMin": 76.76666666666667,
+    "peakC": 42.87393446000618,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 35.62673016662445,
+    "rFactor": 1.235592121029459,
+    "chargeMin": 92.0,
+    "peakC": 43.24119250099477,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 34.325491995761794,
+    "rFactor": 1.2018838782335899,
+    "chargeMin": 91.46666666666667,
+    "peakC": 43.25595356089923,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 30.639410114092907,
+    "rFactor": 1.1843781968314486,
+    "chargeMin": 95.5,
+    "peakC": 43.341780353143974,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 40.2894366106881,
+    "rFactor": 0.9516559113432536,
+    "chargeMin": 78.8,
+    "peakC": 42.91402836195357,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 35.41911175148285,
+    "rFactor": 1.2141635801871609,
+    "chargeMin": 91.56666666666666,
+    "peakC": 43.23806622252141,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 35.23593725654945,
+    "rFactor": 1.2826349828771404,
+    "chargeMin": 95.6,
+    "peakC": 43.30795121882579,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 30.245469519921546,
+    "rFactor": 1.2377498900473274,
+    "chargeMin": 96.83333333333333,
+    "peakC": 43.36897822114031,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 33.45960011943651,
+    "rFactor": 1.070141710439357,
+    "chargeMin": 87.5,
+    "peakC": 43.175521482514625,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 33.79721503073456,
+    "rFactor": 0.9314635258411924,
+    "chargeMin": 80.96666666666667,
+    "peakC": 43.033801508059014,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 32.26872964665877,
+    "rFactor": 1.0376263891896456,
+    "chargeMin": 87.5,
+    "peakC": 43.20090473587766,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 31.688211653342943,
+    "rFactor": 1.0990409672237735,
+    "chargeMin": 88.53333333333333,
+    "peakC": 43.18228199694937,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 38.92347272790906,
+    "rFactor": 1.0662949570645996,
+    "chargeMin": 83.53333333333333,
+    "peakC": 43.048567409150564,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 34.54780529795194,
+    "rFactor": 1.0303157076815816,
+    "chargeMin": 85.8,
+    "peakC": 43.14635113641117,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 34.74873897600293,
+    "rFactor": 0.9480422482706662,
+    "chargeMin": 81.46666666666667,
+    "peakC": 43.05888267692626,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 39.152434567703196,
+    "rFactor": 1.2186847992951653,
+    "chargeMin": 89.2,
+    "peakC": 43.164395088806884,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 39.426132793157734,
+    "rFactor": 1.2391479766795963,
+    "chargeMin": 90.3,
+    "peakC": 43.198389982430854,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 31.238687381660057,
+    "rFactor": 1.281469551006316,
+    "chargeMin": 97.5,
+    "peakC": 43.39662465866434,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 40.30069077281349,
+    "rFactor": 1.158271683247215,
+    "chargeMin": 86.63333333333334,
+    "peakC": 43.11127075317518,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 33.71203447603317,
+    "rFactor": 1.213325535755022,
+    "chargeMin": 93.83333333333333,
+    "peakC": 43.28183958854237,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 39.892908408118736,
+    "rFactor": 1.1681595837546928,
+    "chargeMin": 87.46666666666667,
+    "peakC": 43.139623358895335,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 41.45678068981012,
+    "rFactor": 1.0407800640062699,
+    "chargeMin": 80.93333333333334,
+    "peakC": 42.97081573007006,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 30.194627724020364,
+    "rFactor": 1.1248010179017698,
+    "chargeMin": 91.56666666666666,
+    "peakC": 43.291710926621874,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 36.01265145156713,
+    "rFactor": 1.1153514957920982,
+    "chargeMin": 87.3,
+    "peakC": 43.12479711630033,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 29.535709028623863,
+    "rFactor": 1.1864050158276327,
+    "chargeMin": 96.73333333333333,
+    "peakC": 43.38143537514583,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 35.78119661299473,
+    "rFactor": 1.1272166065304592,
+    "chargeMin": 88.5,
+    "peakC": 43.155469621882105,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 31.002090737057404,
+    "rFactor": 1.0178800480450136,
+    "chargeMin": 85.76666666666667,
+    "peakC": 43.18106537481458,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 31.753409887733334,
+    "rFactor": 1.1222936634201353,
+    "chargeMin": 91.1,
+    "peakC": 43.28605814307946,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 29.420380346041647,
+    "rFactor": 1.005485087920519,
+    "chargeMin": 84.66666666666667,
+    "peakC": 43.17675662107564,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 41.368259430712016,
+    "rFactor": 0.9685100349963777,
+    "chargeMin": 76.83333333333333,
+    "peakC": 42.88354701353569,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 37.58366206918631,
+    "rFactor": 1.2036450933106344,
+    "chargeMin": 89.4,
+    "peakC": 43.1645272349171,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 38.11301640594333,
+    "rFactor": 0.9741980750737917,
+    "chargeMin": 79.43333333333334,
+    "peakC": 42.97656513923499,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 36.82121148324371,
+    "rFactor": 1.102650679092261,
+    "chargeMin": 86.93333333333334,
+    "peakC": 43.15985043977605,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 31.875004993628856,
+    "rFactor": 1.2349564941642137,
+    "chargeMin": 94.9,
+    "peakC": 43.31929520957675,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 32.07450611178167,
+    "rFactor": 1.0258407150548425,
+    "chargeMin": 86.93333333333334,
+    "peakC": 43.17009531809498,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 31.65201618958814,
+    "rFactor": 0.9251516312774137,
+    "chargeMin": 82.83333333333333,
+    "peakC": 43.09360139697014,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 33.76299268104813,
+    "rFactor": 1.2592216280249056,
+    "chargeMin": 94.8,
+    "peakC": 43.300679134865106,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 38.87491014300725,
+    "rFactor": 1.065811303154924,
+    "chargeMin": 83.33333333333333,
+    "peakC": 43.0448412361153,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 28.21601984502645,
+    "rFactor": 0.9385799653387826,
+    "chargeMin": 85.3,
+    "peakC": 43.210666489665925,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 28.321687864801746,
+    "rFactor": 0.9492081257518236,
+    "chargeMin": 86.73333333333333,
+    "peakC": 43.23572103544478,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 37.60157120120895,
+    "rFactor": 1.1305924206616866,
+    "chargeMin": 87.36666666666666,
+    "peakC": 43.134628039913366,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 41.10555528107413,
+    "rFactor": 1.040122727498336,
+    "chargeMin": 82.1,
+    "peakC": 43.02686090769163,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 38.916594821100134,
+    "rFactor": 1.1429020244649877,
+    "chargeMin": 87.7,
+    "peakC": 43.12302884987815,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 37.166039407246025,
+    "rFactor": 1.1460579336822356,
+    "chargeMin": 88.5,
+    "peakC": 43.18070340132073,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 40.94641545160612,
+    "rFactor": 1.0264254915946294,
+    "chargeMin": 80.5,
+    "peakC": 42.963349724507395,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 31.018907191729575,
+    "rFactor": 1.085067938048017,
+    "chargeMin": 89.36666666666666,
+    "peakC": 43.242935062171,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 41.707569624952,
+    "rFactor": 1.2513612810356625,
+    "chargeMin": 90.26666666666667,
+    "peakC": 43.17267107966933,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 37.610488483593286,
+    "rFactor": 1.2445203080810958,
+    "chargeMin": 90.73333333333333,
+    "peakC": 43.20905016037591,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 37.539651748836356,
+    "rFactor": 1.2694928087341117,
+    "chargeMin": 92.76666666666667,
+    "peakC": 43.244348817104424,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 33.446662262725376,
+    "rFactor": 1.2788254493976106,
+    "chargeMin": 96.36666666666666,
+    "peakC": 43.327137963903,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 32.988450712016444,
+    "rFactor": 1.1941547683333535,
+    "chargeMin": 93.9,
+    "peakC": 43.292172877100995,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 34.11437902076426,
+    "rFactor": 0.9094653257174222,
+    "chargeMin": 80.4,
+    "peakC": 43.02080911012496,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 37.734208767322244,
+    "rFactor": 1.0158222786400515,
+    "chargeMin": 81.8,
+    "peakC": 43.04498246943899,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 41.41597918248257,
+    "rFactor": 1.2199372497673668,
+    "chargeMin": 88.93333333333334,
+    "peakC": 43.14814129930937,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 29.712413222768813,
+    "rFactor": 1.2071573657293215,
+    "chargeMin": 98.76666666666667,
+    "peakC": 43.42895788191015,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 32.46435530631605,
+    "rFactor": 1.261184191764206,
+    "chargeMin": 95.96666666666667,
+    "peakC": 43.34374976784949,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 35.59019572582142,
+    "rFactor": 1.036993536941553,
+    "chargeMin": 85.26666666666667,
+    "peakC": 43.12673124556841,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 35.85207975496375,
+    "rFactor": 1.1886712908659476,
+    "chargeMin": 90.5,
+    "peakC": 43.23508936606265,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 29.57636641166909,
+    "rFactor": 1.1475881162961876,
+    "chargeMin": 94.4,
+    "peakC": 43.35397454407217,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 29.655961323696836,
+    "rFactor": 0.950272782214236,
+    "chargeMin": 85.8,
+    "peakC": 43.18852889360903,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 32.95656909314794,
+    "rFactor": 1.15915738634262,
+    "chargeMin": 91.6,
+    "peakC": 43.26587380791875,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 37.18119773441089,
+    "rFactor": 0.9115176690362993,
+    "chargeMin": 78.66666666666667,
+    "peakC": 42.97607351091807,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 36.093780158222984,
+    "rFactor": 1.0423885804870667,
+    "chargeMin": 84.13333333333334,
+    "peakC": 43.10881202169952,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 33.3774828261178,
+    "rFactor": 0.995722391535638,
+    "chargeMin": 83.26666666666667,
+    "peakC": 43.10627937688946,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 33.89379620012866,
+    "rFactor": 0.9878261172023647,
+    "chargeMin": 83.56666666666666,
+    "peakC": 43.11470245452631,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 29.75291282362148,
+    "rFactor": 1.1171708256853137,
+    "chargeMin": 92.8,
+    "peakC": 43.296524473244574,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 37.261877611590435,
+    "rFactor": 1.2738661841789805,
+    "chargeMin": 92.83333333333333,
+    "peakC": 43.29059017857253,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 37.572529940073,
+    "rFactor": 1.0587433692489447,
+    "chargeMin": 85.23333333333333,
+    "peakC": 43.10211091783731,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 31.569640360865517,
+    "rFactor": 0.9590733505137438,
+    "chargeMin": 84.2,
+    "peakC": 43.10963472018477,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 28.32706794315831,
+    "rFactor": 1.0107326255474984,
+    "chargeMin": 89.56666666666666,
+    "peakC": 43.28579777682995,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 34.70380616076527,
+    "rFactor": 1.0055264471724001,
+    "chargeMin": 84.46666666666667,
+    "peakC": 43.09602808495964,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 32.40642565445009,
+    "rFactor": 1.277691136678391,
+    "chargeMin": 97.3,
+    "peakC": 43.36837457754592,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 36.31110707858395,
+    "rFactor": 1.2358213161805338,
+    "chargeMin": 93.6,
+    "peakC": 43.29966046728754,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 35.741749603540626,
+    "rFactor": 1.1600852932516525,
+    "chargeMin": 89.9,
+    "peakC": 43.18842656663395,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 41.45827738592759,
+    "rFactor": 1.1056186879273155,
+    "chargeMin": 82.93333333333334,
+    "peakC": 43.01616726964676,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 31.713119065537917,
+    "rFactor": 1.1532026216997173,
+    "chargeMin": 91.93333333333334,
+    "peakC": 43.28994710081855,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 38.563447269821836,
+    "rFactor": 1.0269991757162087,
+    "chargeMin": 81.83333333333333,
+    "peakC": 43.04408901350433,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 37.21014809436449,
+    "rFactor": 0.904563732826287,
+    "chargeMin": 78.56666666666666,
+    "peakC": 42.9753204594403,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 41.69380132406422,
+    "rFactor": 1.088218024546793,
+    "chargeMin": 84.3,
+    "peakC": 43.06087730674221,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 41.58271066178189,
+    "rFactor": 1.171657277669371,
+    "chargeMin": 86.8,
+    "peakC": 43.09340607981056,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 40.06949970209491,
+    "rFactor": 1.2708918474471353,
+    "chargeMin": 90.9,
+    "peakC": 43.19779358684775,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 40.684632347555336,
+    "rFactor": 1.059629731497972,
+    "chargeMin": 83.66666666666667,
+    "peakC": 43.06755029500886,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 41.66639646171805,
+    "rFactor": 1.280399962634336,
+    "chargeMin": 89.4,
+    "peakC": 43.14948255025831,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 31.25517813758748,
+    "rFactor": 1.2316209115855752,
+    "chargeMin": 96.3,
+    "peakC": 43.34460053635098,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 32.81163130743043,
+    "rFactor": 0.9803917597971157,
+    "chargeMin": 85.33333333333333,
+    "peakC": 43.14900915148968,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 33.027524474484835,
+    "rFactor": 1.15480455892551,
+    "chargeMin": 91.6,
+    "peakC": 43.25346217355991,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 35.68313717365358,
+    "rFactor": 1.0896250632316538,
+    "chargeMin": 87.33333333333333,
+    "peakC": 43.13961785280253,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 39.04080538025236,
+    "rFactor": 1.1322318801647235,
+    "chargeMin": 87.06666666666666,
+    "peakC": 43.130418631280236,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 30.63063182097762,
+    "rFactor": 1.1512066376523322,
+    "chargeMin": 91.53333333333333,
+    "peakC": 43.28753665269602,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 30.152914917379572,
+    "rFactor": 1.25751907827053,
+    "chargeMin": 99.9,
+    "peakC": 43.43246869215807,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 41.30619389535525,
+    "rFactor": 1.2255016325578048,
+    "chargeMin": 89.1,
+    "peakC": 43.14450491911833,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 39.69084079060843,
+    "rFactor": 1.1809394371757713,
+    "chargeMin": 88.33333333333333,
+    "peakC": 43.15539077590455,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 39.135129068233724,
+    "rFactor": 1.155646527327814,
+    "chargeMin": 87.63333333333334,
+    "peakC": 43.12679828260076,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 29.178902389008602,
+    "rFactor": 1.0491175459227697,
+    "chargeMin": 90.56666666666666,
+    "peakC": 43.300345987651326,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 38.23411600075817,
+    "rFactor": 0.9551842353186523,
+    "chargeMin": 80.4,
+    "peakC": 42.9902453637809,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 38.35328103162737,
+    "rFactor": 1.2995245215401243,
+    "chargeMin": 92.86666666666666,
+    "peakC": 43.222315380125224,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 28.25693423649533,
+    "rFactor": 0.9868490333849538,
+    "chargeMin": 87.03333333333333,
+    "peakC": 43.22703298004063,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 39.88196396632793,
+    "rFactor": 1.132955307682486,
+    "chargeMin": 85.76666666666667,
+    "peakC": 43.079613613735035,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 36.016810660250506,
+    "rFactor": 1.282217092493999,
+    "chargeMin": 95.06666666666666,
+    "peakC": 43.29221575431109,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 33.328146141363185,
+    "rFactor": 1.2852573215099807,
+    "chargeMin": 95.96666666666667,
+    "peakC": 43.32743159463155,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 35.23234310275803,
+    "rFactor": 1.1576187034302048,
+    "chargeMin": 90.33333333333333,
+    "peakC": 43.220482598906756,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 30.212615203203626,
+    "rFactor": 1.1035045895127102,
+    "chargeMin": 92.2,
+    "peakC": 43.28223552667038,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 29.197514071959947,
+    "rFactor": 1.1930303704417105,
+    "chargeMin": 96.33333333333333,
+    "peakC": 43.36836956780246,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 32.67053919780899,
+    "rFactor": 1.0045776287031762,
+    "chargeMin": 84.5,
+    "peakC": 43.11819896380689,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 28.58224033059642,
+    "rFactor": 1.1370887567468437,
+    "chargeMin": 93.73333333333333,
+    "peakC": 43.33549958783465,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 39.02141361427959,
+    "rFactor": 0.9648842629757887,
+    "chargeMin": 79.43333333333334,
+    "peakC": 42.94348459502811,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 32.10078293185,
+    "rFactor": 1.1164661266970002,
+    "chargeMin": 91.26666666666667,
+    "peakC": 43.246643028308654,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 33.00112645235707,
+    "rFactor": 1.2891016375679132,
+    "chargeMin": 98.33333333333333,
+    "peakC": 43.38878473656774,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 30.641760123265236,
+    "rFactor": 1.198801075308971,
+    "chargeMin": 96.8,
+    "peakC": 43.346351678640644,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 28.132283656763484,
+    "rFactor": 1.1423804540866083,
+    "chargeMin": 96.0,
+    "peakC": 43.38724735382391,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 34.72016944847287,
+    "rFactor": 1.0690611611475291,
+    "chargeMin": 86.7,
+    "peakC": 43.12649861736435,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 39.36979646096514,
+    "rFactor": 1.2608508908047535,
+    "chargeMin": 90.66666666666667,
+    "peakC": 43.18007282175091,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 41.706320869008806,
+    "rFactor": 1.2987240807335767,
+    "chargeMin": 88.86666666666666,
+    "peakC": 43.12830977367963,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 30.392393261996826,
+    "rFactor": 1.1064761520311617,
+    "chargeMin": 91.23333333333333,
+    "peakC": 43.28542533956107,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 30.514723497669475,
+    "rFactor": 1.1156385664485264,
+    "chargeMin": 92.16666666666667,
+    "peakC": 43.306405878973976,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 30.295131909831262,
+    "rFactor": 1.254876977553062,
+    "chargeMin": 97.63333333333334,
+    "peakC": 43.39105545112466,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 35.209890867381084,
+    "rFactor": 1.252929686618994,
+    "chargeMin": 94.26666666666667,
+    "peakC": 43.29579861985104,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 37.00766785990736,
+    "rFactor": 0.9007970805225165,
+    "chargeMin": 78.83333333333333,
+    "peakC": 42.97969073641764,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 33.24380337365274,
+    "rFactor": 1.0471986123998427,
+    "chargeMin": 87.66666666666667,
+    "peakC": 43.20474383570905,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 31.02667887098975,
+    "rFactor": 0.9616904246792091,
+    "chargeMin": 85.33333333333333,
+    "peakC": 43.13429361878366,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 36.54026037062832,
+    "rFactor": 0.9506097856350811,
+    "chargeMin": 81.23333333333333,
+    "peakC": 43.03150055199751,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 41.79046513563452,
+    "rFactor": 1.093825918756108,
+    "chargeMin": 83.53333333333333,
+    "peakC": 43.04479394116959,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 40.23568327516656,
+    "rFactor": 1.1906496646199556,
+    "chargeMin": 88.33333333333333,
+    "peakC": 43.17193031243363,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 33.33678000923989,
+    "rFactor": 1.1467818686410645,
+    "chargeMin": 90.46666666666667,
+    "peakC": 43.26304816946703,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 37.065638077599445,
+    "rFactor": 1.0391196265053182,
+    "chargeMin": 85.2,
+    "peakC": 43.101349951592795,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 40.73299299912521,
+    "rFactor": 0.9483754502403526,
+    "chargeMin": 79.0,
+    "peakC": 42.93981939112189,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 35.265248920458376,
+    "rFactor": 1.2314572643002193,
+    "chargeMin": 91.7,
+    "peakC": 43.221542254679264,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 37.5694765553916,
+    "rFactor": 1.082373535387779,
+    "chargeMin": 83.83333333333333,
+    "peakC": 43.064091826624576,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 36.19441238665331,
+    "rFactor": 0.9330197872788752,
+    "chargeMin": 79.63333333333334,
+    "peakC": 43.00986512504454,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 38.90664575737982,
+    "rFactor": 0.9351467573893638,
+    "chargeMin": 78.6,
+    "peakC": 42.937153149426194,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 34.92737930187178,
+    "rFactor": 1.0248104908028364,
+    "chargeMin": 84.0,
+    "peakC": 43.125374066055485,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 38.54609153620539,
+    "rFactor": 0.990419167781894,
+    "chargeMin": 81.0,
+    "peakC": 43.007495643559594,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 32.55002835434938,
+    "rFactor": 1.1025088386582613,
+    "chargeMin": 91.06666666666666,
+    "peakC": 43.2969567467141,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 32.64397690085851,
+    "rFactor": 1.262842225724788,
+    "chargeMin": 98.5,
+    "peakC": 43.38874281955725,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 38.13387999831673,
+    "rFactor": 1.2429005369341204,
+    "chargeMin": 89.7,
+    "peakC": 43.19586510989308,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 33.64297099703218,
+    "rFactor": 0.9706973051920107,
+    "chargeMin": 83.8,
+    "peakC": 43.09912925600548,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 39.289287660137546,
+    "rFactor": 0.9880683090252254,
+    "chargeMin": 79.43333333333334,
+    "peakC": 42.96667319997624,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 37.648255280229264,
+    "rFactor": 1.0394186310733118,
+    "chargeMin": 84.0,
+    "peakC": 43.08124995979108,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 39.0205758281161,
+    "rFactor": 1.063879966234032,
+    "chargeMin": 84.33333333333333,
+    "peakC": 43.06807172246363,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 39.24535653187398,
+    "rFactor": 1.0526510483410225,
+    "chargeMin": 83.76666666666667,
+    "peakC": 43.06691268604476,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 30.161299617464877,
+    "rFactor": 1.1972117500500972,
+    "chargeMin": 96.23333333333333,
+    "peakC": 43.376838839575385,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 37.19577828277309,
+    "rFactor": 0.9510336143711078,
+    "chargeMin": 80.06666666666666,
+    "peakC": 42.987153278960136,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 31.74680600021503,
+    "rFactor": 1.2342584315474214,
+    "chargeMin": 96.03333333333333,
+    "peakC": 43.35791142646076,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 32.480483813065156,
+    "rFactor": 1.236472042998022,
+    "chargeMin": 95.26666666666667,
+    "peakC": 43.32760859312498,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 34.222288114508395,
+    "rFactor": 0.9581449197087196,
+    "chargeMin": 83.86666666666666,
+    "peakC": 43.10690284347146,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 36.77627534981427,
+    "rFactor": 0.9937171588294853,
+    "chargeMin": 81.53333333333333,
+    "peakC": 43.03377456600447,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 41.61149343854567,
+    "rFactor": 1.1245199733150666,
+    "chargeMin": 83.43333333333334,
+    "peakC": 43.003429236206955,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 29.72530685179487,
+    "rFactor": 1.0173877613973272,
+    "chargeMin": 88.7,
+    "peakC": 43.25959500076152,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 34.412895402794234,
+    "rFactor": 1.060497940777094,
+    "chargeMin": 85.33333333333333,
+    "peakC": 43.173549232273615,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 28.30409131717889,
+    "rFactor": 1.186584914711624,
+    "chargeMin": 96.56666666666666,
+    "peakC": 43.38412193313451,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 37.437636671477875,
+    "rFactor": 1.034734830543417,
+    "chargeMin": 82.9,
+    "peakC": 43.068757287091444,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 37.50844930663821,
+    "rFactor": 1.2691576346596611,
+    "chargeMin": 93.46666666666667,
+    "peakC": 43.26327177994881,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 40.71958483379206,
+    "rFactor": 1.2389425385981392,
+    "chargeMin": 87.76666666666667,
+    "peakC": 43.14399486953636,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 41.33818691800803,
+    "rFactor": 1.167051290763526,
+    "chargeMin": 85.56666666666666,
+    "peakC": 43.0616988789518,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 35.64975697721291,
+    "rFactor": 0.9839652819169651,
+    "chargeMin": 83.06666666666666,
+    "peakC": 43.072158321998245,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 32.93024621214833,
+    "rFactor": 1.0321781875492078,
+    "chargeMin": 87.73333333333333,
+    "peakC": 43.20109832759084,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 40.92047151622689,
+    "rFactor": 1.1897744332938478,
+    "chargeMin": 86.03333333333333,
+    "peakC": 43.103283040518704,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 28.147215826353193,
+    "rFactor": 1.1235685816457628,
+    "chargeMin": 94.16666666666667,
+    "peakC": 43.36010578241735,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 31.530436186703955,
+    "rFactor": 1.033605475959037,
+    "chargeMin": 86.96666666666667,
+    "peakC": 43.19212593819964,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 37.0211337101755,
+    "rFactor": 1.0658489907769022,
+    "chargeMin": 84.53333333333333,
+    "peakC": 43.124236074795135,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 38.89481824062212,
+    "rFactor": 1.0903771127800084,
+    "chargeMin": 86.23333333333333,
+    "peakC": 43.10831361478671,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 40.448586767620206,
+    "rFactor": 1.0354986161343873,
+    "chargeMin": 82.0,
+    "peakC": 43.01245344912718,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 28.52493803651468,
+    "rFactor": 0.9879484434016649,
+    "chargeMin": 88.76666666666667,
+    "peakC": 43.27389337637186,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 29.69176223314905,
+    "rFactor": 1.2407569257676534,
+    "chargeMin": 96.73333333333333,
+    "peakC": 43.37434840175882,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 31.7610182953819,
+    "rFactor": 0.9071152263276884,
+    "chargeMin": 83.0,
+    "peakC": 43.13864008453231,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 30.929139115441046,
+    "rFactor": 1.082854647978966,
+    "chargeMin": 89.36666666666666,
+    "peakC": 43.258243909627765,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 31.87673213123947,
+    "rFactor": 1.152067942528231,
+    "chargeMin": 91.13333333333334,
+    "peakC": 43.25177725497832,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 29.105831442629626,
+    "rFactor": 1.176973552071013,
+    "chargeMin": 97.46666666666667,
+    "peakC": 43.37690422821265,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 35.545457115509684,
+    "rFactor": 0.9045572548585724,
+    "chargeMin": 78.06666666666666,
+    "peakC": 42.98865266035756,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 29.338295520704822,
+    "rFactor": 1.0319933890471256,
+    "chargeMin": 89.63333333333334,
+    "peakC": 43.27320179947429,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 31.071660333896038,
+    "rFactor": 1.0853855616044132,
+    "chargeMin": 89.53333333333333,
+    "peakC": 43.24769537693038,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 36.48514911103249,
+    "rFactor": 0.9683110615775462,
+    "chargeMin": 80.93333333333334,
+    "peakC": 43.02423403623999,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 32.332273626178136,
+    "rFactor": 1.1270502132685156,
+    "chargeMin": 91.83333333333333,
+    "peakC": 43.263028759546216,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 37.96560510475346,
+    "rFactor": 1.1724561291607045,
+    "chargeMin": 87.76666666666667,
+    "peakC": 43.131506392229824,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 35.82820425827455,
+    "rFactor": 0.9432223559269439,
+    "chargeMin": 80.8,
+    "peakC": 43.035331518647126,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 31.792245500880544,
+    "rFactor": 1.0678142727746935,
+    "chargeMin": 89.33333333333333,
+    "peakC": 43.233053975145026,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 30.59361457603613,
+    "rFactor": 1.1937002554935998,
+    "chargeMin": 95.9,
+    "peakC": 43.351173819312635,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 41.83901211052355,
+    "rFactor": 1.295359608362569,
+    "chargeMin": 90.86666666666666,
+    "peakC": 43.17742106972685,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 40.746453960171166,
+    "rFactor": 1.1631540169210772,
+    "chargeMin": 87.43333333333334,
+    "peakC": 43.13212939967843,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 32.7777251661555,
+    "rFactor": 1.0389650354320357,
+    "chargeMin": 86.8,
+    "peakC": 43.17188537134524,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 36.49248831507335,
+    "rFactor": 1.002139835024822,
+    "chargeMin": 83.2,
+    "peakC": 43.05995600308131,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 40.36564489139964,
+    "rFactor": 1.2355842925611205,
+    "chargeMin": 89.8,
+    "peakC": 43.179292700571864,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 28.514016442078077,
+    "rFactor": 1.096001908580167,
+    "chargeMin": 92.73333333333333,
+    "peakC": 43.3116080225206,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 28.304837843250525,
+    "rFactor": 1.223580436009727,
+    "chargeMin": 98.83333333333333,
+    "peakC": 43.427141423834826,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 31.553939072126457,
+    "rFactor": 1.2019851132217556,
+    "chargeMin": 94.33333333333333,
+    "peakC": 43.32219712178551,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 30.7822773988961,
+    "rFactor": 1.0094539180764368,
+    "chargeMin": 88.46666666666667,
+    "peakC": 43.21365057889966,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 39.79145966656537,
+    "rFactor": 1.0599703827621567,
+    "chargeMin": 82.96666666666667,
+    "peakC": 43.04416055130645,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 31.056119115236438,
+    "rFactor": 0.9216750646082749,
+    "chargeMin": 83.23333333333333,
+    "peakC": 43.137789330844214,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 33.75202123881184,
+    "rFactor": 0.9258217177566613,
+    "chargeMin": 81.1,
+    "peakC": 43.05918436194122,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 38.108894236656866,
+    "rFactor": 1.16446387919474,
+    "chargeMin": 87.86666666666666,
+    "peakC": 43.12716951556291,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 37.5487913895533,
+    "rFactor": 1.2063389922917374,
+    "chargeMin": 89.4,
+    "peakC": 43.17711545135688,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 32.18048234086076,
+    "rFactor": 1.09303888564232,
+    "chargeMin": 90.76666666666667,
+    "peakC": 43.2836213625651,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 29.27005627708656,
+    "rFactor": 1.1038536547853162,
+    "chargeMin": 92.23333333333333,
+    "peakC": 43.29686557253433,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 35.314200970095605,
+    "rFactor": 1.0300389960087375,
+    "chargeMin": 85.0,
+    "peakC": 43.13766662773935,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 32.45109733378748,
+    "rFactor": 1.035843704223869,
+    "chargeMin": 86.9,
+    "peakC": 43.19434608772673,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 30.536251418985064,
+    "rFactor": 1.2955425130189742,
+    "chargeMin": 99.63333333333334,
+    "peakC": 43.40310503526297,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 40.088993289850755,
+    "rFactor": 0.9697390489558085,
+    "chargeMin": 79.0,
+    "peakC": 42.96506160178137,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 31.604861896450558,
+    "rFactor": 1.2789891122594395,
+    "chargeMin": 99.63333333333334,
+    "peakC": 43.40642402703202,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 40.20144900226519,
+    "rFactor": 1.1082169022211488,
+    "chargeMin": 84.86666666666666,
+    "peakC": 43.07516144826991,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 33.3595998497872,
+    "rFactor": 0.9425456998512282,
+    "chargeMin": 81.6,
+    "peakC": 43.07839321581429,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 36.530970347775025,
+    "rFactor": 0.9859374702837342,
+    "chargeMin": 83.73333333333333,
+    "peakC": 43.06820783198992,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 34.49333205351631,
+    "rFactor": 0.9838680578142049,
+    "chargeMin": 83.76666666666667,
+    "peakC": 43.120205482883875,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 35.11248023790701,
+    "rFactor": 1.1106306765272782,
+    "chargeMin": 86.5,
+    "peakC": 43.15655390897632,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 35.191540933831746,
+    "rFactor": 1.2166725840011612,
+    "chargeMin": 91.06666666666666,
+    "peakC": 43.22896294078288,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 31.78956017539641,
+    "rFactor": 1.2495230994116917,
+    "chargeMin": 96.96666666666667,
+    "peakC": 43.35034005841959,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 34.840169920876264,
+    "rFactor": 1.1235549678757524,
+    "chargeMin": 88.9,
+    "peakC": 43.210448544592055,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 39.7681791484007,
+    "rFactor": 1.0303042392842345,
+    "chargeMin": 80.63333333333334,
+    "peakC": 42.98090508737647,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 41.960681953372536,
+    "rFactor": 1.0568008289715733,
+    "chargeMin": 81.43333333333334,
+    "peakC": 43.0153782618313,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 36.61331345264704,
+    "rFactor": 1.1156374996574328,
+    "chargeMin": 87.4,
+    "peakC": 43.167841123005644,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 30.127899024596886,
+    "rFactor": 1.120523520424419,
+    "chargeMin": 93.33333333333333,
+    "peakC": 43.31760093210579,
+    "pass": false,
+    "status": "succeeded"
+   },
+   {
+    "h": 41.71650543915859,
+    "rFactor": 1.1914968345879855,
+    "chargeMin": 87.2,
+    "peakC": 43.09893605999736,
+    "pass": true,
+    "status": "succeeded"
+   },
+   {
+    "h": 29.837593564111106,
+    "rFactor": 1.2263553583596782,
+    "chargeMin": 95.96666666666667,
+    "peakC": 43.37223566135248,
+    "pass": false,
+    "status": "succeeded"
+   }
+  ]
+ },
+ "c4": {
+  "designs": 56,
+  "passing": 4,
+  "passingTopologies": [
+   "13S9P NMC 50E air",
+   "13S10P NMC 50E air",
+   "13S11P NMC 50E air",
+   "13S12P NMC 50E air"
+  ],
+  "lightestPassing": {
+   "cell": "NMC 50E",
+   "cooling": "air",
+   "topology": "13S9P",
+   "parallel": 9,
+   "massKg": 10.871223375000001,
+   "usableWh": 1872.9711,
+   "nominalV": 47.19,
+   "chargeMin": 82.0,
+   "peakC": 43.094596592787354,
+   "status": "succeeded",
+   "massOk": true,
+   "energyOk": true,
+   "voltageOk": true,
+   "pass": true,
+   "allPass": true
+  },
+  "lightestLfpWithEnergy": {
+   "cell": "LFP 33A",
+   "cooling": "passive",
+   "topology": "15S13P",
+   "parallel": 13,
+   "massKg": 21.25643394,
+   "usableWh": 1853.28,
+   "nominalV": 48.0,
+   "chargeMin": 55.03333333333333,
+   "peakC": 40.97520626872097,
+   "status": "succeeded",
+   "massOk": false,
+   "energyOk": true,
+   "voltageOk": true,
+   "pass": true,
+   "allPass": false
+  },
+  "rows": [
+   {
+    "cell": "NMC 50E",
+    "cooling": "air",
+    "topology": "13S6P",
+    "parallel": 6,
+    "massKg": 7.5821934,
+    "usableWh": 1248.6474,
+    "nominalV": 47.19,
+    "chargeMin": 81.96666666666667,
+    "peakC": 43.09388665112505,
+    "status": "succeeded",
+    "massOk": true,
+    "energyOk": false,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "NMC 50E",
+    "cooling": "air",
+    "topology": "13S7P",
+    "parallel": 7,
+    "massKg": 8.678536725,
+    "usableWh": 1456.7553,
+    "nominalV": 47.19,
+    "chargeMin": 82.0,
+    "peakC": 43.09451727839405,
+    "status": "succeeded",
+    "massOk": true,
+    "energyOk": false,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "NMC 50E",
+    "cooling": "air",
+    "topology": "13S8P",
+    "parallel": 8,
+    "massKg": 9.77488005,
+    "usableWh": 1664.8632,
+    "nominalV": 47.19,
+    "chargeMin": 82.0,
+    "peakC": 43.0945593344814,
+    "status": "succeeded",
+    "massOk": true,
+    "energyOk": false,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "NMC 50E",
+    "cooling": "air",
+    "topology": "13S9P",
+    "parallel": 9,
+    "massKg": 10.871223375000001,
+    "usableWh": 1872.9711,
+    "nominalV": 47.19,
+    "chargeMin": 82.0,
+    "peakC": 43.094596592787354,
+    "status": "succeeded",
+    "massOk": true,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": true
+   },
+   {
+    "cell": "NMC 50E",
+    "cooling": "air",
+    "topology": "13S10P",
+    "parallel": 10,
+    "massKg": 11.9675667,
+    "usableWh": 2081.0789999999997,
+    "nominalV": 47.19,
+    "chargeMin": 82.0,
+    "peakC": 43.09461711184787,
+    "status": "succeeded",
+    "massOk": true,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": true
+   },
+   {
+    "cell": "NMC 50E",
+    "cooling": "air",
+    "topology": "13S11P",
+    "parallel": 11,
+    "massKg": 13.063910025000002,
+    "usableWh": 2289.1869,
+    "nominalV": 47.19,
+    "chargeMin": 82.0,
+    "peakC": 43.09463472203339,
+    "status": "succeeded",
+    "massOk": true,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": true
+   },
+   {
+    "cell": "NMC 50E",
+    "cooling": "air",
+    "topology": "13S12P",
+    "parallel": 12,
+    "massKg": 14.16025335,
+    "usableWh": 2497.2948,
+    "nominalV": 47.19,
+    "chargeMin": 82.0,
+    "peakC": 43.0946497784206,
+    "status": "succeeded",
+    "massOk": true,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": true
+   },
+   {
+    "cell": "NMC 50E",
+    "cooling": "air",
+    "topology": "13S13P",
+    "parallel": 13,
+    "massKg": 15.256596675,
+    "usableWh": 2705.4027,
+    "nominalV": 47.19,
+    "chargeMin": 82.0,
+    "peakC": 43.09466294707471,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "NMC 50E",
+    "cooling": "air",
+    "topology": "13S14P",
+    "parallel": 14,
+    "massKg": 16.35294,
+    "usableWh": 2913.5106,
+    "nominalV": 47.19,
+    "chargeMin": 82.0,
+    "peakC": 43.09467455881946,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "NMC 50E",
+    "cooling": "air",
+    "topology": "13S15P",
+    "parallel": 15,
+    "massKg": 17.449283325000003,
+    "usableWh": 3121.6184999999996,
+    "nominalV": 47.19,
+    "chargeMin": 82.0,
+    "peakC": 43.0946848766589,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "NMC 50E",
+    "cooling": "air",
+    "topology": "13S16P",
+    "parallel": 16,
+    "massKg": 18.545626650000003,
+    "usableWh": 3329.7264,
+    "nominalV": 47.19,
+    "chargeMin": 82.0,
+    "peakC": 43.094694105415954,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "NMC 50E",
+    "cooling": "air",
+    "topology": "13S17P",
+    "parallel": 17,
+    "massKg": 19.641969975000002,
+    "usableWh": 3537.8343,
+    "nominalV": 47.19,
+    "chargeMin": 82.0,
+    "peakC": 43.09470240890346,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "NMC 50E",
+    "cooling": "air",
+    "topology": "13S18P",
+    "parallel": 18,
+    "massKg": 20.7383133,
+    "usableWh": 3745.9422,
+    "nominalV": 47.19,
+    "chargeMin": 82.0,
+    "peakC": 43.09470991963451,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "NMC 50E",
+    "cooling": "air",
+    "topology": "13S19P",
+    "parallel": 19,
+    "massKg": 21.834656625000004,
+    "usableWh": 3954.0501,
+    "nominalV": 47.19,
+    "chargeMin": 82.0,
+    "peakC": 43.09471674596222,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "NMC 50E",
+    "cooling": "passive",
+    "topology": "13S6P",
+    "parallel": 6,
+    "massKg": 7.1021934,
+    "usableWh": 1248.6474,
+    "nominalV": 47.19,
+    "chargeMin": 124.33333333333333,
+    "peakC": 43.954774367257585,
+    "status": "succeeded",
+    "massOk": true,
+    "energyOk": false,
+    "voltageOk": true,
+    "pass": false,
+    "allPass": false
+   },
+   {
+    "cell": "NMC 50E",
+    "cooling": "passive",
+    "topology": "13S7P",
+    "parallel": 7,
+    "massKg": 8.198536725,
+    "usableWh": 1456.7553,
+    "nominalV": 47.19,
+    "chargeMin": 124.5,
+    "peakC": 43.956774916826134,
+    "status": "succeeded",
+    "massOk": true,
+    "energyOk": false,
+    "voltageOk": true,
+    "pass": false,
+    "allPass": false
+   },
+   {
+    "cell": "NMC 50E",
+    "cooling": "passive",
+    "topology": "13S8P",
+    "parallel": 8,
+    "massKg": 9.29488005,
+    "usableWh": 1664.8632,
+    "nominalV": 47.19,
+    "chargeMin": 124.53333333333333,
+    "peakC": 43.95715512652083,
+    "status": "succeeded",
+    "massOk": true,
+    "energyOk": false,
+    "voltageOk": true,
+    "pass": false,
+    "allPass": false
+   },
+   {
+    "cell": "NMC 50E",
+    "cooling": "passive",
+    "topology": "13S9P",
+    "parallel": 9,
+    "massKg": 10.391223375000001,
+    "usableWh": 1872.9711,
+    "nominalV": 47.19,
+    "chargeMin": 124.53333333333333,
+    "peakC": 43.95749753020908,
+    "status": "succeeded",
+    "massOk": true,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": false,
+    "allPass": false
+   },
+   {
+    "cell": "NMC 50E",
+    "cooling": "passive",
+    "topology": "13S10P",
+    "parallel": 10,
+    "massKg": 11.4875667,
+    "usableWh": 2081.0789999999997,
+    "nominalV": 47.19,
+    "chargeMin": 124.56666666666666,
+    "peakC": 43.95770018932848,
+    "status": "succeeded",
+    "massOk": true,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": false,
+    "allPass": false
+   },
+   {
+    "cell": "NMC 50E",
+    "cooling": "passive",
+    "topology": "13S11P",
+    "parallel": 11,
+    "massKg": 12.583910025000002,
+    "usableWh": 2289.1869,
+    "nominalV": 47.19,
+    "chargeMin": 124.56666666666666,
+    "peakC": 43.9578742231879,
+    "status": "succeeded",
+    "massOk": true,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": false,
+    "allPass": false
+   },
+   {
+    "cell": "NMC 50E",
+    "cooling": "passive",
+    "topology": "13S12P",
+    "parallel": 12,
+    "massKg": 13.680253350000001,
+    "usableWh": 2497.2948,
+    "nominalV": 47.19,
+    "chargeMin": 124.6,
+    "peakC": 43.958020496054075,
+    "status": "succeeded",
+    "massOk": true,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": false,
+    "allPass": false
+   },
+   {
+    "cell": "NMC 50E",
+    "cooling": "passive",
+    "topology": "13S13P",
+    "parallel": 13,
+    "massKg": 14.776596675000002,
+    "usableWh": 2705.4027,
+    "nominalV": 47.19,
+    "chargeMin": 124.6,
+    "peakC": 43.95814819782987,
+    "status": "succeeded",
+    "massOk": true,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": false,
+    "allPass": false
+   },
+   {
+    "cell": "NMC 50E",
+    "cooling": "passive",
+    "topology": "13S14P",
+    "parallel": 14,
+    "massKg": 15.872940000000002,
+    "usableWh": 2913.5106,
+    "nominalV": 47.19,
+    "chargeMin": 124.6,
+    "peakC": 43.95826048046189,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": false,
+    "allPass": false
+   },
+   {
+    "cell": "NMC 50E",
+    "cooling": "passive",
+    "topology": "13S15P",
+    "parallel": 15,
+    "massKg": 16.969283325000003,
+    "usableWh": 3121.6184999999996,
+    "nominalV": 47.19,
+    "chargeMin": 124.6,
+    "peakC": 43.958360098205844,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": false,
+    "allPass": false
+   },
+   {
+    "cell": "NMC 50E",
+    "cooling": "passive",
+    "topology": "13S16P",
+    "parallel": 16,
+    "massKg": 18.065626650000002,
+    "usableWh": 3329.7264,
+    "nominalV": 47.19,
+    "chargeMin": 124.63333333333334,
+    "peakC": 43.95844907418507,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": false,
+    "allPass": false
+   },
+   {
+    "cell": "NMC 50E",
+    "cooling": "passive",
+    "topology": "13S17P",
+    "parallel": 17,
+    "massKg": 19.161969975,
+    "usableWh": 3537.8343,
+    "nominalV": 47.19,
+    "chargeMin": 124.63333333333334,
+    "peakC": 43.958529031533374,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": false,
+    "allPass": false
+   },
+   {
+    "cell": "NMC 50E",
+    "cooling": "passive",
+    "topology": "13S18P",
+    "parallel": 18,
+    "massKg": 20.2583133,
+    "usableWh": 3745.9422,
+    "nominalV": 47.19,
+    "chargeMin": 124.63333333333334,
+    "peakC": 43.95860127490039,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": false,
+    "allPass": false
+   },
+   {
+    "cell": "NMC 50E",
+    "cooling": "passive",
+    "topology": "13S19P",
+    "parallel": 19,
+    "massKg": 21.354656625000004,
+    "usableWh": 3954.0501,
+    "nominalV": 47.19,
+    "chargeMin": 124.63333333333334,
+    "peakC": 43.95866686976905,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": false,
+    "allPass": false
+   },
+   {
+    "cell": "LFP 33A",
+    "cooling": "air",
+    "topology": "15S8P",
+    "parallel": 8,
+    "massKg": 13.799619539999998,
+    "usableWh": 1140.48,
+    "nominalV": 48.0,
+    "chargeMin": 55.03333333333333,
+    "peakC": 38.97179685614611,
+    "status": "succeeded",
+    "massOk": true,
+    "energyOk": false,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "LFP 33A",
+    "cooling": "air",
+    "topology": "15S9P",
+    "parallel": 9,
+    "massKg": 15.386982419999999,
+    "usableWh": 1283.04,
+    "nominalV": 48.0,
+    "chargeMin": 55.03333333333333,
+    "peakC": 38.97189310240333,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": false,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "LFP 33A",
+    "cooling": "air",
+    "topology": "15S10P",
+    "parallel": 10,
+    "massKg": 16.9743453,
+    "usableWh": 1425.6000000000001,
+    "nominalV": 48.0,
+    "chargeMin": 55.03333333333333,
+    "peakC": 38.9719566561385,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": false,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "LFP 33A",
+    "cooling": "air",
+    "topology": "15S11P",
+    "parallel": 11,
+    "massKg": 18.56170818,
+    "usableWh": 1568.16,
+    "nominalV": 48.0,
+    "chargeMin": 55.03333333333333,
+    "peakC": 38.97201079628445,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": false,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "LFP 33A",
+    "cooling": "air",
+    "topology": "15S12P",
+    "parallel": 12,
+    "massKg": 20.14907106,
+    "usableWh": 1710.7199999999998,
+    "nominalV": 48.0,
+    "chargeMin": 55.03333333333333,
+    "peakC": 38.97205712380497,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": false,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "LFP 33A",
+    "cooling": "air",
+    "topology": "15S13P",
+    "parallel": 13,
+    "massKg": 21.73643394,
+    "usableWh": 1853.28,
+    "nominalV": 48.0,
+    "chargeMin": 55.03333333333333,
+    "peakC": 38.972097445462566,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "LFP 33A",
+    "cooling": "air",
+    "topology": "15S14P",
+    "parallel": 14,
+    "massKg": 23.323796820000002,
+    "usableWh": 1995.84,
+    "nominalV": 48.0,
+    "chargeMin": 55.03333333333333,
+    "peakC": 38.97213285284084,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "LFP 33A",
+    "cooling": "air",
+    "topology": "15S15P",
+    "parallel": 15,
+    "massKg": 24.9111597,
+    "usableWh": 2138.4,
+    "nominalV": 48.0,
+    "chargeMin": 55.03333333333333,
+    "peakC": 38.97216419635862,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "LFP 33A",
+    "cooling": "air",
+    "topology": "15S16P",
+    "parallel": 16,
+    "massKg": 26.498522579999996,
+    "usableWh": 2280.96,
+    "nominalV": 48.0,
+    "chargeMin": 55.03333333333333,
+    "peakC": 38.972192137667946,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "LFP 33A",
+    "cooling": "air",
+    "topology": "15S17P",
+    "parallel": 17,
+    "massKg": 28.085885459999997,
+    "usableWh": 2423.52,
+    "nominalV": 48.0,
+    "chargeMin": 55.03333333333333,
+    "peakC": 38.972217202223646,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "LFP 33A",
+    "cooling": "air",
+    "topology": "15S18P",
+    "parallel": 18,
+    "massKg": 29.673248339999997,
+    "usableWh": 2566.08,
+    "nominalV": 48.0,
+    "chargeMin": 55.03333333333333,
+    "peakC": 38.972239812550356,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "LFP 33A",
+    "cooling": "air",
+    "topology": "15S19P",
+    "parallel": 19,
+    "massKg": 31.260611219999998,
+    "usableWh": 2708.64,
+    "nominalV": 48.0,
+    "chargeMin": 55.03333333333333,
+    "peakC": 38.97226031231088,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "LFP 33A",
+    "cooling": "air",
+    "topology": "15S20P",
+    "parallel": 20,
+    "massKg": 32.8479741,
+    "usableWh": 2851.2000000000003,
+    "nominalV": 48.0,
+    "chargeMin": 55.03333333333333,
+    "peakC": 38.97227898379953,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "LFP 33A",
+    "cooling": "air",
+    "topology": "15S21P",
+    "parallel": 21,
+    "massKg": 34.43533698,
+    "usableWh": 2993.76,
+    "nominalV": 48.0,
+    "chargeMin": 55.03333333333333,
+    "peakC": 38.972296061184636,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "LFP 33A",
+    "cooling": "passive",
+    "topology": "15S8P",
+    "parallel": 8,
+    "massKg": 13.319619539999998,
+    "usableWh": 1140.48,
+    "nominalV": 48.0,
+    "chargeMin": 55.03333333333333,
+    "peakC": 40.97363260055221,
+    "status": "succeeded",
+    "massOk": true,
+    "energyOk": false,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "LFP 33A",
+    "cooling": "passive",
+    "topology": "15S9P",
+    "parallel": 9,
+    "massKg": 14.90698242,
+    "usableWh": 1283.04,
+    "nominalV": 48.0,
+    "chargeMin": 55.03333333333333,
+    "peakC": 40.974068335700395,
+    "status": "succeeded",
+    "massOk": true,
+    "energyOk": false,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "LFP 33A",
+    "cooling": "passive",
+    "topology": "15S10P",
+    "parallel": 10,
+    "massKg": 16.4943453,
+    "usableWh": 1425.6000000000001,
+    "nominalV": 48.0,
+    "chargeMin": 55.03333333333333,
+    "peakC": 40.97442242140562,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": false,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "LFP 33A",
+    "cooling": "passive",
+    "topology": "15S11P",
+    "parallel": 11,
+    "massKg": 18.08170818,
+    "usableWh": 1568.16,
+    "nominalV": 48.0,
+    "chargeMin": 55.03333333333333,
+    "peakC": 40.974723202014445,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": false,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "LFP 33A",
+    "cooling": "passive",
+    "topology": "15S12P",
+    "parallel": 12,
+    "massKg": 19.66907106,
+    "usableWh": 1710.7199999999998,
+    "nominalV": 48.0,
+    "chargeMin": 55.03333333333333,
+    "peakC": 40.97498165329182,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": false,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "LFP 33A",
+    "cooling": "passive",
+    "topology": "15S13P",
+    "parallel": 13,
+    "massKg": 21.25643394,
+    "usableWh": 1853.28,
+    "nominalV": 48.0,
+    "chargeMin": 55.03333333333333,
+    "peakC": 40.97520626872097,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "LFP 33A",
+    "cooling": "passive",
+    "topology": "15S14P",
+    "parallel": 14,
+    "massKg": 22.84379682,
+    "usableWh": 1995.84,
+    "nominalV": 48.0,
+    "chargeMin": 55.03333333333333,
+    "peakC": 40.97540328126365,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "LFP 33A",
+    "cooling": "passive",
+    "topology": "15S15P",
+    "parallel": 15,
+    "massKg": 24.4311597,
+    "usableWh": 2138.4,
+    "nominalV": 48.0,
+    "chargeMin": 55.03333333333333,
+    "peakC": 40.9755774867599,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "LFP 33A",
+    "cooling": "passive",
+    "topology": "15S16P",
+    "parallel": 16,
+    "massKg": 26.01852258,
+    "usableWh": 2280.96,
+    "nominalV": 48.0,
+    "chargeMin": 55.03333333333333,
+    "peakC": 40.97573262887704,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "LFP 33A",
+    "cooling": "passive",
+    "topology": "15S17P",
+    "parallel": 17,
+    "massKg": 27.605885459999996,
+    "usableWh": 2423.52,
+    "nominalV": 48.0,
+    "chargeMin": 55.03333333333333,
+    "peakC": 40.975871674454766,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "LFP 33A",
+    "cooling": "passive",
+    "topology": "15S18P",
+    "parallel": 18,
+    "massKg": 29.193248339999997,
+    "usableWh": 2566.08,
+    "nominalV": 48.0,
+    "chargeMin": 55.03333333333333,
+    "peakC": 40.975997005045656,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "LFP 33A",
+    "cooling": "passive",
+    "topology": "15S19P",
+    "parallel": 19,
+    "massKg": 30.780611219999997,
+    "usableWh": 2708.64,
+    "nominalV": 48.0,
+    "chargeMin": 55.03333333333333,
+    "peakC": 40.97611055443673,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "LFP 33A",
+    "cooling": "passive",
+    "topology": "15S20P",
+    "parallel": 20,
+    "massKg": 32.3679741,
+    "usableWh": 2851.2000000000003,
+    "nominalV": 48.0,
+    "chargeMin": 55.03333333333333,
+    "peakC": 40.97621390928106,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   },
+   {
+    "cell": "LFP 33A",
+    "cooling": "passive",
+    "topology": "15S21P",
+    "parallel": 21,
+    "massKg": 33.95533698,
+    "usableWh": 2993.76,
+    "nominalV": 48.0,
+    "chargeMin": 55.03333333333333,
+    "peakC": 40.976308383410185,
+    "status": "succeeded",
+    "massOk": false,
+    "energyOk": true,
+    "voltageOk": true,
+    "pass": true,
+    "allPass": false
+   }
+  ]
+ },
+ "c6": {
+  "fanFailure": {
+   "atMin": 20.0,
+   "chargeMin": 117.16666666666667,
+   "peakC": 43.954542338843794,
+   "pass": false,
+   "status": "succeeded",
+   "limitMin": 90
+  },
+  "probes": {
+   "hottestAboveHottestProbeBothC": 1.1106229901492952,
+   "hottestAboveEdgeProbeOnlyC": 6.15395682103906
+  },
+  "openCell": {
+   "groupCurrentA": 53.900000000000006,
+   "cellsSharing": 10,
+   "perCellNormalA": 4.9,
+   "perCellOneOpenA": 5.390000000000001,
+   "increasePct": 10.000000000000009,
+   "cellMaxChargeA": 4.9,
+   "method": "arithmetic at the 1C CC current, equal sharing among the remaining cells"
+  }
+ },
+ "elapsedS": 105.2
+}

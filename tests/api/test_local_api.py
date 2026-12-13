@@ -8,7 +8,7 @@ from copy import deepcopy
 import pytest
 from fastapi.testclient import TestClient
 
-from packages.domain import preflight, presets
+from packages.domain import preflight, presets, seed_presets
 from services.api.main import create_app
 from services.api.storage import Store
 
@@ -35,7 +35,7 @@ def test_seed_import_persistence_revisions_and_conflict(tmp_path):
         assert client.get("/api/health").json()["status"] == "ok"
         assert client.get("/api/capabilities").json()["maxWorkers"] == 2
         projects = client.get("/api/projects").json()
-        assert [p["id"] for p in projects] == ["baseline", "option-a", "option-b"]
+        assert [p["id"] for p in projects] == ["baseline", "option-a", "option-b", "final-pick"]
         for project in projects:
             assert client.post("/api/preflight", json={"design": project["design"]}).json()["valid"]
         design = deepcopy(projects[0]["design"])
@@ -59,7 +59,7 @@ def test_seed_import_persistence_revisions_and_conflict(tmp_path):
         assert client.post("/api/runs", json={"projectId": new["id"], "revision": 1}).status_code == 409
     with TestClient(create_app(tmp_path)) as client:
         assert client.get(f"/api/projects/{new['id']}").json() == current
-        assert len(client.get("/api/projects").json()) == 4
+        assert len(client.get("/api/projects").json()) == 5
 
 
 def test_malformed_and_unsolvable_inputs_are_distinct(tmp_path):
@@ -166,3 +166,22 @@ def test_timeout_releases_capacity(tmp_path):
         state = until(client, job["id"], {"failed", "succeeded"})
         assert state["status"] == "failed" and "wall-time" in state["message"]
         assert client.get(f"/api/runs/{job['id']}/result").status_code == 409
+
+
+def test_new_presets_reach_existing_workspaces_once(tmp_path):
+    # A workspace seeded before the final pick existed, with an edited baseline.
+    store = Store(tmp_path)
+    store.initialize(presets())
+    base = store.project("baseline")
+    edited = deepcopy(base["design"])
+    edited["scenario"]["ambientC"] = 30
+    store.save("baseline", 1, edited)
+    assert [p["id"] for p in store.projects()] == ["baseline", "option-a", "option-b"]
+    store.initialize(seed_presets())
+    ids = [p["id"] for p in store.projects()]
+    assert ids == ["baseline", "option-a", "option-b", "final-pick"]
+    assert store.project("baseline")["revision"] == 2
+    final = store.project("final-pick")["design"]
+    assert final["series"] == 13 and final["parallel"] == 11 and len(final["cells"]) == 143
+    store.initialize(seed_presets())
+    assert [p["id"] for p in store.projects()] == ids
