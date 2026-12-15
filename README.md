@@ -52,7 +52,7 @@ No paid licences: it runs in a browser, with a Python solver behind it.
 |---|---|
 | ![Home page](docs/screenshots/01-home.png) | ![Home page, dark mode](docs/screenshots/02-home-dark.png) |
 
-The home page walks through the whole study in one scroll: configure → charge → compare → trace → export.
+The home page opens with a **hero** overview and interactive module readout, continues into the scroll-scrubbed **studio walkthrough** (`configure → charge → compare → trace → export`), **What you get** (per-cell heat map, requirement margins and energy flow), interactive scooter and solar rack twins, **Model scope** (what is modelled and what is not), and **the original lid module** showing all 117 baseline cells coloured by end-of-charge temperature.
 
 ![Walkthrough on the home page](docs/screenshots/03-walkthrough-dark.png)
 
@@ -72,7 +72,7 @@ Press **Run simulation** and the 3D view colours each of the 117 cells by its te
 ![Simulation results in 3D](docs/screenshots/06-simulation-3d.png)
 
 ### Results overview
-Summary cards and recorded charts: thermal profile, terminal power, state of charge, energy, the cell temperature map, a histogram and the controller timeline, all sharing one playback cursor.
+Six summary cards and ten recorded-data visualizations — thermal profile, power demand, charge state (SOC), cumulative energy, electrical-group cell temperature map, temperature distribution histogram, **Cell temperature by position** (top-view physical layout), **Current sharing** (parallel branch currents), controller timeline and energy totals — all sharing one playback cursor.
 
 ![Results overview](docs/screenshots/07-results-overview.png)
 
@@ -82,7 +82,7 @@ Orbit the module in full screen, zoom into one cell, and explode the assembly to
 ![Exploded view](docs/screenshots/08-exploded-view.png)
 
 ### Compare designs
-Pick 2–4 saved designs and run them under the same conditions. Overlays use recorded time; the indicator table marks each design feasible or infeasible.
+Pick 2–4 saved designs and run them under the same conditions. Overlays use recorded time, the indicator table marks each design feasible or infeasible, and the decision charts compare designs with a **Six-axis trade-off radar**, **Requirement margins** bars and a charge **Energy flow** breakdown.
 
 | | |
 |---|---|
